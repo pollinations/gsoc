@@ -17,8 +17,8 @@ next:
 
 ## How mentoring will work
 
-- **A weekly check-in** with your primary mentor, by video call or in writing,
-  and short written updates in between.
+- **A weekly call** with your primary mentor, a short written report each
+  week, and the backup mentor on the call every other week.
 - **Review on every pull request**, from one of your two mentors.
 - **Cover.** If your primary mentor is away, the backup mentor takes over, so
   your work doesn't stop.

@@ -5,9 +5,10 @@ heading: Why Pollinations *for GSoC*
 lead: Short answers to the questions a Google Summer of Code reviewer is likely to ask, each with a link to the public record behind it. Numbers were taken from GitHub on 12 December 2026. Pollinations is applying to be a mentoring organisation for 2027; Google decides.
 tldr:
   - Pollinations has been developed in public on GitHub ==since April 2021==, under the MIT licence.
-  - "In 2026 so far: 6,705 merged pull requests and 5,503 closed issues. 40 GitHub accounts had pull requests merged in the last 30 days."
-  - Four ideas, each checked against the current code, with no-key setup and two mentors.
-  - ==We applied in 2026 and were not selected.== The last section says what we changed.
+  - "In 2026 so far, over 5,000 pull requests written by people (not bots) were merged. 40 people had pull requests merged in the last 30 days."
+  - Four ideas, each checked against the current code, with no-key setup and two proposed mentors.
+  - Nothing here is commercial. ==No idea touches payments, pricing or credits.==
+  - We applied in 2026 and were not selected. The last section compares our 2026 ideas page with this one.
   - Every answer links the page or public record that supports it.
 next:
   - /operations/
@@ -20,10 +21,12 @@ next:
 Yes. The repository
 [pollinations/pollinations](https://github.com/pollinations/pollinations) was
 created on 15 April 2021 and all development happens there in public. On
-12 December 2026 it had 5,369 stars and 1,270 forks. In 2026 so far,
-[6,705 pull requests were merged](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-12)
-and
-[5,503 issues were closed](https://github.com/pollinations/pollinations/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-01-01..2026-12-12).
+12 December 2026 it had 5,369 stars and 1,270 forks. From 1 January to
+12 December 2026,
+[5,019 pull requests written by people were merged](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-12+-author%3Aapp%2Fpollinations-ai+-author%3Aapp%2Fgithub-actions).
+That count leaves out the pull requests opened by the project's bots
+(`pollinations-ai[bot]` and `github-actions`), which the same search
+without those filters includes.
 
 ## Is the software under an OSI-approved licence?
 
@@ -33,24 +36,25 @@ which GitHub detects as MIT. This site is also MIT.
 
 ## Is there a community beyond the maintainers?
 
-- GitHub counts
-  [202 contributors](https://github.com/pollinations/pollinations/graphs/contributors)
-  to the repository.
+- [181 GitHub accounts](https://github.com/pollinations/pollinations/graphs/contributors)
+  have committed to the repository, not counting bots.
 - In the 30 days to 12 December 2026, 40 different GitHub accounts, not
   counting bots, had pull requests
   [merged](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-11-13..2026-12-12).
 - The [app catalog](https://pollinations.ai/apps) lists 1,026 apps that
-  community members built on Pollinations and submitted through a public
-  issue form.
+  community members built on Pollinations, most of them submitted through a
+  public issue form.
 - Builders meet on [Discord](https://discord.gg/k9F7SyTgqn).
 
 ## Can a newcomer start without access to anything private?
 
 Yes. The [Warm-up page](/warm-up/) gives the commands for every area of the
 code from a public checkout, with no API key, paid account or encrypted
-configuration. The API tests replay recorded provider responses, and CI runs
-the tests without secrets. If a step ever asks for a secret, that is a bug in
-our instructions.
+configuration. The API tests replay recorded provider responses, and the
+pull-request checks in CI use no secrets. Some ideas need new recordings of a
+real provider (Drop-in Ready, for example); a maintainer records those on
+request, so the contributor never needs a provider key. If a step ever asks
+for a secret, that is a bug in our instructions.
 
 ## Are the project ideas well defined?
 
@@ -58,8 +62,15 @@ Each of the [four ideas](/ideas/) is one problem in the Pollinations code,
 checked against the current code in December 2026, with expected outcomes,
 what is out of scope, how success is measured, warm-up tasks tied to open
 issues and pull requests, and two named mentors. Sizes are 90, 175 and 350
-hours (the 350-hour idea also defines a 175-hour core). No idea touches
-payments, pricing or account balances.
+hours (the 350-hour idea also defines a 175-hour core).
+
+## Is anything commercial?
+
+Pollinations offers paid plans to its users. ==No GSoC idea touches payments,
+pricing, credits or account balances==, and no contributor works on billing
+code. The ideas are about compatibility, testing, the public app catalog and
+developer setup, and all of that code is MIT-licensed. Contributors are paid
+only by Google's stipend; Pollinations does not pay or charge them.
 
 ## Who mentors, and is there enough capacity?
 
@@ -72,16 +83,20 @@ Four proposed mentors and two proposed organisation administrators, for
   only mentor on any idea.
 - **Administrators:** Thomas Haferlach and Elliot Fouchy (core maintainer).
 
-Names are still being confirmed (December 2026). See
+None of them has confirmed yet (December 2026); every name stays marked
+"proposed" until each person signs the mentor or administrator commitment.
+See
 [Mentors and administrators](/mentors/).
 
 ## Has Pollinations mentored before?
 
-Not in a formal programme. Pollinations reviews and merges pull requests from
-outside contributors every week, in public, as the numbers above show. For
-GSoC we have written down how we will run the programme, from the weekly
-check-in to evaluations and escalation, on
-[How we run the programme](/operations/).
+Not in a formal programme such as GSoC. Day to day, maintainers review pull
+requests from people outside the core team in public; the
+[merged pull requests](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-12+-author%3Aapp%2Fpollinations-ai+-author%3Aapp%2Fgithub-actions)
+show that work. For GSoC we have drafted how we propose to run the programme,
+from the weekly check-in to evaluations and escalation, on
+[How we run the programme](/operations/). It becomes final when the mentors
+and administrators sign it.
 
 ## How are contributors selected?
 
@@ -91,18 +106,18 @@ Mentors read every proposal and talk to every shortlisted applicant before
 ranking. A proposal written by AI is rejected; see the
 [AI policy](/ai-policy/).
 
-## What changed since 2026?
+## What is different from our 2026 ideas page?
 
-We applied in 2026 and were not selected. Since then:
+We applied in 2026 and were not selected. Google does not give reasons, so
+this is not a list of what went wrong; it is what a reviewer can compare. Our
+2026 ideas page lived in the monorepo under `apps/gsoc` and was removed in
+[#13251](https://github.com/pollinations/pollinations/pull/13251) (August 2026);
+the history is still public.
 
-- **Ideas checked against the code.** Every idea was checked against the
-  current repository and narrowed to one problem with measurable outcomes.
-  Ideas that the code had already solved were dropped.
-- **A written no-key setup.** The [Warm-up page](/warm-up/) gives every
-  command an applicant needs, and none of them needs a secret.
-- **Sizes that fit the work.** One idea of 90 hours, two of 175 and one of
-  350, so applicants can choose a size that suits them.
-- **More people, one contributor.** Four mentors and two administrators,
-  two mentors on every idea, and we ask for one slot.
-- **A written operating plan.** [How we run the programme](/operations/)
-  sets out the weekly rhythm, mentor cover, evaluations and escalation.
+| | 2026 ideas page | This site |
+| --- | --- | --- |
+| Ideas | Six | Four, each checked against the code in December 2026 |
+| Mentors per idea | One | ==Two on every idea== (proposed) |
+| Sizes | Two of 175 hours, four of 350 | 90, 175 and 350 hours, with a 175-hour core in the 350-hour idea |
+| Difficulty | Two Intermediate, four Advanced | One Easy, two Intermediate, one Hard |
+| How we run it | A mentor guide; mid-term evaluations still to be planned | A proposed [operating plan](/operations/): weekly rhythm, cover, evaluations, escalation |

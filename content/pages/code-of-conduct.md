@@ -28,9 +28,9 @@ happened, where and when, and who was involved, with links if you have them.
 The people who enforce the Code of Conduct read every report and handle it in
 confidence.
 
-If the concern is about someone who reads that address, you can also contact
-Google's programme team through the
-[GSoC site](https://summerofcode.withgoogle.com/).
+Put "GSoC" in the subject. If the concern is about an organisation
+administrator, write to the other administrator; you can also contact Google's
+programme team at [gsoc-support@google.com](mailto:gsoc-support@google.com).
 
 ## What happens next
 
