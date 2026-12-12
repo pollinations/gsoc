@@ -10,9 +10,9 @@ tldr:
   - "Mentors are still being confirmed (December 2026)."
   - Questions for a mentor go in public, on GitHub or Discord.
 next:
+  - /operations/
   - /ideas/
   - /contact/
-  - /selection/
 ---
 
 ## How mentoring will work
@@ -24,6 +24,9 @@ next:
   your work doesn't stop.
 - **Evaluations.** Your mentors complete Google's midterm and final
   evaluations, and they tell you how you are doing well before either one.
+
+The full plan, including cover, evaluations and escalation, is on
+[How we run the programme](/operations/).
 
 ## How to reach a mentor
 

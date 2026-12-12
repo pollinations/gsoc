@@ -84,6 +84,8 @@ export const SITE_MAP: readonly SiteMapEntry[] = [
     { href: "/ideas/", label: "Project ideas", group: "Explore", about: "The four project ideas, with size, difficulty and mentors." },
     { href: "/about/", label: "About Pollinations", group: "Explore", about: "What Pollinations is, and the code you would work on." },
     { href: "/mentors/", label: "Mentors", group: "Explore", about: "Who mentors each idea, and how mentoring works." },
+    { href: "/operations/", label: "How we run the programme", group: "Explore", about: "Roles, the weekly rhythm, mentor cover, evaluations and escalation." },
+    { href: "/why-pollinations/", label: "Why Pollinations", group: "Explore", about: "Evidence-linked answers for GSoC reviewers." },
     { href: "/contributor-guide/", label: "Get started", group: "Apply", about: "How to prepare and apply, step by step." },
     { href: "/warm-up/", label: "Warm-up", group: "Apply", about: "Set up the code without keys, and pick a first task." },
     { href: "/proposal/", label: "Proposal template", group: "Apply", about: "The sections every proposal must contain." },

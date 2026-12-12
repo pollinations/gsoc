@@ -11,8 +11,8 @@ tldr:
   - Pull requests are reviewed in public, and the tests run in CI without secrets.
 next:
   - /ideas/
-  - /mentors/
-  - /warm-up/
+  - /why-pollinations/
+  - /operations/
 ---
 
 ## What Pollinations does
@@ -63,4 +63,5 @@ ideas are real work that the maintainers need done: making the API behave
 exactly as developers expect, keeping our own clients in step, making the app
 catalog dependable, and making the code work on every desktop. A contributor
 who does one of them ends up knowing a large part of Pollinations, and we hope
-they stay.
+they stay. The evidence behind this application is on
+[Why Pollinations](/why-pollinations/).
