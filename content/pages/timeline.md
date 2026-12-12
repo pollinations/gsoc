@@ -2,7 +2,17 @@
 title: Timeline
 description: The Google Summer of Code 2027 dates, from Google's official timeline, and what each stage means for Pollinations applicants and contributors.
 heading: Programme *timeline*
-lead: The dates below are copied from Google's official timeline, which is authoritative if the two ever differ.
+lead: The 2027 dates, copied from Google's official timeline. If the two ever differ, Google's timeline is right.
+tldr:
+  - Now to mid-March: choose an idea, set up the code and do a warm-up task.
+  - 18 February 2027: Google announces the accepted mentoring organisations.
+  - ==15–30 March 2027: contributor applications are open== on the GSoC website.
+  - 29 April: accepted contributors are announced. Coding starts on 24 May.
+  - Standard projects end in late August; extended ones can run to 1 November.
+next:
+  - /contributor-guide/
+  - /proposal/
+  - /faq/
 ---
 
 ## The 2027 dates
@@ -33,8 +43,18 @@ checked on 11 December 2026.
 | 1 November | Final date for all contributors to submit final work and evaluation |
 | 8 November | Final date for mentors to submit evaluations for extended projects |
 
-## What this means for you
+## What each stage means for you
 
-Pollinations is applying to be a mentoring organisation in the January
-window; Google decides which organisations take part. You don't have to wait
-for 18 February: the ideas and warm-up tasks are open now.
+- **Now until 15 March.** Choose an idea, [set up the code](/warm-up/), do a
+  warm-up task and ask questions. You don't have to wait for 18 February:
+  the ideas and warm-up tasks are open now.
+- **15–30 March.** Submit your proposal on the GSoC website. Only proposals
+  submitted there count.
+- **April.** Mentors read the proposals and may contact shortlisted
+  applicants. Google announces the accepted contributors on 29 April.
+- **Community bonding (29 April to 23 May).** Meet your mentors, agree the
+  plan and set up your working rhythm.
+- **Coding (from 24 May).** Weekly check-ins, pull requests and reviews. The
+  midterm evaluation is in early July.
+- **The end.** Submit your final work and evaluation in late August, or by
+  1 November for an extended project.

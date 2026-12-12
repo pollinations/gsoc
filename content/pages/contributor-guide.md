@@ -1,19 +1,29 @@
 ---
-title: Contributor guide
-description: How to get started with Pollinations for Google Summer of Code 2027 - set up without API keys, pick an idea, do a warm-up task and talk to mentors.
-heading: Contributor *guide*
-lead: The steps from first look to a strong application. Start early; the best applicants have a merged pull request before they write a proposal.
+title: Get started
+description: How to get started with Pollinations for Google Summer of Code 2027, step by step - choose an idea, set up without keys, do a warm-up task and apply.
+heading: Get started, *step by step*
+lead: Six steps from your first look to a strong application. Start early. The strongest applicants have had a pull request reviewed before they write their proposal.
 tldr:
-  - Set up the main repository from a clean checkout; no API keys needed.
-  - Pick one idea and do one of its warm-up tasks.
-  - Ask questions in public, in GitHub issues or on Discord.
-  - ==Open a pull request and respond to review.==
-  - Write your proposal yourself and submit it on the GSoC website, 15–30 March 2027.
+  - Choose one idea and read its whole page.
+  - Set up the code from a clean checkout. ==No API keys needed.==
+  - Do a warm-up task, and open a pull request.
+  - Ask questions in public, on GitHub or Discord.
+  - Write your proposal yourself, and submit it on the GSoC website between 15 and 30 March 2027.
+next:
+  - /warm-up/
+  - /ideas/
+  - /proposal/
 ---
 
-## 1. Set up
+## 1. Choose an idea
 
-You need Git, Node.js and npm. Then:
+Read [the four ideas](/ideas/) and choose one. Read the whole page, including
+**Out of scope** and **How success is measured**. If two ideas interest you,
+do a warm-up task for each, then choose.
+
+## 2. Set up the code
+
+You need Git, Node.js 24 and npm. Then:
 
 ```sh
 git clone https://github.com/pollinations/pollinations
@@ -22,41 +32,37 @@ npm ci
 npm test --workspace @pollinations/sdk
 ```
 
-The CLI and the MCP server have their own installs: run `npm ci` and then
-`npm test` inside `packages/polli-cli` or `packages/mcp`. Each idea's warm-up
-tasks give the other commands you need.
-
-`DEVELOP.md` starts with setting up encrypted secrets. That part is for
-maintainers, and you can skip it. ==You do not need API keys or
-access to encrypted secrets.== The core work of every idea runs on your own
-computer, using local tests and recorded responses.
-
-## 2. Choose an idea
-
-Read [the ideas](/ideas/) and choose one. Read the whole page, including what
-is out of scope.
+The [Warm-up page](/warm-up/) gives the commands for every area: the API,
+the CLI, the MCP server and the app catalog. You never need an API key or
+encrypted configuration. If a step asks for one, tell us: that is a bug in
+our instructions.
 
 ## 3. Do a warm-up task
 
-Every idea lists warm-up tasks. They are small, real tasks: run something,
-read a fix and test it, or report what broke. Do at least one before you
-write a proposal.
+Every idea page lists warm-up tasks. They are small and real: run something,
+read a fix and test it, or report what broke on your system. Do at least one
+before you write a proposal.
 
 ## 4. Talk to us
 
-- Questions about an idea: open an issue in
+- **About an idea:** open an issue in
   [pollinations/gsoc](https://github.com/pollinations/gsoc/issues).
-- Quick questions: [Discord](https://discord.gg/k9F7SyTgqn).
-- Ask in public, so the answer helps everyone.
+- **Quick questions:** [Discord](https://discord.gg/k9F7SyTgqn).
+- Ask in public, so the answer helps the next person too. Private matters go
+  to the [contact address](/contact/).
 
 ## 5. Open a pull request
 
-Pull requests go to `pollinations/pollinations`. Explain what you changed and
-why, include tests, and respond to review. Follow the
+Pull requests go to
+[pollinations/pollinations](https://github.com/pollinations/pollinations).
+Say what you changed and why, include tests, and link the issue. Then respond
+to review: how you handle feedback matters as much as the code. Follow the
 [AI policy](/ai-policy/).
 
 ## 6. Write your proposal
 
-Use the [proposal template](/proposal/) and submit it on the
+Use the [proposal template](/proposal/) and read the
+[selection criteria](/selection/). Submit your proposal on the
 [official GSoC website](https://summerofcode.withgoogle.com/) between
-15 and 30 March 2027.
+15 and 30 March 2027 (18:00 UTC). ==Proposals sent anywhere else are not
+considered.==

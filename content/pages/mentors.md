@@ -1,27 +1,33 @@
 ---
 title: Mentors
-description: The mentors for Pollinations' Google Summer of Code 2027 project ideas, and how mentoring works - primary and backup mentors, weekly check-ins.
+description: The proposed mentors for Pollinations' Google Summer of Code 2027 project ideas, which ideas each one mentors, and how mentoring will work.
 heading: The *mentors*
-lead: Every idea has two mentors. Usually one is your main contact and the other is the backup; Drop-in Ready is co-mentored.
+lead: Every idea has two mentors. Usually one is your main contact and the other is the backup; Drop-in Ready is co-mentored. Mentors are still being confirmed.
 tldr:
-  - Two mentors on every idea.
+  - Two mentors on every idea, so you are never left without help.
   - ==A weekly check-in, and review on every pull request.==
   - If one mentor is away, the other takes over.
-  - Mentors are still being confirmed (December 2026).
+  - "Mentors are still being confirmed (December 2026)."
+  - Questions for a mentor go in public, on GitHub or Discord.
+next:
+  - /ideas/
+  - /contact/
+  - /selection/
 ---
 
-> **Draft (December 2026):** mentors are still being confirmed.
+## How mentoring will work
 
-## Mentors
+- **A weekly check-in** with your primary mentor, by video call or in writing,
+  and short written updates in between.
+- **Review on every pull request**, from one of your two mentors.
+- **Cover.** If your primary mentor is away, the backup mentor takes over, so
+  your work doesn't stop.
+- **Evaluations.** Your mentors complete Google's midterm and final
+  evaluations, and they tell you how you are doing well before either one.
 
-- **Thomas Haferlach** ([@voodoohop](https://github.com/voodoohop)): founder
-  of Pollinations.
-- **Ayushman Bhattacharya**
-  ([@Circuit-Overtime](https://github.com/Circuit-Overtime)): Pollinations
-  maintainer and programme lead.
+## How to reach a mentor
 
-## How mentoring works
-
-- A weekly check-in with your primary mentor, and written updates in between.
-- Code review on every pull request.
-- If your primary mentor is away, the backup mentor takes over.
+Ask about an idea in an issue in
+[pollinations/gsoc](https://github.com/pollinations/gsoc/issues) or on
+[Discord](https://discord.gg/k9F7SyTgqn), so everyone can see the answer.
+Mentors don't take private requests for review or for help with a proposal.

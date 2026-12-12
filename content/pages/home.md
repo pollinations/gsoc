@@ -1,35 +1,58 @@
 ---
 title: Pollinations at Google Summer of Code 2027
 description: Pollinations is applying to be a Google Summer of Code 2027 mentoring organisation. Four project ideas, two mentors each, no API keys needed.
-heading: Your first big open-source project, *mentored*
-lead: Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027. Pick one of four project ideas in open AI infrastructure and build it with two mentors beside you.
+heading: Build open AI tools, *with mentors beside you*
+lead: Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027. Choose one of four project ideas in an open-source AI platform, and build it over the summer with two mentors.
 tldr:
-  - Pollinations is applying to be a GSoC 2027 mentoring organisation. Google announces accepted organisations on 18 February 2027.
-  - [Four project ideas](/ideas/), from a 90-hour Easy project to a 350-hour Hard one.
-  - The core of every idea runs on your own computer, without API keys.
+  - Pollinations is applying to Google Summer of Code 2027. Google announces the accepted organisations on 18 February 2027.
+  - "[Four project ideas](/ideas/): one of 90 hours, two of 175 and one of 350."
+  - ==You need no API key, paid account or secret== to set up the code or do a warm-up task.
   - We plan to mentor one contributor, with two mentors on every idea.
-  - ==Start now: pick an idea and do a warm-up task.== Applications run 15–30 March 2027.
+  - "Start now: [set up the code](/warm-up/) and pick a warm-up task. Applications open on 15 March 2027."
+next:
+  - /ideas/
+  - /contributor-guide/
+  - /about/
 ---
 
-## What Pollinations is
+## What is Google Summer of Code?
 
-[Pollinations](https://pollinations.ai) is open infrastructure for AI
-builders: one API for images, video, speech, music and text, plus an SDK, a
-command-line tool and an MCP server for AI agents. It is built in the open at
-[pollinations/pollinations](https://github.com/pollinations/pollinations)
-under the MIT licence, and its community has published over 1,000 apps built
-on it.
+[Google Summer of Code](https://summerofcode.withgoogle.com/) (GSoC) is a
+programme run by Google. People new to open source spend part of the year
+working on an open-source project, with guidance from its mentors. Google pays
+each contributor a stipend.
 
-## What you would work on
+- **Google** runs the programme and chooses the mentoring organisations.
+- **Mentoring organisations**, such as Pollinations hopes to be, publish
+  project ideas and provide mentors.
+- **Contributors** choose an idea, write a proposal and, if selected, work on
+  it with their mentors.
 
-Each idea is real work the maintainers need, in a part of Pollinations you
-can run on your own computer:
+## What is Pollinations?
 
-- **Drop-in Ready**: prove Pollinations works with the official OpenAI and
-  Anthropic SDKs.
-- **One Spec, Every Client**: test the SDK, CLI and MCP server against one API
-  description.
-- **Trusted App Catalog**: make the community app catalog measurably reliable.
-- **Build Anywhere**: make the repository work on Windows and macOS.
+[Pollinations](https://pollinations.ai) is open-source AI for people who make
+things. One API creates text, images, video, audio and more, and the same
+models work from an SDK, a command-line tool and an MCP server for AI agents.
+The code that runs it is public at
+[pollinations/pollinations](https://github.com/pollinations/pollinations),
+under the MIT licence. Over 1,000 community apps built on Pollinations are
+listed in its [app catalog](https://pollinations.ai/apps).
 
-See [the ideas](/ideas/) for sizes, mentors and warm-up tasks.
+Read more on the [About page](/about/).
+
+## Who these ideas are for
+
+- You can read and write TypeScript or JavaScript.
+- You like making things reliable: tests, tools and clear behaviour.
+- You want your work to be used by real developers when the summer ends.
+
+You don't need to know about AI models. Every idea is about the code around
+them: APIs, clients, tests and tooling.
+
+## How to start
+
+1. **[Choose an idea](/ideas/)** and read its page to the end.
+2. **[Set up the code](/warm-up/)** on your own computer. No keys needed.
+3. **Do a warm-up task** from the idea's page, and open a pull request.
+4. **[Write your proposal](/proposal/)** and submit it on the official GSoC
+   website between 15 and 30 March 2027.
