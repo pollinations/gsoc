@@ -39,3 +39,27 @@ html {
         padding-inline: 4.5rem;
     }
 }
+
+/* Highlighter: ==text== in content/ renders as <mark>, a marker-pen stroke in
+   the brand accent. Use it for the one line a reader must not miss. */
+.site-mark {
+    padding: 0 0.12em;
+    color: inherit;
+    background: linear-gradient(
+            100deg,
+            transparent 0,
+            color-mix(in oklch, var(--polli-color-brand-accent) 80%, transparent) 0.4em,
+            color-mix(in oklch, var(--polli-color-brand-accent) 65%, transparent) 60%,
+            color-mix(in oklch, var(--polli-color-brand-accent) 85%, transparent) calc(100% - 0.3em),
+            transparent 100%
+        )
+        0 70% / 100% 62% no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.dark .site-mark {
+    color: var(--polli-color-brand-dark);
+    background-size: 100% 100%;
+    border-radius: 0.2em;
+}

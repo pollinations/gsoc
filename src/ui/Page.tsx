@@ -1,7 +1,7 @@
 import { ContentHeader, LinkCard } from "@pollinations/ui";
-import { Prose } from "@pollinations/ui/markdown";
 import { Fragment, type ReactNode, useEffect } from "react";
-import { type Doc, ideas, list, mentorName, prepareMarkdown, text } from "../content";
+import { type Doc, ideas, list, mentorName, text } from "../content";
+import { Markdown } from "./Markdown";
 
 const SITE_TITLE = "Pollinations GSoC 2027";
 
@@ -27,22 +27,45 @@ export function Heading({ value }: { value: string }) {
     );
 }
 
+/**
+ * The TL;DR under the page header: three to six numbered points from `tldr:`
+ * in the front matter, as inline Markdown. ==text== highlights the one line a
+ * reader must not miss.
+ */
 export function Tldr({ items }: { items: string[] }) {
     if (items.length === 0) return null;
     return (
-        <section aria-label="In short" className="flex max-w-3xl flex-col gap-3">
-            <h2 className="font-subheading text-sm uppercase tracking-wide text-theme-text-muted">
-                In short
-            </h2>
-            <ul className="flex list-disc flex-col gap-1 pl-5">
+        <aside
+            aria-label="TL;DR: the short version"
+            className="flex max-w-3xl flex-col gap-3 border-y border-theme-border py-5"
+        >
+            <p className="font-subheading text-sm uppercase tracking-wide text-theme-text-muted">TL;DR</p>
+            <ol className="flex list-decimal flex-col gap-2 pl-6">
                 {items.map((item) => (
                     <li key={item}>
-                        <Prose className="[&_p]:m-0">{prepareMarkdown(item)}</Prose>
+                        <Markdown className="[&_p]:m-0">{item}</Markdown>
                     </li>
                 ))}
-            </ul>
-        </section>
+            </ol>
+        </aside>
     );
+}
+
+/** An idea's TL;DR, built from its front matter so it always matches the page. */
+export function ideaTldr(idea: Doc): string[] {
+    const primary = mentorName(idea.data.primary_mentor);
+    const backup = mentorName(idea.data.backup_mentor);
+    const mentors =
+        idea.data.co_mentored === true
+            ? `Mentors: ${primary} and ${backup}, co-mentoring.`
+            : `Mentors: ${primary} (primary) and ${backup} (backup).`;
+    return [
+        `**In short:** ${text(idea.data.in_short)}`,
+        `${text(idea.data.size_hours)} hours · ${text(idea.data.difficulty)} · ${text(idea.data.theme)}`,
+        mentors,
+        `First step: [set up the repository](${text(idea.data.setup)}), then ==pick a [warm-up task](#warm-up-tasks)==.`,
+        `[See all ${ideas.length} ideas](/ideas), with size, difficulty and mentors.`,
+    ];
 }
 
 export function MarkdownPage({ doc, children }: { doc: Doc; children?: ReactNode }) {
@@ -58,7 +81,7 @@ export function MarkdownPage({ doc, children }: { doc: Doc; children?: ReactNode
             />
             <Tldr items={list(doc.data.tldr)} />
             {children}
-            <Prose className="max-w-3xl">{prepareMarkdown(doc.body)}</Prose>
+            <Markdown className="max-w-3xl">{doc.body}</Markdown>
         </article>
     );
 }

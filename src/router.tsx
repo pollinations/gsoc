@@ -1,14 +1,14 @@
 import { Button, ContentHeader, cn } from "@pollinations/ui";
-import { Prose } from "@pollinations/ui/markdown";
 import {
     createRootRoute,
     createRoute,
     createRouter,
     Outlet,
 } from "@tanstack/react-router";
-import { ideas, pages, prepareMarkdown, text } from "./content";
+import { ideas, pages, text } from "./content";
 import { SiteFooter, SiteHeader } from "./ui/Chrome";
-import { IdeaCards, IdeaFacts, MarkdownPage, useTitle } from "./ui/Page";
+import { Markdown } from "./ui/Markdown";
+import { IdeaCards, IdeaFacts, ideaTldr, MarkdownPage, Tldr, useTitle } from "./ui/Page";
 
 const pageCardClassName =
     "flex flex-col gap-12 overflow-clip rounded-block bg-surface-block px-5 py-10 max-sm:first:rounded-t-none max-sm:last:rounded-b-none sm:gap-18 sm:px-8 sm:py-16 md:px-18";
@@ -94,8 +94,9 @@ function IdeaPage() {
                 subtitle={text(idea.data.summary)}
                 variant="page"
             />
+            <Tldr items={ideaTldr(idea)} />
             <IdeaFacts idea={idea} />
-            <Prose className="max-w-3xl">{prepareMarkdown(idea.body)}</Prose>
+            <Markdown className="max-w-3xl">{idea.body}</Markdown>
             <div>
                 <Button as="a" href="/proposal" intent="brand" size="lg">
                     Write a proposal for this idea

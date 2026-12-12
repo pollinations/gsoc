@@ -81,11 +81,6 @@ export function mentorName(login: FrontValue | undefined): string {
     return MENTORS[key] ?? key;
 }
 
-/** `==text==` marks key text in the content; render it as bold. */
-export function prepareMarkdown(markdown: string): string {
-    return markdown.replace(/==(.+?)==/g, "**$1**");
-}
-
 export function text(value: FrontValue | undefined): string {
     return Array.isArray(value) ? value.join(" ") : String(value ?? "");
 }
