@@ -5,7 +5,7 @@ import {
     createRouter,
     Outlet,
 } from "@tanstack/react-router";
-import { ideas, pages, text } from "./content";
+import { DRAFT, ideas, pages, text } from "./content";
 import { SiteFooter, SiteHeader } from "./ui/Chrome";
 import { Markdown } from "./ui/Markdown";
 import { IdeaCards, IdeaFacts, ideaTldr, MarkdownPage, Tldr, useTitle } from "./ui/Page";
@@ -17,6 +17,18 @@ const rootRoute = createRootRoute({
     component: () => (
         <div className="flex min-h-dvh flex-col bg-app-bg font-body text-theme-text-base">
             <SiteHeader />
+            {DRAFT && (
+                <div className="site-shell site-page-shell mb-3">
+                    <p
+                        role="note"
+                        className="rounded-block border border-theme-border px-5 py-3 text-sm sm:px-8 md:px-18"
+                    >
+                        <strong>Draft, December 2026.</strong> Pollinations is preparing its
+                        application. The ideas and mentors on this site are proposals and are not
+                        yet confirmed.
+                    </p>
+                </div>
+            )}
             <div className="site-shell site-page-shell flex flex-1 flex-col sm:mb-6">
                 <main className={cn("flex flex-1 flex-col", pageCardClassName)}>
                     <Outlet />
@@ -29,7 +41,7 @@ const rootRoute = createRootRoute({
 });
 
 function NotFound() {
-    useTitle("Page not found");
+    useTitle("Page not found", undefined, true);
     return (
         <section className="flex flex-col gap-8">
             <ContentHeader
@@ -84,7 +96,11 @@ const ideaRoute = createRoute({
 function IdeaPage() {
     const { slug } = ideaRoute.useParams();
     const idea = ideas.find((item) => item.slug === slug);
-    useTitle(idea ? text(idea.data.title) : "Page not found");
+    useTitle(
+        idea ? text(idea.data.title) : "Page not found",
+        idea ? text(idea.data.summary) : undefined,
+        !idea,
+    );
     if (!idea) return <NotFound />;
     return (
         <article className="flex flex-col gap-10">

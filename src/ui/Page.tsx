@@ -1,14 +1,38 @@
 import { ContentHeader, LinkCard } from "@pollinations/ui";
 import { Fragment, type ReactNode, useEffect } from "react";
-import { type Doc, ideas, list, mentorName, text } from "../content";
+import { DRAFT, type Doc, ideas, list, mentorName, text } from "../content";
 import { Markdown } from "./Markdown";
 
 const SITE_TITLE = "Pollinations GSoC 2027";
+const MAX_TITLE = 60;
+const MENTORS_LABEL = DRAFT ? "Proposed mentors" : "Mentors";
 
-export function useTitle(title: string) {
+function setMeta(name: string, content: string) {
+    let tag = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    if (!tag) {
+        tag = document.createElement("meta");
+        tag.name = name;
+        document.head.append(tag);
+    }
+    tag.content = content;
+}
+
+/**
+ * Sets the tab title (with the site name when it still fits in 60 characters),
+ * the meta description, and noindex for pages that don't exist.
+ */
+export function useTitle(title: string, description?: string, noindex = false) {
     useEffect(() => {
-        document.title = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
-    }, [title]);
+        const full = `${title} · ${SITE_TITLE}`;
+        document.title = title.includes("Pollinations") || full.length > MAX_TITLE ? title : full;
+        if (description) setMeta("description", description);
+        setMeta("robots", noindex ? "noindex" : "index, follow");
+    }, [title, description, noindex]);
+}
+
+/** The GitHub page of an issue or pull request in the main repository. */
+export function issueUrl(number: string) {
+    return `https://github.com/pollinations/pollinations/issues/${number}`;
 }
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
@@ -57,8 +81,8 @@ export function ideaTldr(idea: Doc): string[] {
     const backup = mentorName(idea.data.backup_mentor);
     const mentors =
         idea.data.co_mentored === true
-            ? `Mentors: ${primary} and ${backup}, co-mentoring.`
-            : `Mentors: ${primary} (primary) and ${backup} (backup).`;
+            ? `${MENTORS_LABEL}: ${primary} and ${backup}, co-mentoring.`
+            : `${MENTORS_LABEL}: ${primary} (primary) and ${backup} (backup).`;
     return [
         `**In short:** ${text(idea.data.in_short)}`,
         `${text(idea.data.size_hours)} hours · ${text(idea.data.difficulty)} · ${text(idea.data.theme)}`,
@@ -70,7 +94,7 @@ export function ideaTldr(idea: Doc): string[] {
 
 export function MarkdownPage({ doc, children }: { doc: Doc; children?: ReactNode }) {
     const title = text(doc.data.title);
-    useTitle(title);
+    useTitle(title, doc.data.description ? text(doc.data.description) : undefined);
     return (
         <article className="flex flex-col gap-10">
             <ContentHeader
@@ -100,7 +124,8 @@ export function IdeaCards() {
                         </span>
                         <span className="text-theme-text-base">{text(idea.data.in_short)}</span>
                         <span className="text-sm text-theme-text-muted">
-                            {mentorName(idea.data.primary_mentor)} and {mentorName(idea.data.backup_mentor)}
+                            {MENTORS_LABEL}: {mentorName(idea.data.primary_mentor)} and{" "}
+                            {mentorName(idea.data.backup_mentor)}
                         </span>
                     </div>
                 </LinkCard>
@@ -116,7 +141,7 @@ export function IdeaFacts({ idea }: { idea: Doc }) {
         ["Difficulty", text(idea.data.difficulty)],
         ["Theme", text(idea.data.theme)],
         [
-            "Mentors",
+            MENTORS_LABEL,
             coMentored
                 ? `${mentorName(idea.data.primary_mentor)} and ${mentorName(idea.data.backup_mentor)} (co-mentored)`
                 : `${mentorName(idea.data.primary_mentor)} (primary), ${mentorName(idea.data.backup_mentor)} (backup)`,
@@ -136,7 +161,31 @@ export function IdeaFacts({ idea }: { idea: Doc }) {
                 <a className="underline underline-offset-4" href={text(idea.data.repository)}>
                     {text(idea.data.repository).replace("https://github.com/", "")}
                 </a>
+                {" · "}
+                <a className="underline underline-offset-4" href={text(idea.data.setup)}>
+                    setup
+                </a>
             </dd>
+            {list(idea.data.related_issues).length > 0 && (
+                <>
+                    <dt className="text-sm text-theme-text-muted">Related issues</dt>
+                    <dd>
+                        <ul className="flex flex-col gap-1">
+                            {list(idea.data.related_issues).map((issue) => {
+                                const [number, ...rest] = issue.split(" ");
+                                return (
+                                    <li key={issue}>
+                                        <a className="underline underline-offset-4" href={issueUrl(number)}>
+                                            #{number}
+                                        </a>{" "}
+                                        {rest.join(" ")}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </dd>
+                </>
+            )}
         </dl>
     );
 }

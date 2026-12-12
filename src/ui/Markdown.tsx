@@ -6,41 +6,61 @@ import remarkGfm from "remark-gfm";
 /**
  * Markdown for content/. Same look as Prose in @pollinations/ui, plus one
  * extra: ==text== becomes <mark>, the highlighter used for the one line a
- * reader must not miss. Code is left alone.
+ * reader must not miss, and #1234 links to that issue. Code is left alone.
  */
 
 type MdNode = {
     type: string;
     value?: string;
+    url?: string;
     children?: MdNode[];
     data?: { hName?: string };
 };
 
 const HIGHLIGHT = /==([^=\n][^=\n]*?)==/g;
+// "#21848" after a space, bracket or line start: an issue or pull request.
+const ISSUE = /(^|[\s(])#(\d{3,6})\b/g;
+const ISSUES_URL = "https://github.com/pollinations/pollinations/issues/";
+
+function splitIssues(value: string): MdNode[] {
+    const out: MdNode[] = [];
+    let last = 0;
+    for (const match of value.matchAll(ISSUE)) {
+        const start = (match.index ?? 0) + match[1].length;
+        if (start > last) out.push({ type: "text", value: value.slice(last, start) });
+        out.push({
+            type: "link",
+            url: ISSUES_URL + match[2],
+            children: [{ type: "text", value: `#${match[2]}` }],
+        });
+        last = start + match[2].length + 1;
+    }
+    if (last < value.length) out.push({ type: "text", value: value.slice(last) });
+    return out;
+}
 
 function splitHighlights(value: string): MdNode[] {
     const out: MdNode[] = [];
     let last = 0;
     for (const match of value.matchAll(HIGHLIGHT)) {
         const start = match.index ?? 0;
-        if (start > last) out.push({ type: "text", value: value.slice(last, start) });
+        if (start > last) out.push(...splitIssues(value.slice(last, start)));
         out.push({
             type: "highlight",
             data: { hName: "mark" },
-            children: [{ type: "text", value: match[1] }],
+            children: splitIssues(match[1]),
         });
         last = start + match[0].length;
     }
-    if (last < value.length) out.push({ type: "text", value: value.slice(last) });
+    if (last < value.length) out.push(...splitIssues(value.slice(last)));
     return out;
 }
 
 function walk(node: MdNode) {
-    if (!node.children) return;
+    // Text that is already a link keeps its own target.
+    if (!node.children || node.type === "link") return;
     node.children = node.children.flatMap((child) => {
-        if (child.type === "text" && child.value?.includes("==")) {
-            return splitHighlights(child.value);
-        }
+        if (child.type === "text" && child.value) return splitHighlights(child.value);
         walk(child);
         return [child];
     });

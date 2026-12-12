@@ -71,6 +71,12 @@ export const pages: Record<string, Doc> = Object.fromEntries(
     }),
 );
 
+/**
+ * True until the ideas and mentors are agreed. Shows a draft banner on every
+ * page and marks mentor names as proposed. Set to false once confirmed.
+ */
+export const DRAFT = true;
+
 export const MENTORS: Record<string, string> = {
     voodoohop: "Thomas Haferlach",
     "Circuit-Overtime": "Ayushman Bhattacharya",
