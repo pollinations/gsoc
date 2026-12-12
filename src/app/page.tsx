@@ -37,7 +37,7 @@ export default function Home() {
                 />
             </HeroScene>
 
-            <Tldr items={page.tldr} />
+            <Tldr items={page.tldr} layout="grid" />
 
             <section aria-labelledby="key-dates" className="site-section">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">

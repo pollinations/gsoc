@@ -150,20 +150,6 @@ body {
 .site-section {
     @apply flex flex-col gap-5;
 }
-.site-intro {
-    @apply flex flex-col gap-8;
-}
-/* Title on the left, TL;DR on the right, so wide screens have no empty half. */
-@media (min-width: 64rem) {
-    .site-intro-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        /* The title block is usually shorter than the TL;DR: centre it
-           beside the TL;DR so neither column leaves an empty patch. */
-        align-items: center;
-        gap: 4rem;
-    }
-}
 
 /* Page titles: the body face at a lighter weight than the package's display
    face, with the emphasised phrase in Fraunces. */

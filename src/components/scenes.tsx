@@ -7,7 +7,24 @@ import type { ReactNode } from "react";
  * one that matches the theme, so the header toggle switches them instantly.
  * The pictures are decoration only (alt="").
  */
-export type Scene = "home-hero" | "apps-hero" | "home-quests" | "community-closing";
+export type Scene = "home-hero" | "apps-hero" | "play-hero" | "community-hero" | "home-quests" | "community-closing";
+
+/** The scene beside each page's title, by page group. Anything not listed uses the notice board. */
+const PAGE_SCENES: Record<string, Scene> = {
+    about: "apps-hero",
+    "why-pollinations": "apps-hero",
+    ideas: "play-hero",
+    "contributor-guide": "home-quests",
+    "warm-up": "home-quests",
+    proposal: "home-quests",
+    selection: "home-quests",
+    timeline: "home-quests",
+    "ai-policy": "home-quests",
+};
+
+export function sceneFor(slug: string): Scene {
+    return PAGE_SCENES[slug] ?? "community-hero";
+}
 
 function ScenePicture({ scene, className, eager = false }: { scene: Scene; className: string; eager?: boolean }) {
     return (

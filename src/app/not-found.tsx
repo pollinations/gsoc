@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ClosingScene } from "@/components/scenes";
+import { ClosingScene, HeroScene } from "@/components/scenes";
 import { Button, ContentHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -11,17 +11,19 @@ export const metadata: Metadata = {
 export default function NotFound() {
     return (
         <article className="site-page">
-            <ContentHeader
-                eyebrow="404"
-                title="That page flew away."
-                subtitle="The link may be outdated, or the page may have moved."
-                variant="page"
-            />
-            <div>
-                <Button as="a" href="/" intent="brand" size="lg">
-                    Back to the GSoC home
-                </Button>
-            </div>
+            <HeroScene scene="community-hero" compact>
+                <ContentHeader
+                    eyebrow="404"
+                    title="That page flew away."
+                    subtitle="The link may be outdated, or the page may have moved."
+                    variant="page"
+                />
+                <div>
+                    <Button as="a" href="/" intent="brand" size="lg">
+                        Back to the GSoC home
+                    </Button>
+                </div>
+            </HeroScene>
             <ClosingScene />
         </article>
     );

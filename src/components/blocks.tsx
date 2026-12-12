@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { ADMINS, DRAFT, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, type Person, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
-import { ClosingScene, HeroScene, type Scene } from "./scenes";
+import { ClosingScene, HeroScene, sceneFor } from "./scenes";
 import { ContentHeader, GitHubIcon, LinkCard } from "./ui";
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
@@ -129,58 +129,20 @@ export function PageHeader({ page, eyebrow = "Google Summer of Code 2027" }: { p
     );
 }
 
-/** The page title beside its TL;DR on wide screens, stacked on phones. */
-export function PageIntro({ header, tldr }: { header: ReactNode; tldr: string[] }) {
-    return (
-        <div className={tldr.length > 0 ? "site-intro site-intro-split" : "site-intro"}>
-            {header}
-            <Tldr items={tldr} />
-        </div>
-    );
-}
-
 /**
- * A content page: breadcrumbs, header with TL;DR, graphic, body with "On this
- * page", "What next", closing scene. With `graphicFirst` the diagram comes
- * straight after the title and the TL;DR follows it as a row of points.
+ * A content page: a hero with the breadcrumbs, title and the page's painted
+ * scene; the TL;DR under it as numbered points; then the graphic, the body
+ * with "On this page", "What next" and the closing scene.
  */
-export function MarkdownPage({
-    page,
-    graphic,
-    graphicFirst = false,
-    scene,
-    children,
-}: {
-    page: Page;
-    graphic?: ReactNode;
-    graphicFirst?: boolean;
-    /** A painted scene beside the title, as on the home page. */
-    scene?: Scene;
-    children?: ReactNode;
-}) {
-    const breadcrumbs = <Breadcrumbs trail={[{ label: page.title }]} />;
+export function MarkdownPage({ page, graphic, children }: { page: Page; graphic?: ReactNode; children?: ReactNode }) {
     return (
         <article className="site-page">
-            {scene ? (
-                <HeroScene scene={scene} compact>
-                    {breadcrumbs}
-                    <PageHeader page={page} />
-                </HeroScene>
-            ) : (
-                breadcrumbs
-            )}
-            {graphicFirst ? (
-                <>
-                    {!scene && <PageHeader page={page} />}
-                    {graphic}
-                    <Tldr items={page.tldr} layout="grid" />
-                </>
-            ) : (
-                <>
-                    <PageIntro header={<PageHeader page={page} />} tldr={page.tldr} />
-                    {graphic}
-                </>
-            )}
+            <HeroScene scene={sceneFor(page.slug)} compact>
+                <Breadcrumbs trail={[{ label: page.title }]} />
+                <PageHeader page={page} />
+            </HeroScene>
+            <Tldr items={page.tldr} layout="grid" />
+            {graphic}
             {children}
             <Body toc={page.toc}>
                 <Prose html={page.html} />
