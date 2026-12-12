@@ -5,7 +5,7 @@ heading: Why Pollinations *for GSoC*
 lead: Short answers to the questions a Google Summer of Code reviewer is likely to ask, each with a link to the public record behind it. Numbers were taken from GitHub on 12 December 2026. Pollinations is applying to be a mentoring organisation for 2027; Google decides.
 tldr:
   - Pollinations has been developed in public on GitHub ==since April 2021==, under the MIT licence.
-  - "In 2026 so far, over 5,000 pull requests written by people (not bots) were merged. 40 people had pull requests merged in the last 30 days."
+  - ==181 GitHub accounts== have committed to the code, and 40 had pull requests merged in the last 30 days.
   - Four ideas, each checked against the current code, with no-key setup and two proposed mentors.
   - Nothing here is commercial. ==No idea touches payments, pricing or credits.==
   - We applied in 2026 and were not selected. The last section compares our 2026 ideas page with this one.
@@ -23,10 +23,10 @@ Yes. The repository
 created on 15 April 2021 and all development happens there in public. On
 12 December 2026 it had 5,369 stars and 1,270 forks. From 1 January to
 12 December 2026,
-[5,019 pull requests written by people were merged](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-12+-author%3Aapp%2Fpollinations-ai+-author%3Aapp%2Fgithub-actions).
-That count leaves out the pull requests opened by the project's bots
-(`pollinations-ai[bot]` and `github-actions`), which the same search
-without those filters includes.
+[5,019 pull requests from human accounts were merged](https://github.com/pollinations/pollinations/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-12+-author%3Aapp%2Fpollinations-ai+-author%3Aapp%2Fgithub-actions),
+leaving out the project's bots (`pollinations-ai[bot]` and
+`github-actions`). Most of them come from the core team, who often work
+with AI coding agents; the next answer shows the wider community.
 
 ## Is the software under an OSI-approved licence?
 
