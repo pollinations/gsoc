@@ -15,6 +15,7 @@ export default function Home() {
     return (
         <article className="site-page">
             <HeroScene
+                compact
                 actions={
                     <>
                         <div className="flex flex-wrap gap-3">
