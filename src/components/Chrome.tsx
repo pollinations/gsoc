@@ -11,7 +11,8 @@ import {
     POLLINATIONS_URL,
 } from "@/data/site";
 import { SiteNav } from "./SiteNav";
-import { BrandMark, ColorModeToggle, DiscordIcon, GitHubIcon } from "./ui";
+import { ThemeToggle } from "./ThemeToggle";
+import { BrandMark, DiscordIcon, GitHubIcon } from "./ui";
 
 export function SiteHeader() {
     return (
@@ -32,7 +33,7 @@ export function SiteHeader() {
             <div className="flex items-center gap-1">
                 <SiteNav />
                 <div className="site-theme" title="Light or dark theme">
-                    <ColorModeToggle />
+                    <ThemeToggle />
                 </div>
             </div>
           </div>
