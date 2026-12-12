@@ -21,7 +21,7 @@ next:
 |---|---|---|
 | Primary mentor | Named on each [idea page](/ideas/) | Planning the work with the contributor, the weekly call, review of every pull request, and Google's evaluations |
 | Backup mentor | Named on each idea page | Reading every weekly report, joining reviews, and taking over whenever the primary mentor is away |
-| Organisation administrators | Being confirmed (December 2026) | Communication with Google, deadlines, evaluation oversight, mentor cover, and any concern a contributor raises |
+| Organisation administrators | Thomas Haferlach and Elliot Fouchy (proposed) | Communication with Google, deadlines, evaluation oversight, mentor cover, and any concern a contributor raises |
 | Contributor | Selected by Google's process | The agreed plan, a weekly report, asking for help early, and following the [Code of Conduct](/code-of-conduct/) |
 
 Drop-in Ready is co-mentored: both mentors share the primary role, and

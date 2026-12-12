@@ -6,7 +6,7 @@ theme: Community tooling
 size_hours: 175
 difficulty: Intermediate
 primary_mentor: Circuit-Overtime
-backup_mentor: voodoohop
+backup_mentor: fisventurous
 repository: https://github.com/pollinations/pollinations
 setup: /warm-up/
 summary: Measure how often app submissions are misread or wrongly pre-reviewed, fix what the numbers show, and flag listed apps that stop working.

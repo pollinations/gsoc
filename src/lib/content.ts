@@ -109,7 +109,7 @@ export type Mentor = { login: string; name: string; role: string };
 
 function mentor(login: string, file: string): Mentor {
     const known = MENTORS[login];
-    if (!known) throw new Error(`${file}: unknown mentor "${login}" (add them to MENTORS in src/data/site.ts)`);
+    if (!known) throw new Error(`${file}: unknown mentor "${login}" (add them to PEOPLE in src/data/site.ts, with mentor: true)`);
     return { login, ...known };
 }
 

@@ -1,14 +1,14 @@
 ---
-title: Mentors
-description: The proposed mentors for Pollinations' Google Summer of Code 2027 project ideas, which ideas each one mentors, and how mentoring will work.
-heading: The *mentors*
-lead: Every idea has two mentors. Usually one is your main contact and the other is the backup; Drop-in Ready is co-mentored. Mentors are still being confirmed.
+title: Mentors and administrators
+description: The proposed mentors and organisation administrators for Pollinations' Google Summer of Code 2027 ideas, who mentors what, and how mentoring works.
+heading: Mentors and *administrators*
+lead: Four mentors and two organisation administrators. Every idea has two mentors, so you are never left without help. Names are still being confirmed (December 2026).
 tldr:
-  - Two mentors on every idea, so you are never left without help.
-  - ==A weekly check-in, and review on every pull request.==
+  - "Four mentors: Thomas Haferlach, Ayushman Bhattacharya, fisven and Anumit Kumar Dutta."
+  - "Two organisation administrators: Thomas Haferlach and Elliot Fouchy."
+  - ==Two mentors on every idea, a weekly check-in, and review on every pull request.==
   - If one mentor is away, the other takes over.
-  - "Mentors are still being confirmed (December 2026)."
-  - Questions for a mentor go in public, on GitHub or Discord.
+  - Everyone here is proposed until they confirm.
 next:
   - /operations/
   - /ideas/

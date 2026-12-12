@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { MENTORS, siteMapEntry } from "@/data/site";
+import { ADMINS, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
 import { ContentHeader, LinkCard } from "./ui";
 
@@ -283,5 +283,71 @@ export function MentorCards() {
                 );
             })}
         </section>
+    );
+}
+
+/**
+ * Google's unmodified GSoC logo, on its own light tile with a plain label
+ * above it, and never in a lockup with the Pollinations mark (Google's brand
+ * guidelines). Not used as a favicon or social card.
+ */
+export function GsocMark() {
+    return (
+        <figure className="gsoc-mark">
+            <figcaption>{GSOC_LOGO_LABEL}</figcaption>
+            <div className="gsoc-tile">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={GSOC_LOGO.src} width={GSOC_LOGO.width} height={GSOC_LOGO.height} alt={GSOC_LOGO.alt} decoding="async" />
+            </div>
+        </figure>
+    );
+}
+
+/** The organisation administrators, with what they are responsible for. */
+export function AdminCards() {
+    return (
+        <section aria-labelledby="administrators" className="flex flex-col gap-4">
+            <h2 id="administrators" className="site-section-title">
+                Organisation administrators
+            </h2>
+            <p className="max-w-3xl text-theme-text-soft">
+                Administrators handle communication with Google, deadlines, evaluation oversight, mentor cover and any
+                concern a contributor raises.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+                {ADMINS.map((admin) => (
+                    <div key={admin.login} className="site-mentor-card">
+                        <div className="flex items-center gap-4">
+                            <MentorFace login={admin.login} name={admin.name} size={64} />
+                            <div>
+                                <p className="font-subheading text-xl text-theme-text-strong">{admin.name}</p>
+                                <p className="text-sm text-theme-text-muted">
+                                    {admin.role}
+                                    {admin.mentor ? " · also a mentor" : ""}
+                                </p>
+                                <a href={`https://github.com/${admin.login}`} className="text-sm">
+                                    @{admin.login}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+/** The Mentors page: mentors first, then administrators. */
+export function People() {
+    return (
+        <div className="flex flex-col gap-10">
+            <section aria-labelledby="mentor-cards" className="flex flex-col gap-4">
+                <h2 id="mentor-cards" className="site-section-title">
+                    Mentors
+                </h2>
+                <MentorCards />
+            </section>
+            <AdminCards />
+        </div>
     );
 }

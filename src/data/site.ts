@@ -39,11 +39,35 @@ export const GSOC_URL = "https://summerofcode.withgoogle.com/";
 export const GSOC_TRADEMARK_NOTICE =
     "Google Summer of Code and the GSoC logo are trademarks of Google LLC. Pollinations is not affiliated with or endorsed by Google.";
 
-/** GitHub login to display name and role, for the mentors named in content/ideas. */
-export const MENTORS: Record<string, { name: string; role: string }> = {
-    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations" },
-    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Maintainer and programme lead" },
+/**
+ * Everyone named on the site, by GitHub login. `mentor` people can be named on
+ * ideas; `admin` people are the organisation administrators. Names marked
+ * "to confirm" are taken from GitHub and replaced once each person confirms.
+ */
+export type Person = {
+    readonly name: string;
+    readonly role: string;
+    readonly mentor: boolean;
+    readonly admin: boolean;
 };
+
+export const PEOPLE: Record<string, Person> = {
+    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations", mentor: true, admin: true },
+    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Pollinations maintainer, GSoC programme lead", mentor: true, admin: false },
+    fisventurous: { name: "fisven", role: "Pollinations contributor (CLI, CI and the app catalog)", mentor: true, admin: false },
+    gggff123: { name: "Anumit Kumar Dutta", role: "Pollinations contributor (sign-in and tool calls)", mentor: true, admin: false },
+    ElliotEtag: { name: "Elliot Fouchy", role: "Pollinations core maintainer", mentor: false, admin: true },
+};
+
+export const MENTORS = Object.fromEntries(Object.entries(PEOPLE).filter(([, person]) => person.mentor));
+export const ADMINS = Object.entries(PEOPLE)
+    .filter(([, person]) => person.admin)
+    .map(([login, person]) => ({ login, ...person }));
+
+/** Google's unmodified logo, from developers.google.com/open-source/gsoc/resources/media (see NOTICE). */
+export const GSOC_LOGO = { src: "/brand/gsoc/GSoC-Horizontal.png", width: 920, height: 147, alt: "Google Summer of Code logo" } as const;
+/** Shown above the GSoC logo. Google's brand guidelines: never in a lockup with the Pollinations mark. */
+export const GSOC_LOGO_LABEL = "Pollinations is applying to";
 
 export type NavItem = { readonly href: string; readonly label: string };
 

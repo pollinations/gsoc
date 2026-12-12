@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MarkdownPage, MentorCards } from "@/components/blocks";
+import { MarkdownPage, People } from "@/components/blocks";
 import { PAGE_GRAPHICS } from "@/components/graphics";
 import { PAGES } from "@/lib/content";
 import { CONTENT_PAGE_SLUGS } from "@/lib/routes";
@@ -26,5 +26,5 @@ export default async function ContentPage({ params }: Props) {
     const page = CONTENT_PAGE_SLUGS.includes(slug) ? PAGES[slug] : undefined;
     if (!page) notFound();
     const graphic = PAGE_GRAPHICS[slug]?.();
-    return <MarkdownPage page={page} graphic={slug === "mentors" ? <MentorCards /> : graphic} />;
+    return <MarkdownPage page={page} graphic={slug === "mentors" ? <People /> : graphic} />;
 }

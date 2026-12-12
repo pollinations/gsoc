@@ -63,11 +63,17 @@ payments, pricing or account balances.
 
 ## Who mentors, and is there enough capacity?
 
-Two proposed mentors, [Thomas Haferlach and Ayushman
-Bhattacharya](/mentors/), are named on every idea, and we plan to mentor
-==one contributor== in 2027, so that contributor has two mentors' full
-attention. Mentors and organisation administrators are still being
-confirmed (December 2026); this page will name them once they are.
+Four proposed mentors and two proposed organisation administrators, for
+==one planned contributor==:
+
+- **Mentors:** Thomas Haferlach (founder), Ayushman Bhattacharya
+  (maintainer), fisven and Anumit Kumar Dutta, who contribute to the CLI, CI,
+  sign-in and the app catalog. Every idea has two of them; no one is the
+  only mentor on any idea.
+- **Administrators:** Thomas Haferlach and Elliot Fouchy (core maintainer).
+
+Names are still being confirmed (December 2026). See
+[Mentors and administrators](/mentors/).
 
 ## Has Pollinations mentored before?
 
@@ -96,7 +102,7 @@ We applied in 2026 and were not selected. Since then:
   command an applicant needs, and none of them needs a secret.
 - **Sizes that fit the work.** One idea of 90 hours, two of 175 and one of
   350, so applicants can choose a size that suits them.
-- **Two mentors per idea, one contributor.** We ask for one slot, so the
-  contributor has two mentors.
+- **More people, one contributor.** Four mentors and two administrators,
+  two mentors on every idea, and we ask for one slot.
 - **A written operating plan.** [How we run the programme](/operations/)
   sets out the weekly rhythm, mentor cover, evaluations and escalation.

@@ -6,7 +6,7 @@ theme: Developer tools
 size_hours: 175
 difficulty: Intermediate
 primary_mentor: voodoohop
-backup_mentor: Circuit-Overtime
+backup_mentor: gggff123
 repository: https://github.com/pollinations/pollinations
 setup: /warm-up/
 summary: Give the Pollinations SDK, CLI and MCP server one shared set of test cases, partly taken from gen's OpenAPI description, so a fix in one holds in all three.

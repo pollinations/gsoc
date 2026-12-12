@@ -1,3 +1,10 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/pollinations/lockup-stacked-white.svg" />
+    <img src="public/brand/pollinations/lockup-stacked-black.svg" alt="Pollinations" width="128" />
+  </picture>
+</div>
+
 # Pollinations and Google Summer of Code 2027
 
 Pollinations is applying to be a mentoring organisation for
@@ -5,8 +12,8 @@ Pollinations is applying to be a mentoring organisation for
 Google decides which organisations take part; it publishes the list on
 18 February 2027.
 
-[Pollinations](https://pollinations.ai) is open infrastructure for AI builders:
-one API for images, video, speech, music and text, built in the open at
+[Pollinations](https://pollinations.ai) is open-source AI for people who make
+things: one API for text, images, video, audio and more, built in the open at
 [pollinations/pollinations](https://github.com/pollinations/pollinations)
 (MIT licence).
 
@@ -20,12 +27,17 @@ We plan to mentor **one contributor** in 2027, with two mentors on every idea.
 | Idea | Size | Difficulty | Proposed mentors |
 |---|---|---|---|
 | [Drop-in Ready: OpenAI and Anthropic SDK compatibility](content/ideas/drop-in-ready.md) | 350 h (175 h core) | Hard | Thomas Haferlach and Ayushman Bhattacharya (co-mentoring) |
-| [One Spec, Every Client: SDK, CLI and MCP on OpenAPI](content/ideas/one-spec-every-client.md) | 175 h | Intermediate | Thomas Haferlach, Ayushman Bhattacharya |
-| [Trusted App Catalog: measured intake, healthy listings](content/ideas/trusted-app-catalog.md) | 175 h | Intermediate | Ayushman Bhattacharya, Thomas Haferlach |
-| [Build Anywhere: Pollinations on Windows and macOS](content/ideas/build-anywhere.md) | 90 h | Easy | Ayushman Bhattacharya, Thomas Haferlach |
+| [One Spec, Every Client: SDK, CLI and MCP on OpenAPI](content/ideas/one-spec-every-client.md) | 175 h | Intermediate | Thomas Haferlach, Anumit Kumar Dutta |
+| [Trusted App Catalog: measured intake, healthy listings](content/ideas/trusted-app-catalog.md) | 175 h | Intermediate | Ayushman Bhattacharya, fisven |
+| [Build Anywhere: Pollinations on Windows and macOS](content/ideas/build-anywhere.md) | 90 h | Easy | Ayushman Bhattacharya, fisven |
 
 For the other ideas, the first mentor named is the primary mentor and the
 second is the backup.
+
+**Proposed organisation administrators:** Thomas Haferlach and Elliot Fouchy.
+**Proposed mentors:** Thomas Haferlach, Ayushman Bhattacharya, fisven
+([@fisventurous](https://github.com/fisventurous)) and Anumit Kumar Dutta
+([@gggff123](https://github.com/gggff123)).
 
 ## How to get involved
 
@@ -60,6 +72,9 @@ engines until it is built with `NEXT_PUBLIC_SITE_LAUNCHED=true`.
 
 Content and code are under the [MIT licence](LICENSE). Everyone taking part
 follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+The logos are explained in [TRADEMARKS.md](TRADEMARKS.md) and credited in
+[NOTICE](NOTICE).
 
 Google Summer of Code and the GSoC logo are trademarks of Google LLC.
 Pollinations is not affiliated with or endorsed by Google.

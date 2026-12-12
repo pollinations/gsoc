@@ -25,6 +25,9 @@ next:
 - **Primary and backup mentor:** the main contact for an idea, and a second
   mentor who can step in.
 - **Co-mentored:** two mentors who share the work equally.
+- **Organisation administrator:** a person who manages the organisation's
+  application and its communication with Google. Pollinations proposes two:
+  Thomas Haferlach and Elliot Fouchy.
 - **Community bonding:** the weeks between selection and coding, for meeting
   the mentors and planning.
 - **Midterm and final evaluations:** Google's two checks on progress.

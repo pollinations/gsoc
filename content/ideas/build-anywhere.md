@@ -6,7 +6,7 @@ theme: Contributor experience, portability
 size_hours: 90
 difficulty: Easy
 primary_mentor: Circuit-Overtime
-backup_mentor: voodoohop
+backup_mentor: fisventurous
 repository: https://github.com/pollinations/pollinations
 setup: /warm-up/
 summary: Make Pollinations install and pass its SDK, CLI and MCP tests on Windows and macOS as well as Linux, and keep it that way with scheduled checks.
