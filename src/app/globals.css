@@ -310,6 +310,21 @@ body {
     @apply leading-relaxed text-theme-text-strong;
 }
 
+/* The TL;DR as numbered tiles, used under a diagram (About, Timeline). */
+.site-tldr-points ol {
+    @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3;
+}
+.site-tldr-points li {
+    @apply flex flex-col gap-2 rounded-2xl border border-theme-border px-5 py-4 leading-relaxed text-theme-text-strong;
+    background: color-mix(in oklch, var(--polli-color-surface-opaque) 55%, transparent);
+}
+.site-tldr-number {
+    @apply font-pixel text-sm text-theme-text-muted;
+}
+.site-tldr-points a {
+    @apply underline decoration-theme-border decoration-2 underline-offset-4 hover:text-theme-text-strong hover:decoration-current;
+}
+
 .site-body {
     @apply grid gap-8;
 }
@@ -409,8 +424,7 @@ body {
 .site-prose a,
 .site-tldr a,
 .site-facts a,
-.site-footer a,
-.site-mentor-card a {
+.site-footer a {
     @apply underline decoration-theme-border decoration-2 underline-offset-4 hover:text-theme-text-strong hover:decoration-current;
 }
 
@@ -484,8 +498,60 @@ body {
 .site-avatar {
     @apply shrink-0 rounded-full border border-theme-border bg-theme-bg-active;
 }
-.site-mentor-card {
-    @apply flex flex-col gap-4 rounded-2xl border border-theme-border p-5;
+/* People cards on the Mentors page. */
+.site-people-grid {
+    @apply grid gap-5 md:grid-cols-2;
+}
+.site-person {
+    @apply flex flex-col gap-5 rounded-2xl border border-theme-border p-6;
+    background: color-mix(in oklch, var(--polli-color-surface-opaque) 55%, transparent);
+}
+.site-person-head {
+    @apply flex items-start gap-5;
+}
+.site-person-avatar {
+    @apply h-[72px] w-[72px] shrink-0 rounded-full border-2 bg-theme-bg-active;
+    border-color: var(--polli-color-brand-accent);
+}
+.site-person-name {
+    @apply font-subheading text-2xl leading-tight text-theme-text-strong;
+}
+.site-person-role {
+    @apply mt-1 text-sm text-theme-text-soft;
+}
+.site-person-badges {
+    @apply mt-3 flex flex-wrap gap-2;
+}
+.site-person-proposed {
+    @apply border-dashed text-theme-text-muted;
+}
+.site-person-links {
+    @apply flex flex-wrap gap-2 text-sm;
+}
+.site-person-links a {
+    @apply inline-flex items-center gap-2 rounded-full border border-theme-border px-3 py-1.5 text-theme-text-base hover:bg-theme-bg-hover hover:text-theme-text-strong;
+}
+.site-person-ideas {
+    @apply border-t border-theme-border pt-4;
+}
+.site-person-label {
+    @apply mb-2 font-pixel text-xs uppercase tracking-widest text-theme-text-muted;
+}
+.site-person-ideas ul {
+    @apply flex flex-col;
+}
+.site-person-ideas li {
+    @apply flex items-center justify-between gap-3 py-1.5;
+}
+.site-person-ideas li a {
+    @apply font-medium text-theme-text-strong underline decoration-theme-border decoration-2 underline-offset-4 hover:decoration-current;
+}
+.site-person-idea-role {
+    @apply shrink-0 rounded-full bg-theme-bg-active px-2.5 py-0.5 text-xs text-theme-text-soft;
+}
+.site-person-idea-lead {
+    background: color-mix(in oklch, var(--polli-color-brand-accent) 55%, transparent);
+    color: var(--polli-color-text-strong);
 }
 
 .site-pager {

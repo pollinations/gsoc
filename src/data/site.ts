@@ -49,11 +49,13 @@ export type Person = {
     readonly role: string;
     readonly mentor: boolean;
     readonly admin: boolean;
+    /** Published only with the person's agreement. */
+    readonly email?: string;
 };
 
 export const PEOPLE: Record<string, Person> = {
-    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations", mentor: true, admin: true },
-    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Pollinations maintainer, GSoC programme lead", mentor: true, admin: false },
+    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations", mentor: true, admin: true, email: "thomas@myceli.ai" },
+    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Pollinations maintainer, GSoC programme lead", mentor: true, admin: false, email: "ayushman@myceli.ai" },
     fisventurous: { name: "fisven", role: "Pollinations contributor (CLI, CI and the app catalog)", mentor: true, admin: false },
     gggff123: { name: "Anumit Kumar Dutta", role: "Pollinations contributor (sign-in and tool calls)", mentor: true, admin: false },
     ElliotEtag: { name: "Elliot Fouchy", role: "Pollinations core maintainer", mentor: false, admin: true },

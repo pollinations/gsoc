@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ADMINS, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, siteMapEntry } from "@/data/site";
+import { ADMINS, DRAFT, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, type Person, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
 import { ClosingScene } from "./scenes";
-import { ContentHeader, LinkCard } from "./ui";
+import { ContentHeader, GitHubIcon, LinkCard } from "./ui";
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
 export function HeadingText({ value }: { value: string }) {
@@ -43,8 +43,26 @@ export function Breadcrumbs({ trail }: { trail: { href?: string; label: string }
  * The TL;DR under the page header: three to six numbered points, as on
  * gsoc.elixpo.com. ==text== in a point is highlighted.
  */
-export function Tldr({ items }: { items: string[] }) {
+export function Tldr({ items, layout = "card" }: { items: string[]; layout?: "card" | "grid" }) {
     if (items.length === 0) return null;
+    if (layout === "grid") {
+        // Under a diagram: the same points as numbered tiles in a row.
+        return (
+            <aside aria-label="TL;DR: the short version" className="site-tldr-points">
+                <p className="site-tldr-label">TL;DR</p>
+                <ol>
+                    {items.map((html, index) => (
+                        <li key={html}>
+                            <span className="site-tldr-number" aria-hidden="true">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span dangerouslySetInnerHTML={{ __html: html }} />
+                        </li>
+                    ))}
+                </ol>
+            </aside>
+        );
+    }
     return (
         <aside aria-label="TL;DR: the short version" className="site-tldr">
             <p className="site-tldr-label">TL;DR</p>
@@ -121,13 +139,37 @@ export function PageIntro({ header, tldr }: { header: ReactNode; tldr: string[] 
     );
 }
 
-/** A content page: breadcrumbs, header with TL;DR, graphic, body with "On this page", "What next", closing scene. */
-export function MarkdownPage({ page, graphic, children }: { page: Page; graphic?: ReactNode; children?: ReactNode }) {
+/**
+ * A content page: breadcrumbs, header with TL;DR, graphic, body with "On this
+ * page", "What next", closing scene. With `graphicFirst` the diagram comes
+ * straight after the title and the TL;DR follows it as a row of points.
+ */
+export function MarkdownPage({
+    page,
+    graphic,
+    graphicFirst = false,
+    children,
+}: {
+    page: Page;
+    graphic?: ReactNode;
+    graphicFirst?: boolean;
+    children?: ReactNode;
+}) {
     return (
         <article className="site-page">
             <Breadcrumbs trail={[{ label: page.title }]} />
-            <PageIntro header={<PageHeader page={page} />} tldr={page.tldr} />
-            {graphic}
+            {graphicFirst ? (
+                <>
+                    <PageHeader page={page} />
+                    {graphic}
+                    <Tldr items={page.tldr} layout="grid" />
+                </>
+            ) : (
+                <>
+                    <PageIntro header={<PageHeader page={page} />} tldr={page.tldr} />
+                    {graphic}
+                </>
+            )}
             {children}
             <Body toc={page.toc}>
                 <Prose html={page.html} />
@@ -260,39 +302,72 @@ export function IdeaPager({ idea }: { idea: Idea }) {
     );
 }
 
+function MailIcon() {
+    return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+        </svg>
+    );
+}
+
+/** One person: picture, name, role, badges, GitHub and email, and (for mentors) the ideas they mentor. */
+function PersonCard({ login, person, showIdeas }: { login: string; person: Person; showIdeas: boolean }) {
+    const mentored = IDEAS.filter((idea) => idea.primaryMentor.login === login || idea.backupMentor.login === login);
+    return (
+        <article className="site-person">
+            <div className="site-person-head">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="site-person-avatar" src={avatarUrl(login, 160)} alt="" width={72} height={72} loading="lazy" />
+                <div className="min-w-0">
+                    <h3 className="site-person-name">{person.name}</h3>
+                    <p className="site-person-role">{person.role}</p>
+                    <p className="site-person-badges">
+                        {person.mentor && <span className="g-pill">Mentor</span>}
+                        {person.admin && <span className="g-pill">Administrator</span>}
+                        {DRAFT && <span className="g-pill site-person-proposed">Proposed</span>}
+                    </p>
+                </div>
+            </div>
+            <p className="site-person-links">
+                <a href={`https://github.com/${login}`}>
+                    <GitHubIcon className="h-4 w-4" aria-hidden="true" />@{login}
+                </a>
+                {person.email && (
+                    <a href={`mailto:${person.email}`}>
+                        <MailIcon />
+                        {person.email}
+                    </a>
+                )}
+            </p>
+            {showIdeas && mentored.length > 0 && (
+                <div className="site-person-ideas">
+                    <p className="site-person-label">Mentors</p>
+                    <ul>
+                        {mentored.map((idea) => {
+                            const role = idea.coMentored ? "Co-mentor" : idea.primaryMentor.login === login ? "Primary" : "Backup";
+                            return (
+                                <li key={idea.slug}>
+                                    <Link href={`/ideas/${idea.slug}/`}>{idea.title.split(":")[0]}</Link>
+                                    <span className={`site-person-idea-role${role === "Backup" ? "" : " site-person-idea-lead"}`}>{role}</span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            )}
+        </article>
+    );
+}
+
 /** The mentors, with their GitHub pictures and the ideas each one mentors. */
 export function MentorCards() {
     return (
-        <section aria-label="Mentors" className="grid gap-4 sm:grid-cols-2">
-            {Object.entries(MENTORS).map(([login, mentor]) => {
-                const mentored = IDEAS.filter((idea) => idea.primaryMentor.login === login || idea.backupMentor.login === login);
-                return (
-                    <div key={login} className="site-mentor-card">
-                        <div className="flex items-center gap-4">
-                            <MentorFace login={login} name={mentor.name} size={64} />
-                            <div>
-                                <p className="font-subheading text-xl text-theme-text-strong">{mentor.name}</p>
-                                <p className="text-sm text-theme-text-muted">{mentor.role}</p>
-                                <a href={`https://github.com/${login}`} className="text-sm">
-                                    @{login}
-                                </a>
-                            </div>
-                        </div>
-                        <ul className="flex flex-col gap-1 text-sm">
-                            {mentored.map((idea) => {
-                                const role = idea.coMentored ? "co-mentor" : idea.primaryMentor.login === login ? "primary" : "backup";
-                                return (
-                                    <li key={idea.slug}>
-                                        <Link href={`/ideas/${idea.slug}/`}>{idea.title.split(":")[0]}</Link>{" "}
-                                        <span className="text-theme-text-muted">({role})</span>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </div>
-                );
-            })}
-        </section>
+        <div className="site-people-grid">
+            {Object.entries(MENTORS).map(([login, person]) => (
+                <PersonCard key={login} login={login} person={person} showIdeas />
+            ))}
+        </div>
     );
 }
 
@@ -324,23 +399,9 @@ export function AdminCards() {
                 Administrators handle communication with Google, deadlines, evaluation oversight, mentor cover and any
                 concern a contributor raises.
             </p>
-            <div className="grid gap-4 sm:grid-cols-2">
-                {ADMINS.map((admin) => (
-                    <div key={admin.login} className="site-mentor-card">
-                        <div className="flex items-center gap-4">
-                            <MentorFace login={admin.login} name={admin.name} size={64} />
-                            <div>
-                                <p className="font-subheading text-xl text-theme-text-strong">{admin.name}</p>
-                                <p className="text-sm text-theme-text-muted">
-                                    {admin.role}
-                                    {admin.mentor ? " · also a mentor" : ""}
-                                </p>
-                                <a href={`https://github.com/${admin.login}`} className="text-sm">
-                                    @{admin.login}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+            <div className="site-people-grid">
+                {ADMINS.map(({ login, ...person }) => (
+                    <PersonCard key={login} login={login} person={person} showIdeas={false} />
                 ))}
             </div>
         </section>

@@ -26,6 +26,16 @@ next:
 | Code of Conduct reports | [hello@pollinations.ai](mailto:hello@pollinations.ai) |
 | Security problems | [hello@pollinations.ai](mailto:hello@pollinations.ai), never a public issue |
 
+## Mentors you can write to
+
+| Who | Email |
+|---|---|
+| Thomas Haferlach, founder (proposed mentor and administrator) | [thomas@myceli.ai](mailto:thomas@myceli.ai) |
+| Ayushman Bhattacharya, GSoC programme lead (proposed mentor) | [ayushman@myceli.ai](mailto:ayushman@myceli.ai) |
+
+Ask questions about an idea in public first, so other applicants can see the
+answer. Write by email for anything private.
+
 ## Before you ask
 
 - Search the existing issues and this site's [FAQ](/faq/).
