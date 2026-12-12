@@ -67,7 +67,7 @@ export const ADMINS = Object.entries(PEOPLE)
 /** Google's unmodified logo, from developers.google.com/open-source/gsoc/resources/media (see NOTICE). */
 export const GSOC_LOGO = { src: "/brand/gsoc/GSoC-Horizontal.png", width: 920, height: 147, alt: "Google Summer of Code logo" } as const;
 /** Shown above the GSoC logo. Google's brand guidelines: never in a lockup with the Pollinations mark. */
-export const GSOC_LOGO_LABEL = "Pollinations is applying to";
+export const GSOC_LOGO_LABEL = "Pollinations is applying as a mentoring organisation to";
 
 /** The dates a visitor needs first, from Google's official 2027 timeline (content/pages/timeline.md has the full list). */
 export const KEY_DATES = [

@@ -303,13 +303,13 @@ export function MentorCards() {
  */
 export function GsocMark() {
     return (
-        <figure className="gsoc-mark">
-            <figcaption>{GSOC_LOGO_LABEL}</figcaption>
+        <div className="gsoc-mark">
             <div className="gsoc-tile">
+                <p className="gsoc-label">{GSOC_LOGO_LABEL}</p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={GSOC_LOGO.src} width={GSOC_LOGO.width} height={GSOC_LOGO.height} alt={GSOC_LOGO.alt} decoding="async" />
             </div>
-        </figure>
+        </div>
     );
 }
 

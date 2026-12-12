@@ -23,7 +23,7 @@ and used under its
 On this site the GSoC logo:
 
 - appears only on the home page, unmodified, on its own light tile, under the
-  words "Pollinations is applying to";
+  words "Pollinations is applying as a mentoring organisation to";
 - is never combined with the Pollinations mark in a lockup;
 - is never used as a favicon, app icon or social card.
 
