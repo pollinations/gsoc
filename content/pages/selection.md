@@ -19,9 +19,11 @@ next:
 
 - **Understanding of the problem.** You explain the problem in your own words
   and point to the code involved.
-- **A prior contribution.** We look at the quality of a small contribution,
-  such as a warm-up task, and at how you responded to review. Quality matters
-  more than size or number.
+- **A prior contribution (required).** We look at the quality of a small
+  contribution, such as a warm-up task, and at how you responded to review.
+  Quality matters more than size or number. Proposals without a contribution,
+  or without answers to the [three Pollinations questions](/proposal/#the-three-pollinations-questions),
+  are not ranked.
 - **Communication.** You ask clear questions, report progress and act on
   feedback.
 - **A realistic plan.** Milestones that fit the idea's size, a midterm

@@ -2,13 +2,13 @@
 title: How we run the programme
 description: How Pollinations plans to run Google Summer of Code 2027 - who does what, each phase, weekly check-ins, mentor cover, evaluations, escalation and after.
 heading: How we run *the programme*
-lead: How Pollinations plans to run Google Summer of Code 2027, from selection to the end of the programme and after. It follows Google's published responsibilities for organisations, mentors and contributors. ==This is a proposal==: it becomes our commitment only when each mentor and administrator has signed it.
+lead: How Pollinations will run Google Summer of Code 2027, from selection to the end of the programme and after. It follows Google's published responsibilities for organisations, mentors and contributors, and the administrators have agreed to it.
 tldr:
-  - "Proposed: one contributor, two mentors. The primary mentor leads, and the backup takes over during any absence."
+  - "One contributor, two mentors. The primary mentor leads, and the backup takes over during any absence."
   - ==Every week: a call with the primary mentor, and a short written progress report.==
-  - "Proposed: if work falls behind, we say so early, in writing, and agree a recovery plan before any evaluation."
+  - "If work falls behind, we say so early, in writing, and agree a recovery plan before any evaluation."
   - Escalation runs from the primary mentor to the backup mentor, the organisation administrators, then Google.
-  - "Proposed: no contributor needs a provider key; maintainers record any new test fixtures."
+  - "No contributor needs a provider key; maintainers record any new test fixtures."
 next:
   - /mentors/
   - /timeline/
@@ -21,7 +21,7 @@ next:
 |---|---|---|
 | Primary mentor | Named on each [idea page](/ideas/) | Planning the work with the contributor, the weekly call, review of every pull request, and Google's evaluations |
 | Backup mentor | Named on each idea page | Reading every weekly report, joining a call every other week, reviewing, and taking over whenever the primary mentor is away |
-| Organisation administrators | Thomas Haferlach and Elliot Fouchy (proposed) | Communication with Google, deadlines, evaluation oversight, mentor cover, and any concern a contributor raises |
+| Organisation administrators | Thomas Haferlach and Elliot Fouchy | Communication with Google, deadlines, evaluation oversight, mentor cover, and any concern a contributor raises |
 | Contributor | Selected by Google's process | The agreed plan, a weekly report, asking for help early, and following the [Code of Conduct](/code-of-conduct/) |
 
 Drop-in Ready is co-mentored: both mentors share the primary role, and
@@ -109,9 +109,9 @@ rules allow.
 2. If that doesn't resolve it, or the concern is about that mentor: the backup
    mentor.
 3. Then the organisation administrators, at
-   [hello@pollinations.ai](mailto:hello@pollinations.ai), with "GSoC" in the
-   subject. A concern about one administrator goes to the other
-   administrator.
+   [hello@pollinations.ai](mailto:hello@pollinations.ai), which only the two
+   administrators read, with "GSoC" in the subject. A concern about an
+   administrator goes straight to Google (step 4).
 4. Then Google's programme team, at
    [gsoc-support@google.com](mailto:gsoc-support@google.com).
 

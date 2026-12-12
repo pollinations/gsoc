@@ -25,12 +25,12 @@ next:
 
 Write to [hello@pollinations.ai](mailto:hello@pollinations.ai). Say what
 happened, where and when, and who was involved, with links if you have them.
-The people who enforce the Code of Conduct read every report and handle it in
-confidence.
+Only the two organisation administrators read that address, and they handle
+every report in confidence.
 
 Put "GSoC" in the subject. If the concern is about an organisation
-administrator, write to the other administrator; you can also contact Google's
-programme team at [gsoc-support@google.com](mailto:gsoc-support@google.com).
+administrator, write to Google's programme team at
+[gsoc-support@google.com](mailto:gsoc-support@google.com) instead.
 
 ## What happens next
 

@@ -19,12 +19,12 @@ things: one API for text, images, video, audio and more, built in the open at
 
 ## Project ideas
 
-> **Draft (December 2026):** the ideas and mentors below are still being
-> confirmed with the Pollinations maintainers and may change.
+> **Draft (December 2026):** the administrators are confirmed; fisven and
+> Anumit Kumar Dutta are proposed mentors and still to confirm.
 
 We plan to mentor **one contributor** in 2027, with two mentors on every idea.
 
-| Idea | Size | Difficulty | Proposed mentors |
+| Idea | Size | Difficulty | Mentors |
 |---|---|---|---|
 | [Drop-in Ready: OpenAI and Anthropic SDK compatibility](content/ideas/drop-in-ready.md) | 350 h (175 h core) | Hard | Thomas Haferlach and Ayushman Bhattacharya (co-mentoring) |
 | [One Spec, Every Client: SDK, CLI and MCP on OpenAPI](content/ideas/one-spec-every-client.md) | 175 h | Intermediate | Thomas Haferlach, Anumit Kumar Dutta |
@@ -34,8 +34,8 @@ We plan to mentor **one contributor** in 2027, with two mentors on every idea.
 For the other ideas, the first mentor named is the primary mentor and the
 second is the backup.
 
-**Proposed organisation administrators:** Thomas Haferlach and Elliot Fouchy.
-**Proposed mentors:** Thomas Haferlach, Ayushman Bhattacharya, fisven
+**Organisation administrators:** Thomas Haferlach and Elliot Fouchy.
+**Mentors:** Thomas Haferlach and Ayushman Bhattacharya; proposed: fisven
 ([@fisventurous](https://github.com/fisventurous)) and Anumit Kumar Dutta
 ([@gggff123](https://github.com/gggff123)).
 

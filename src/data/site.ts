@@ -2,10 +2,7 @@
  * Site-wide facts and the site map. Change them here, not in components.
  */
 
-/**
- * The address the site will be served from. Not confirmed yet: set
- * NEXT_PUBLIC_SITE_URL at build time once the domain is decided.
- */
+/** The address the site is served from (gsoc.pollinations.ai; NEXT_PUBLIC_SITE_URL overrides it). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gsoc.pollinations.ai").replace(/\/$/, "");
 export const SITE_NAME = "Pollinations GSoC 2027";
 
@@ -17,12 +14,12 @@ export const SITE_NAME = "Pollinations GSoC 2027";
 export const SITE_LAUNCHED = process.env.NEXT_PUBLIC_SITE_LAUNCHED === "true";
 
 /**
- * True until the ideas and mentors are agreed. Shows the draft banner on every
- * page and labels mentors as proposed.
+ * True until every mentor has confirmed. Shows the draft banner on every page.
+ * Each person's own status is `confirmed` in PEOPLE below.
  */
 export const DRAFT = true;
 export const DRAFT_NOTICE =
-    "Pollinations is preparing its application. The ideas and mentors on this site are proposals and are not yet confirmed.";
+    "Pollinations is preparing its application. The administrators are confirmed; two mentors marked \"proposed\" are still to confirm.";
 
 /** The date the content was last reviewed, for the sitemap and page footers. */
 export const CONTENT_REVIEWED = "2026-12-12";
@@ -49,16 +46,18 @@ export type Person = {
     readonly role: string;
     readonly mentor: boolean;
     readonly admin: boolean;
+    /** True once the person has agreed to their role. Unconfirmed people are labelled "proposed". */
+    readonly confirmed: boolean;
     /** Published only with the person's agreement. */
     readonly email?: string;
 };
 
 export const PEOPLE: Record<string, Person> = {
-    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations", mentor: true, admin: true, email: "thomas@myceli.ai" },
-    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Pollinations maintainer, GSoC programme lead", mentor: true, admin: false, email: "ayushman@myceli.ai" },
-    fisventurous: { name: "fisven", role: "Pollinations contributor (CLI, CI and the app catalog)", mentor: true, admin: false },
-    gggff123: { name: "Anumit Kumar Dutta", role: "Pollinations contributor (sign-in and tool calls)", mentor: true, admin: false },
-    ElliotEtag: { name: "Elliot Fouchy", role: "Pollinations core maintainer", mentor: false, admin: true },
+    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations", mentor: true, admin: true, confirmed: true, email: "thomas@myceli.ai" },
+    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Pollinations maintainer, GSoC programme lead", mentor: true, admin: false, confirmed: true, email: "ayushman@myceli.ai" },
+    fisventurous: { name: "fisven", role: "Pollinations contributor (CLI, CI and the app catalog)", mentor: true, admin: false, confirmed: false },
+    gggff123: { name: "Anumit Kumar Dutta", role: "Pollinations contributor (sign-in and tool calls)", mentor: true, admin: false, confirmed: false },
+    ElliotEtag: { name: "Elliot Fouchy", role: "Pollinations core maintainer", mentor: false, admin: true, confirmed: true },
 };
 
 export const MENTORS = Object.fromEntries(Object.entries(PEOPLE).filter(([, person]) => person.mentor));

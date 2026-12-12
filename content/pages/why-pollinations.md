@@ -6,7 +6,7 @@ lead: Short answers to the questions a Google Summer of Code reviewer is likely 
 tldr:
   - Pollinations has been developed in public on GitHub ==since April 2021==, under the MIT licence.
   - ==181 GitHub accounts== have committed to the code, and 40 had pull requests merged in the last 30 days.
-  - Four ideas, each checked against the current code, with no-key setup and two proposed mentors.
+  - Four ideas, each checked against the current code, with no-key setup and two mentors.
   - Nothing here is commercial. ==No idea touches payments, pricing or credits.==
   - We applied in 2026 and were not selected. The last section compares our 2026 ideas page with this one.
   - Every answer links the page or public record that supports it.
@@ -74,7 +74,7 @@ only by Google's stipend; Pollinations does not pay or charge them.
 
 ## Who mentors, and is there enough capacity?
 
-Four proposed mentors and two proposed organisation administrators, for
+Four mentors and two organisation administrators, for
 ==one planned contributor==:
 
 - **Mentors:** Thomas Haferlach (founder), Ayushman Bhattacharya
@@ -83,8 +83,9 @@ Four proposed mentors and two proposed organisation administrators, for
   only mentor on any idea.
 - **Administrators:** Thomas Haferlach and Elliot Fouchy (core maintainer).
 
-None of them has confirmed yet (December 2026); every name stays marked
-"proposed" until each person signs the mentor or administrator commitment.
+The two administrators, Thomas and Ayushman are confirmed (December 2026).
+fisven and Anumit Kumar Dutta are proposed; if either does not confirm,
+Thomas or Ayushman takes their place, so every idea keeps two mentors.
 See
 [Mentors and administrators](/mentors/).
 
@@ -117,7 +118,7 @@ the history is still public.
 | | 2026 ideas page | This site |
 | --- | --- | --- |
 | Ideas | Six | Four, each checked against the code in December 2026 |
-| Mentors per idea | One | ==Two on every idea== (proposed) |
+| Mentors per idea | One | ==Two on every idea== |
 | Sizes | Two of 175 hours, four of 350 | 90, 175 and 350 hours, with a 175-hour core in the 350-hour idea |
 | Difficulty | Two Intermediate, four Advanced | One Easy, two Intermediate, one Hard |
-| How we run it | A mentor guide; mid-term evaluations still to be planned | A proposed [operating plan](/operations/): weekly rhythm, cover, evaluations, escalation |
+| How we run it | A mentor guide; mid-term evaluations still to be planned | A written [operating plan](/operations/): weekly rhythm, cover, evaluations, escalation |

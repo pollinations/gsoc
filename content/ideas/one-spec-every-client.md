@@ -87,8 +87,9 @@ up understanding every client.
    chat response. Compare it with `packages/sdk/src/types.ts`.
 3. Compare two fixes for the same bug in two clients: pull request #21506
    (merged) fixed device sign-in expiry in the CLI, and the open pull request
-   #21526 fixes it in the SDK (#21525). Review #21526, and say whether the MCP
-   server could have the same bug. That is the class of bug this idea catches
+   #21526 fixes it in the SDK (#21525). Review #21526 (or, once it has merged,
+   read its final diff), and say whether the MCP server could have the same
+   bug. That is the class of bug this idea catches
    once for all three clients.
 
 ## Terms used on this page

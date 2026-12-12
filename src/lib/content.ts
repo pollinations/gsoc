@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import { DRAFT, MAIN_REPO_URL, MENTORS, SITE_MAP } from "@/data/site";
+import { MAIN_REPO_URL, MENTORS, SITE_MAP } from "@/data/site";
 import { type Frontmatter, parseFrontmatter } from "./frontmatter";
 
 /**
@@ -227,12 +227,17 @@ export function getPage(slug: string): Page {
     return page;
 }
 
-export const MENTORS_LABEL = DRAFT ? "Proposed mentors" : "Mentors";
+export const MENTORS_LABEL = "Mentors";
+
+/** A mentor's name, with "proposed" while they have not confirmed. */
+function shown(mentor: { login: string; name: string }): string {
+    return MENTORS[mentor.login]?.confirmed ? mentor.name : `${mentor.name} (proposed)`;
+}
 
 export function mentorLine(idea: Idea): string {
     return idea.coMentored
         ? `${idea.primaryMentor.name} and ${idea.backupMentor.name} (co-mentoring)`
-        : `${idea.primaryMentor.name} (primary), ${idea.backupMentor.name} (backup)`;
+        : `${idea.primaryMentor.name} (primary), ${shown(idea.backupMentor)}, backup`;
 }
 
 /** An idea's TL;DR, built from its front matter so it always matches the page. */

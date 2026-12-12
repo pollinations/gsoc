@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ADMINS, DRAFT, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, type Person, siteMapEntry } from "@/data/site";
+import { ADMINS, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, type Person, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
 import { ClosingScene, HeroScene, sceneFor } from "./scenes";
 import { ContentHeader, GitHubIcon, LinkCard } from "./ui";
@@ -298,7 +298,7 @@ function PersonCard({ login, person, showIdeas }: { login: string; person: Perso
                     <p className="site-person-badges">
                         {person.mentor && <span className="g-pill">Mentor</span>}
                         {person.admin && <span className="g-pill">Administrator</span>}
-                        {DRAFT && <span className="g-pill site-person-proposed">Proposed</span>}
+                        {person.confirmed ? <span className="g-pill">Confirmed</span> : <span className="g-pill site-person-proposed">Proposed</span>}
                     </p>
                 </div>
             </div>

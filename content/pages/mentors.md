@@ -1,14 +1,14 @@
 ---
 title: Mentors and administrators
-description: The proposed mentors and organisation administrators for Pollinations' Google Summer of Code 2027 ideas, who mentors what, and how mentoring works.
+description: The mentors and organisation administrators for Pollinations' Google Summer of Code 2027 ideas, who mentors what, and how mentoring works.
 heading: Mentors and *administrators*
-lead: Four mentors and two organisation administrators. Every idea has two mentors, so you are never left without help. Names are still being confirmed (December 2026).
+lead: Four mentors and two organisation administrators. Every idea has two mentors, so you are never left without help. Thomas, Elliot and Ayushman are confirmed; two mentors are still to confirm.
 tldr:
   - "Four mentors: Thomas Haferlach, Ayushman Bhattacharya, fisven and Anumit Kumar Dutta."
   - "Two organisation administrators: Thomas Haferlach and Elliot Fouchy."
   - ==Two mentors on every idea, a weekly check-in, and review on every pull request.==
   - If one mentor is away, the other takes over.
-  - Everyone here is proposed until they confirm.
+  - fisven and Anumit Kumar Dutta are proposed. If either does not confirm, Thomas or Ayushman takes their place, so every idea keeps two mentors.
 next:
   - /operations/
   - /ideas/

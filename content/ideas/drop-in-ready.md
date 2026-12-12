@@ -103,7 +103,9 @@ decision, and adds the Vercel AI SDK as a third client.
 3. Review the open adapter fix, pull request #21529 (for #21528). Check whether
    its tests cover the whole class of bug or only one case, and suggest a case
    it misses. Pull request #21538, merged on 12 December, shows what a finished
-   fix in this area looks like.
+   fix in this area looks like. If #21529 has merged by the time you read
+   this, do the same with its merged tests: find one stream shape they still
+   don't cover, and open a pull request that adds a test for it.
 
 ## Terms used on this page
 

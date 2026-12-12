@@ -22,7 +22,7 @@ next:
 | Questions about an idea or the programme | [pollinations/gsoc issues](https://github.com/pollinations/gsoc/issues) |
 | Quick questions, introductions | [Discord](https://discord.gg/k9F7SyTgqn) |
 | Bugs and setup problems | [pollinations/pollinations issues](https://github.com/pollinations/pollinations/issues) |
-| Private matters | [hello@pollinations.ai](mailto:hello@pollinations.ai) |
+| Private matters (read only by the two administrators) | [hello@pollinations.ai](mailto:hello@pollinations.ai) |
 | Code of Conduct reports | [hello@pollinations.ai](mailto:hello@pollinations.ai) |
 | Security problems | [hello@pollinations.ai](mailto:hello@pollinations.ai), never a public issue |
 
@@ -30,8 +30,8 @@ next:
 
 | Who | Email |
 |---|---|
-| Thomas Haferlach, founder (proposed mentor and administrator) | [thomas@myceli.ai](mailto:thomas@myceli.ai) |
-| Ayushman Bhattacharya, GSoC programme lead (proposed mentor) | [ayushman@myceli.ai](mailto:ayushman@myceli.ai) |
+| Thomas Haferlach, founder (mentor and administrator) | [thomas@myceli.ai](mailto:thomas@myceli.ai) |
+| Ayushman Bhattacharya, GSoC programme lead (mentor) | [ayushman@myceli.ai](mailto:ayushman@myceli.ai) |
 
 Ask questions about an idea in public first, so other applicants can see the
 answer. Write by email for anything private.

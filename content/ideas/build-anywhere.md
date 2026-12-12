@@ -69,8 +69,9 @@ before a contributor does.
 1. Follow the [Warm-up page](/warm-up/) and `DEVELOP.md` (skipping the
    secrets part) from a clean checkout on your own
    system, and report every step that didn't work.
-2. Read the open pull request #20475 and comment on what it covers and what it
-   leaves out.
+2. Read pull request #20475 (a Windows smoke test in CI) and comment on what it
+   covers and what it leaves out. If it has merged, run the same commands on
+   your own system and report any step that behaves differently.
 3. Pick one of the past Windows fixes above and explain what assumption broke.
 
 ## Terms used on this page

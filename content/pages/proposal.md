@@ -5,8 +5,8 @@ heading: Proposal *template*
 lead: Your proposal is your plan for one Pollinations idea. Read Google's guidance first, then use the sections below, in this order. Write it yourself, and be specific.
 tldr:
   - Submit only on the [official GSoC website](https://summerofcode.withgoogle.com/), ==15–30 March 2027, 18:00 UTC==.
-  - Do at least one warm-up task first, and link it.
-  - Use the ten sections below, including a week-by-week timeline with a midterm checkpoint.
+  - ==A warm-up contribution is required.== Proposals without one are not ranked.
+  - Use the ten sections below and answer the three Pollinations questions; a proposal that skips them is not ranked.
   - ==Write it yourself.== See the [AI policy](/ai-policy/).
   - Share a draft with the mentors in early March to get feedback.
 next:
@@ -21,8 +21,9 @@ next:
   [writing a proposal](https://google.github.io/gsocguides/student/writing-a-proposal).
 - Read the whole idea page, especially **Out of scope** and **How success is
   measured**.
-- Do a warm-up task. A prior contribution is one of the four [selection
-  criteria](/selection/).
+- Do a warm-up task: a pull request, or an issue comment with a reproduction,
+  in [pollinations/pollinations](https://github.com/pollinations/pollinations).
+  It is required, and it is one of the four [selection criteria](/selection/).
 
 ## Title
 
@@ -43,6 +44,19 @@ next:
 8. **Testing:** how you will show it works, without API keys.
 9. **Availability:** hours per week, exams, holidays and other commitments.
 10. **After GSoC:** what you would like to keep looking after.
+
+## The three Pollinations questions
+
+Answer these at the end of your proposal, in your own words. ==A proposal
+without them is not ranked.==
+
+1. **Your warm-up.** Link your warm-up pull request or issue comment. What did
+   the review or the discussion change in your approach?
+2. **The first change.** Name the file or function in the idea's code that you
+   would change first, and say why.
+3. **AI tools.** Did you use AI tools for your proposal or your warm-up? If so,
+   which ones and for what. The [AI policy](/ai-policy/) says what is allowed;
+   an honest answer is never held against you.
 
 ## Getting feedback
 

@@ -102,7 +102,7 @@ export function IdeasAtAGlance() {
                         ))}
                     </span>
                     <span role="columnheader">Difficulty</span>
-                    <span role="columnheader">Proposed mentors</span>
+                    <span role="columnheader">Mentors</span>
                 </div>
                 {IDEAS.map((idea) => {
                     const coreHours = core(idea);

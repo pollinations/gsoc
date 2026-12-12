@@ -48,11 +48,14 @@ on round-trips, and visitors find apps that work.
   comments on past issues), ==never by calling the AI in CI==.
 - A Markdown-aware form parser, unless a fix for #21848 has already covered
   the class.
-- The badge check (the README shows the Pollinations badge) moved into plain,
-  tested code. The AI pre-review keeps the parts that need judgement.
-- A scheduled catalog health check: each published app's page still loads and
-  still shows the Pollinations badge or link. Broken entries are flagged for a reviewer, never
-  removed automatically.
+- The catalog's existing listing rules that are simple facts (for example,
+  that the app's link loads or, without one, that its repository exists)
+  checked by plain, tested
+  code instead of the AI. The rules themselves are the maintainers' policy
+  and do not change; the AI pre-review keeps the parts that need judgement.
+- A scheduled catalog health check: ==each published app's link still
+  loads==. Broken entries are flagged for a reviewer, never removed
+  automatically.
 
 ## Stretch goals
 
@@ -62,9 +65,12 @@ on round-trips, and visitors find apps that work.
 
 ## Out of scope
 
-- Quests, rewards and payouts. The parsing of the Quest field, the `byop`
-  field and `run-publication.sh` stay exactly as they are, and tests pin
-  their current behaviour before the parser changes.
+- Quests, rewards and payouts. ==The contributor does not work on the reward
+  path.== The parsing of the Quest field, the `byop` field and
+  `run-publication.sh` stay exactly as they are: the first pull request adds
+  tests that pin their current behaviour, and any later change that alters
+  them fails CI.
+- Branding rules, such as which badge an app must show.
 - Model access tiers and pricing.
 - Who approves an app; that stays with maintainers.
 - New user interface.
