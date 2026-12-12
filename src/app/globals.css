@@ -157,9 +157,11 @@ body {
 @media (min-width: 64rem) {
     .site-intro-split {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-        align-items: start;
-        gap: 3.5rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        /* The title block is usually shorter than the TL;DR: centre it
+           beside the TL;DR so neither column leaves an empty patch. */
+        align-items: center;
+        gap: 4rem;
     }
 }
 
