@@ -4,15 +4,16 @@
  * passes. Nothing covers the page.
  *
  * It uses the browser's View Transitions API: the browser snapshots the page
- * in the old theme, the theme changes, and globals.css reveals the new page
- * through a growing radial mask (see "Theme switch" there). The browser does
- * the work on the compositor, so it stays smooth.
+ * in the old theme, the theme changes, and the new page is revealed through
+ * a soft radial mask that grows from the switch (the mask image is in
+ * globals.css under "Theme switch"; its size is animated here).
  *
  * Browsers without View Transitions cross-fade every colour in place instead.
  * People who ask for reduced motion get an instant switch.
  */
 
 const FALLBACK_MS = 600;
+const DURATION_MS = 1100;
 
 export function playThemeTransition(origin: { x: number; y: number }, swap: () => void) {
     const root = document.documentElement;
@@ -28,13 +29,26 @@ export function playThemeTransition(origin: { x: number; y: number }, swap: () =
         return;
     }
 
-    // Where the reveal starts, and how far it must grow to reach the farthest corner.
+    // The mask is a soft radial gradient (opaque to 75% of its radius) that
+    // grows around the switch. Its size and position are animated, which every
+    // browser with View Transitions interpolates smoothly.
     const reach = Math.hypot(Math.max(origin.x, window.innerWidth - origin.x), Math.max(origin.y, window.innerHeight - origin.y));
-    root.style.setProperty("--theme-x", `${origin.x}px`);
-    root.style.setProperty("--theme-y", `${origin.y}px`);
-    root.style.setProperty("--theme-reach", `${Math.ceil(reach) + 160}px`);
+    const radius = Math.ceil(reach / 0.75) + 40;
     root.classList.add("theme-switching");
 
     const transition = document.startViewTransition(swap);
+    transition.ready
+        .then(() => {
+            const from = { size: "0px 0px", position: `${origin.x}px ${origin.y}px` };
+            const to = { size: `${radius * 2}px ${radius * 2}px`, position: `${origin.x - radius}px ${origin.y - radius}px` };
+            root.animate(
+                [
+                    { maskSize: from.size, maskPosition: from.position, webkitMaskSize: from.size, webkitMaskPosition: from.position },
+                    { maskSize: to.size, maskPosition: to.position, webkitMaskSize: to.size, webkitMaskPosition: to.position },
+                ],
+                { duration: DURATION_MS, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
+            );
+        })
+        .catch(() => undefined);
     transition.finished.finally(() => root.classList.remove("theme-switching"));
 }
