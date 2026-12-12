@@ -253,6 +253,9 @@ body {
     width: min(230px, 60vw);
 }
 @media (min-width: 64rem) {
+    .scene-hero-compact {
+        min-height: 22rem !important;
+    }
     .scene-hero {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

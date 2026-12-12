@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { ADMINS, DRAFT, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, type Person, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
-import { ClosingScene } from "./scenes";
+import { ClosingScene, HeroScene, type Scene } from "./scenes";
 import { ContentHeader, GitHubIcon, LinkCard } from "./ui";
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
@@ -148,19 +148,30 @@ export function MarkdownPage({
     page,
     graphic,
     graphicFirst = false,
+    scene,
     children,
 }: {
     page: Page;
     graphic?: ReactNode;
     graphicFirst?: boolean;
+    /** A painted scene beside the title, as on the home page. */
+    scene?: Scene;
     children?: ReactNode;
 }) {
+    const breadcrumbs = <Breadcrumbs trail={[{ label: page.title }]} />;
     return (
         <article className="site-page">
-            <Breadcrumbs trail={[{ label: page.title }]} />
+            {scene ? (
+                <HeroScene scene={scene} compact>
+                    {breadcrumbs}
+                    <PageHeader page={page} />
+                </HeroScene>
+            ) : (
+                breadcrumbs
+            )}
             {graphicFirst ? (
                 <>
-                    <PageHeader page={page} />
+                    {!scene && <PageHeader page={page} />}
                     {graphic}
                     <Tldr items={page.tldr} layout="grid" />
                 </>

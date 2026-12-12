@@ -28,5 +28,8 @@ export default async function ContentPage({ params }: Props) {
     const graphic = PAGE_GRAPHICS[slug]?.();
     // About and Timeline lead with their diagram; the TL;DR follows as a row of points.
     const graphicFirst = slug === "about" || slug === "timeline";
-    return <MarkdownPage page={page} graphic={slug === "mentors" ? <People /> : graphic} graphicFirst={graphicFirst} />;
+    const scene = slug === "about" ? "apps-hero" : slug === "timeline" ? "home-quests" : undefined;
+    return (
+        <MarkdownPage page={page} graphic={slug === "mentors" ? <People /> : graphic} graphicFirst={graphicFirst} scene={scene} />
+    );
 }

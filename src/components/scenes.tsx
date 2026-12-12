@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  * one that matches the theme, so the header toggle switches them instantly.
  * The pictures are decoration only (alt="").
  */
-type Scene = "home-hero" | "community-closing";
+export type Scene = "home-hero" | "apps-hero" | "home-quests" | "community-closing";
 
 function ScenePicture({ scene, className, eager = false }: { scene: Scene; className: string; eager?: boolean }) {
     return (
@@ -37,12 +37,24 @@ function ScenePicture({ scene, className, eager = false }: { scene: Scene; class
  * the right half, its edges faded into the page card so the picture has no
  * visible border. Narrower screens: the whole panorama above the copy.
  * It bleeds to the edges of the page card, so it must be the card's first child.
+ * Inner pages (About, Timeline) use it compact, with their own scene.
  */
-export function HeroScene({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
+export function HeroScene({
+    children,
+    actions,
+    scene = "home-hero",
+    compact = false,
+}: {
+    children: ReactNode;
+    actions?: ReactNode;
+    scene?: Scene;
+    /** Inner pages: a shorter hero for a title and lead. */
+    compact?: boolean;
+}) {
     return (
-        <section className="scene-hero">
+        <section className={compact ? "scene-hero scene-hero-compact" : "scene-hero"}>
             <div className="scene-hero-media">
-                <ScenePicture scene="home-hero" className="scene-hero-art" eager />
+                <ScenePicture scene={scene} className="scene-hero-art" eager />
             </div>
             <div className="scene-hero-copy">
                 {children}
