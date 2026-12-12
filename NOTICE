@@ -1,0 +1,21 @@
+Pollinations GSoC site
+Copyright (c) 2026 pollinations.ai
+
+The code and text in this repository are under the MIT licence (LICENSE),
+except for the files below, which keep their owners' terms.
+
+- public/brand/pollinations/*, public/favicon.*, public/favicon-*.png,
+  public/apple-touch-icon*.png and public/icon-*.png: the Pollinations logo
+  and icons, copied unchanged from pollinations/pollinations
+  (packages/ui/src/brand/ and pollinations.ai/public/).
+  The Pollinations name and logo identify Pollinations.
+
+- public/brand/gsoc/*: the Google Summer of Code logo files, (c) Google LLC,
+  downloaded unchanged from
+  https://developers.google.com/open-source/gsoc/resources/media
+  and used under Google's brand guidelines:
+  https://developers.google.com/open-source/gsoc/resources/brand_guidelines
+
+- public/og-image.png: the site's social card, made for this site from the
+  Pollinations logo and the fonts in @pollinations/ui. It does not contain
+  the GSoC logo.

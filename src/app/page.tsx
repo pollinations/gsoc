@@ -1,4 +1,4 @@
-import { IdeaCards, MarkdownPage } from "@/components/blocks";
+import { GsocMark, IdeaCards, MarkdownPage } from "@/components/blocks";
 import { ApplySteps, IdeasAtAGlance } from "@/components/graphics";
 import { Button } from "@/components/ui";
 import { getPage } from "@/lib/content";
@@ -14,6 +14,7 @@ export default function Home() {
             page={page}
             graphic={
                 <>
+                    <GsocMark />
                     <div className="flex flex-wrap gap-3">
                         <Button as="a" href="/ideas/" intent="brand" size="lg">
                             See the four ideas

@@ -547,3 +547,23 @@ body {
 .g-cell-stretch {
     @apply border border-dashed border-theme-text-muted text-theme-text-muted;
 }
+
+/* ---------- Google's GSoC logo ---------- */
+
+/* Always on a light tile, whatever the theme, so the unmodified logo keeps
+   its colours and contrast; kept apart from the Pollinations mark. */
+.gsoc-mark {
+    @apply m-0 flex w-fit flex-col gap-2;
+}
+.gsoc-mark figcaption {
+    @apply text-sm text-theme-text-muted;
+}
+.gsoc-tile {
+    @apply rounded-2xl border border-theme-border px-6 py-5;
+    background: #ffffff;
+}
+.gsoc-tile img {
+    display: block;
+    width: min(320px, 70vw);
+    height: auto;
+}

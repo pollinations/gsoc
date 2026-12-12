@@ -17,7 +17,16 @@ const colorModeScript = `(() => {
   if (mode === "dark") document.documentElement.classList.add("dark");
 })();`;
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    // Light: pollinations.ai's manifest.json. Dark: close to its dark app background.
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#e7e0d2" },
+        { media: "(prefers-color-scheme: dark)", color: "#1b1a18" },
+    ],
+};
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -25,7 +34,28 @@ export const metadata: Metadata = {
     description:
         "Pollinations is applying to be a Google Summer of Code 2027 mentoring organisation. Four project ideas, two mentors each, no API keys needed.",
     applicationName: SITE_NAME,
-    icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+    // The Pollinations icons, copied unchanged from pollinations.ai. Never the GSoC logo.
+    icons: {
+        icon: [
+            { url: "/favicon.ico", sizes: "any" },
+            { url: "/favicon.svg", type: "image/svg+xml" },
+            { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+            { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+        ],
+        apple: [
+            { url: "/apple-touch-icon.png", sizes: "180x180" },
+            { url: "/apple-touch-icon-167x167.png", sizes: "167x167" },
+            { url: "/apple-touch-icon-152x152.png", sizes: "152x152" },
+        ],
+    },
+    manifest: "/manifest.webmanifest",
+    // The site's own card (public/og-image.png): the Pollinations mark and type, never the GSoC logo.
+    openGraph: {
+        type: "website",
+        siteName: SITE_NAME,
+        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pollinations is applying to be a Google Summer of Code 2027 mentoring organisation" }],
+    },
+    twitter: { card: "summary_large_image", images: ["/og-image.png"] },
     // Launch gate: without NEXT_PUBLIC_SITE_LAUNCHED=true every page is noindex, nofollow.
     robots: SITE_LAUNCHED ? { index: true, follow: true } : { index: false, follow: false },
 };
