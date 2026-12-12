@@ -1,33 +1,31 @@
 import Link from "next/link";
 import {
+    CONTACT_EMAIL,
+    CONTENT_REVIEWED,
     DISCORD_URL,
     DRAFT,
     DRAFT_NOTICE,
-    FOOTER_LINKS,
+    FOOTER_GROUPS,
     GSOC_REPO_URL,
     GSOC_TRADEMARK_NOTICE,
-    NAV,
     POLLINATIONS_URL,
 } from "@/data/site";
+import { SiteNav } from "./SiteNav";
 import { BrandMark, ColorModeToggle, DiscordIcon, GitHubIcon } from "./ui";
-
-const navLink = "rounded-full px-3 py-1.5 text-sm text-theme-text-base hover:bg-theme-bg-active";
 
 export function SiteHeader() {
     return (
-        <header className="site-shell flex flex-wrap items-center justify-between gap-4 py-5">
-            <Link href="/" className="flex items-center gap-3" aria-label="Pollinations GSoC 2027, home">
+        <header className="site-shell site-header">
+            <Link href="/" className="site-brand" aria-label="Pollinations GSoC 2027, home">
                 <BrandMark variant="lockup" className="h-7 w-auto" />
-                <span className="font-subheading text-sm text-theme-text-muted">GSoC 2027</span>
+                <span className="site-brand-tag">GSoC 2027</span>
             </Link>
-            <nav aria-label="Main" className="flex flex-wrap items-center gap-1">
-                {NAV.map((item) => (
-                    <Link key={item.href} href={item.href} className={navLink}>
-                        {item.label}
-                    </Link>
-                ))}
-                <ColorModeToggle />
-            </nav>
+            <div className="flex items-center gap-1">
+                <SiteNav />
+                <div className="site-theme" title="Light or dark theme">
+                    <ColorModeToggle />
+                </div>
+            </div>
         </header>
     );
 }
@@ -36,34 +34,61 @@ export function DraftBanner() {
     if (!DRAFT) return null;
     return (
         <div className="site-shell site-page-shell mb-3">
-            <p role="note" className="rounded-block border border-theme-border px-5 py-3 text-sm sm:px-8 md:px-18">
+            <p role="note" className="site-draft">
                 <strong>Draft, December 2026.</strong> {DRAFT_NOTICE}
             </p>
         </div>
     );
 }
 
+const REVIEWED = new Date(`${CONTENT_REVIEWED}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+});
+
 export function SiteFooter() {
     return (
-        <footer className="site-shell flex flex-col gap-4 py-10 text-sm text-theme-text-muted">
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                {[...NAV, ...FOOTER_LINKS].map((item) => (
-                    <Link key={item.href} href={item.href} className="hover:text-theme-text-strong">
-                        {item.label}
+        <footer className="site-shell site-footer">
+            <div className="site-footer-top">
+                <div className="site-footer-brand">
+                    <Link href="/" aria-label="Pollinations GSoC 2027, home">
+                        <BrandMark variant="lockup" className="h-7 w-auto" />
                     </Link>
-                ))}
-                <a href={GSOC_REPO_URL} className="inline-flex items-center gap-1.5 hover:text-theme-text-strong">
-                    <GitHubIcon className="h-4 w-4" aria-hidden="true" /> GitHub
-                </a>
-                <a href={DISCORD_URL} className="inline-flex items-center gap-1.5 hover:text-theme-text-strong">
-                    <DiscordIcon className="h-4 w-4" aria-hidden="true" /> Discord
-                </a>
-                <a href={POLLINATIONS_URL} className="hover:text-theme-text-strong">
-                    pollinations.ai
-                </a>
-            </nav>
-            <p>Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027.</p>
-            <p>{GSOC_TRADEMARK_NOTICE}</p>
+                    <p>Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027.</p>
+                    <p className="flex flex-wrap gap-4">
+                        <a href={GSOC_REPO_URL} className="site-footer-icon">
+                            <GitHubIcon className="h-4 w-4" aria-hidden="true" /> GitHub
+                        </a>
+                        <a href={DISCORD_URL} className="site-footer-icon">
+                            <DiscordIcon className="h-4 w-4" aria-hidden="true" /> Discord
+                        </a>
+                        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                    </p>
+                </div>
+                <nav aria-label="Site map" className="site-footer-map">
+                    {FOOTER_GROUPS.map((group) => (
+                        <div key={group.label}>
+                            <p className="site-footer-group">{group.label}</p>
+                            <ul>
+                                {group.items.map((item) => (
+                                    <li key={item.href}>
+                                        <Link href={item.href}>{item.label}</Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </nav>
+            </div>
+            <div className="site-footer-bottom">
+                <p>{GSOC_TRADEMARK_NOTICE}</p>
+                <p>
+                    Content reviewed {REVIEWED}. Built from{" "}
+                    <a href={GSOC_REPO_URL}>pollinations/gsoc</a>. Part of <a href={POLLINATIONS_URL}>pollinations.ai</a>.
+                </p>
+            </div>
         </footer>
     );
 }

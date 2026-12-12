@@ -1,4 +1,5 @@
 import { IdeaCards, MarkdownPage } from "@/components/blocks";
+import { IdeasAtAGlance } from "@/components/graphics";
 import { getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -8,8 +9,14 @@ export const metadata = pageMetadata({ title: page.title, description: page.desc
 
 export default function Ideas() {
     return (
-        <MarkdownPage page={page}>
-            <IdeaCards />
-        </MarkdownPage>
+        <MarkdownPage
+            page={page}
+            graphic={
+                <>
+                    <IdeasAtAGlance />
+                    <IdeaCards />
+                </>
+            }
+        />
     );
 }

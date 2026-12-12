@@ -1,13 +1,35 @@
 /* The same token entry point as pollinations.ai: colours, fonts and flat
    surfaces all come from the shared --polli-* tokens, and it brings
-   Tailwind v4 with it. Site source uses plain, unprefixed utilities. */
+   Tailwind v4 with it. Site source uses plain, unprefixed utilities.
+   Every colour below is a theme token, so the light and dark themes (and
+   the user's choice in the header) apply to the whole site, graphics too. */
 @import "@pollinations/ui/app.css";
 
 html {
     background-color: var(--polli-color-app-bg);
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
 }
 
-/* The page sheet, matching pollinations.ai's widths and gutters. */
+body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+:focus-visible {
+    outline: 2px solid var(--polli-color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ---------- Page frame ---------- */
+
 .site-shell {
     width: 100%;
     max-width: 1240px;
@@ -27,56 +49,200 @@ html {
     }
 }
 
-/* Markdown from content/, in the same type as Prose in @pollinations/ui. */
+.site-section-title {
+    @apply font-subheading text-2xl leading-tight text-theme-text-strong;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+    @apply flex items-center justify-between gap-4 py-5;
+}
+.site-brand {
+    @apply flex items-center gap-3 rounded-lg;
+}
+.site-brand-tag {
+    @apply rounded-full border border-theme-border px-2.5 py-0.5 font-subheading text-sm text-theme-text-muted;
+}
+.site-nav {
+    @apply items-center gap-0.5;
+}
+.site-nav-link {
+    @apply flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-1.5 text-[0.95rem] text-theme-text-base;
+}
+.site-nav-link::-webkit-details-marker {
+    display: none;
+}
+.site-nav-link:hover {
+    @apply bg-theme-bg-hover text-theme-text-strong;
+}
+.site-nav-link[aria-current="page"],
+.site-nav-link[aria-current="true"],
+.site-nav-link[data-active] {
+    @apply bg-theme-bg-active font-medium text-theme-text-strong;
+}
+.site-menu {
+    position: relative;
+}
+.site-menu-button {
+    @apply border border-theme-border;
+}
+.site-menu-panel {
+    @apply absolute z-50 mt-2 flex w-80 flex-col gap-1 rounded-2xl border border-theme-border bg-surface-menu p-2;
+}
+.site-menu-panel-right {
+    right: 0;
+}
+.site-menu-panel-wide {
+    @apply w-72 gap-3 p-4;
+}
+.site-menu-panel a {
+    @apply block rounded-xl px-3 py-2 text-theme-text-base hover:bg-theme-bg-hover;
+}
+.site-menu-panel a[aria-current="page"] {
+    @apply bg-theme-bg-active text-theme-text-strong;
+}
+.site-menu-label {
+    @apply block font-medium text-theme-text-strong;
+}
+.site-menu-about {
+    @apply block text-sm text-theme-text-muted;
+}
+.site-menu-group {
+    @apply px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-theme-text-muted;
+}
+.site-menu-home {
+    @apply font-medium;
+}
+.site-theme {
+    @apply ml-1 flex items-center;
+}
+
+.site-draft {
+    @apply rounded-block border border-dashed border-theme-border px-5 py-3 text-sm text-theme-text-soft sm:px-8 md:px-18;
+}
+
+/* ---------- Breadcrumbs, TL;DR, "On this page" ---------- */
+
+.site-breadcrumbs ol {
+    @apply flex flex-wrap items-center gap-1 text-sm text-theme-text-muted;
+}
+.site-breadcrumbs li + li::before {
+    content: "/";
+    @apply mx-1 text-theme-text-muted;
+}
+.site-breadcrumbs a {
+    @apply hover:text-theme-text-strong hover:underline;
+}
+
+.site-tldr {
+    @apply max-w-3xl rounded-2xl border border-theme-border bg-theme-bg-subtle px-5 py-5 sm:px-7;
+}
+.site-tldr-label {
+    @apply mb-3 font-pixel text-sm uppercase tracking-widest text-theme-text-muted;
+}
+.site-tldr ol {
+    @apply flex list-decimal flex-col gap-2 pl-6 marker:font-semibold marker:text-theme-text-muted;
+}
+.site-tldr li {
+    @apply leading-relaxed text-theme-text-strong;
+}
+
+.site-body {
+    @apply grid gap-8;
+}
+@media (min-width: 64rem) {
+    .site-body-with-toc {
+        grid-template-columns: 13rem minmax(0, 1fr);
+        gap: 3rem;
+    }
+    .site-toc {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+    }
+}
+.site-toc {
+    @apply text-sm;
+}
+.site-toc-label {
+    @apply mb-2 font-pixel text-xs uppercase tracking-widest text-theme-text-muted;
+}
+.site-toc ol {
+    @apply flex flex-col gap-1 border-l border-theme-border;
+}
+.site-toc a {
+    @apply -ml-px block border-l-2 border-transparent py-1 pl-3 text-theme-text-soft hover:border-theme-text-strong hover:text-theme-text-strong;
+}
+
+/* ---------- Long-form text ---------- */
+
 .site-prose {
-    @apply font-body leading-relaxed text-theme-text-base;
+    @apply font-body text-theme-text-base;
+    max-width: 68ch;
+    line-height: 1.75;
+}
+.site-prose > :first-child {
+    margin-top: 0;
 }
 .site-prose h2 {
-    @apply mt-10 mb-3 font-subheading text-2xl leading-tight text-theme-text-strong;
+    @apply mt-12 mb-4 border-t border-theme-border pt-8 font-subheading text-[1.75rem] leading-tight text-theme-text-strong;
+}
+.site-prose > h2:first-child {
+    @apply border-t-0 pt-0;
 }
 .site-prose h3 {
-    @apply mt-6 mb-2 font-subheading text-xl leading-tight text-theme-text-strong;
+    @apply mt-8 mb-2 font-subheading text-xl leading-snug text-theme-text-strong;
 }
 .site-prose p {
     @apply my-4;
 }
+.site-prose strong {
+    @apply font-semibold text-theme-text-strong;
+}
 .site-prose ul {
-    @apply my-4 list-disc pl-6;
+    @apply my-4 list-disc pl-6 marker:text-theme-text-muted;
 }
 .site-prose ol {
-    @apply my-4 list-decimal pl-6;
+    @apply my-4 list-decimal pl-6 marker:font-semibold marker:text-theme-text-muted;
 }
 .site-prose li {
-    @apply my-1;
+    @apply my-1.5 pl-1;
 }
 .site-prose blockquote {
-    @apply my-4 border-l-4 border-theme-border pl-4 text-theme-text-soft;
+    @apply my-5 rounded-r-xl border-l-4 border-theme-border bg-theme-bg-subtle px-4 py-3 text-theme-text-soft;
 }
 .site-prose code {
-    @apply rounded bg-theme-bg-active px-1 py-0.5 text-sm;
+    @apply rounded bg-theme-bg-active px-1.5 py-0.5 font-pixel text-[0.85em];
 }
 .site-prose pre {
-    @apply my-4 overflow-x-auto rounded-lg bg-theme-bg-active p-4;
+    @apply my-5 overflow-x-auto rounded-xl bg-theme-bg-active p-4 text-sm leading-relaxed;
 }
 .site-prose pre code {
-    @apply bg-transparent p-0;
+    @apply bg-transparent p-0 text-[0.95em];
 }
 .site-prose .table-scroll {
-    @apply my-4 overflow-x-auto;
+    @apply my-5 overflow-x-auto rounded-xl border border-theme-border;
 }
 .site-prose table {
-    @apply w-full border-collapse text-sm;
+    @apply w-full border-collapse text-[0.95rem];
 }
 .site-prose th,
 .site-prose td {
-    @apply border border-theme-border px-3 py-2 text-left;
+    @apply border-b border-theme-border px-4 py-2.5 text-left align-top;
 }
-.site-prose th {
-    @apply font-semibold;
+.site-prose thead th {
+    @apply bg-theme-bg-subtle font-semibold text-theme-text-strong;
+}
+.site-prose tr:last-child td {
+    @apply border-b-0;
 }
 .site-prose a,
-.site-tldr a {
-    @apply underline underline-offset-4 hover:text-theme-text-strong;
+.site-tldr a,
+.site-facts a,
+.site-footer a,
+.site-mentor-card a {
+    @apply underline decoration-theme-border decoration-2 underline-offset-4 hover:text-theme-text-strong hover:decoration-current;
 }
 
 /* Highlighter: ==text== in content/ renders as <mark class="site-mark">, a
@@ -97,9 +263,289 @@ html {
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
-
 .dark .site-mark {
     color: var(--polli-color-brand-dark);
     background-size: 100% 100%;
     border-radius: 0.2em;
+}
+.dark .site-mark a {
+    color: inherit;
+}
+
+/* ---------- Idea pages ---------- */
+
+.site-idea-number {
+    @apply font-pixel text-theme-text-strong;
+}
+.site-facts {
+    @apply grid gap-6 rounded-2xl border border-theme-border p-5 sm:p-7 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)];
+}
+.site-facts dl {
+    @apply grid gap-3;
+}
+.site-facts dl > div {
+    @apply grid gap-1 sm:grid-cols-[7rem_minmax(0,1fr)];
+}
+.site-facts dt,
+.site-facts-label {
+    @apply text-sm text-theme-text-muted;
+}
+.site-facts-label {
+    @apply mb-2;
+}
+.site-facts dd {
+    @apply text-theme-text-strong;
+}
+.site-facts-mentors {
+    @apply flex flex-col gap-3;
+}
+.site-mentor-row {
+    @apply flex items-center gap-3 rounded-xl p-1;
+    text-decoration: none !important;
+}
+.site-mentor-row:hover {
+    @apply bg-theme-bg-hover;
+}
+.site-facts-issues {
+    @apply text-sm lg:col-span-2;
+}
+.site-facts-issues ul {
+    @apply flex flex-col gap-1;
+}
+.site-avatar {
+    @apply shrink-0 rounded-full border border-theme-border bg-theme-bg-active;
+}
+.site-mentor-card {
+    @apply flex flex-col gap-4 rounded-2xl border border-theme-border p-5;
+}
+
+.site-pager {
+    @apply grid gap-3 border-t border-theme-border pt-8 sm:grid-cols-2;
+}
+.site-pager a {
+    @apply flex flex-col gap-1 rounded-2xl border border-theme-border p-4 hover:bg-theme-bg-hover;
+}
+.site-pager-label {
+    @apply text-sm text-theme-text-muted;
+}
+.site-pager-title {
+    @apply font-subheading text-lg text-theme-text-strong;
+}
+
+.site-next {
+    @apply flex flex-col gap-4 border-t border-theme-border pt-8;
+}
+.site-next h2 {
+    @apply font-subheading text-2xl text-theme-text-strong;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    @apply flex flex-col gap-8 py-12 text-sm text-theme-text-muted;
+}
+.site-footer-top {
+    @apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)];
+}
+.site-footer-brand {
+    @apply flex max-w-sm flex-col gap-4;
+}
+.site-footer-icon {
+    @apply inline-flex items-center gap-1.5;
+}
+.site-footer-map {
+    @apply grid grid-cols-2 gap-8 sm:grid-cols-4;
+}
+.site-footer-group {
+    @apply mb-3 font-semibold uppercase tracking-wider text-theme-text-strong;
+}
+.site-footer-map ul {
+    @apply flex flex-col gap-2;
+}
+.site-footer-map a {
+    text-decoration: none;
+}
+.site-footer-map a:hover {
+    @apply text-theme-text-strong underline;
+}
+.site-footer-bottom {
+    @apply flex flex-col gap-2 border-t border-theme-border pt-6;
+}
+
+/* ---------- Infographics (src/components/graphics.tsx) ---------- */
+
+.site-figure {
+    @apply m-0 flex max-w-3xl flex-col gap-3;
+}
+.site-figure-wide {
+    max-width: none;
+}
+.site-figure figcaption {
+    @apply text-sm leading-relaxed text-theme-text-muted;
+    max-width: 68ch;
+}
+.g-scroll {
+    @apply overflow-x-auto rounded-2xl border border-theme-border bg-theme-bg-subtle p-4;
+}
+.g-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--polli-font-body);
+}
+.g-heading {
+    fill: var(--polli-color-text-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.g-label {
+    fill: var(--polli-color-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+}
+.g-sublabel {
+    fill: var(--polli-color-text-soft);
+    font-size: 12.5px;
+}
+.g-node {
+    stroke-width: 1.5;
+}
+.g-node-plain {
+    fill: var(--polli-color-surface-block);
+    stroke: var(--polli-color-border);
+}
+.g-node-accent {
+    fill: color-mix(in oklch, var(--polli-color-brand-accent) 55%, var(--polli-color-surface-block));
+    stroke: color-mix(in oklch, var(--polli-color-brand-accent) 70%, var(--polli-color-text-strong));
+}
+.g-node-dashed {
+    fill: var(--polli-color-surface-block);
+    stroke: var(--polli-color-text-muted);
+    stroke-dasharray: 5 4;
+}
+.g-link {
+    stroke: var(--polli-color-text-muted);
+    stroke-width: 1.5;
+}
+.g-arrowhead {
+    fill: var(--polli-color-text-muted);
+}
+.g-grid {
+    stroke: var(--polli-color-border);
+    stroke-width: 1;
+}
+.g-milestone {
+    fill: var(--polli-color-honey);
+    stroke: var(--polli-color-text-strong);
+    stroke-width: 1.5;
+}
+.g-milestone-line {
+    stroke: var(--polli-color-text-muted);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+/* Five steps: a row on wide screens, a list on phones. */
+.g-steps {
+    @apply grid gap-3 sm:grid-cols-5;
+    counter-reset: none;
+}
+.g-steps li {
+    @apply relative flex flex-col gap-1.5 rounded-2xl border border-theme-border bg-theme-bg-subtle p-4;
+}
+.g-step-number {
+    @apply flex h-8 w-8 items-center justify-center rounded-full font-pixel text-sm;
+    background: var(--polli-color-brand-accent);
+    color: var(--polli-color-brand-dark);
+}
+.g-step-title {
+    @apply font-subheading text-lg leading-tight text-theme-text-strong hover:underline;
+}
+.g-step-detail {
+    @apply text-sm text-theme-text-muted;
+}
+
+/* Ideas at a glance: one row per idea. */
+.g-glance {
+    @apply flex flex-col divide-y divide-theme-border rounded-2xl border border-theme-border;
+}
+.g-glance li {
+    @apply grid items-center gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[14rem_minmax(0,1fr)_auto_auto];
+}
+.g-glance-title {
+    @apply font-subheading text-lg text-theme-text-strong hover:underline;
+}
+.g-glance-bar {
+    @apply block h-3 overflow-hidden rounded-full bg-theme-bg-active;
+}
+.g-bar-full {
+    @apply block h-full rounded-full;
+    background: color-mix(in oklch, var(--polli-color-brand-accent) 45%, var(--polli-color-bg-active));
+}
+.g-bar-core {
+    @apply block h-full rounded-full;
+    background: var(--polli-color-brand-accent);
+}
+.g-bar-solid {
+    background: var(--polli-color-brand-accent);
+}
+.g-glance-meta {
+    @apply text-sm whitespace-nowrap text-theme-text-soft;
+}
+.g-glance-mentors {
+    @apply flex -space-x-2;
+}
+.g-avatar {
+    @apply rounded-full border-2 border-[var(--polli-color-surface-block)] bg-theme-bg-active;
+}
+
+/* Difficulty pills: the same colours in every graphic and card. */
+.g-pill {
+    @apply inline-flex items-center rounded-full border border-theme-border px-2.5 py-0.5 text-xs font-medium text-theme-text-strong;
+}
+.g-pill-easy {
+    border-color: transparent;
+    background: var(--polli-color-free-bg-light);
+    color: var(--polli-color-free-text);
+}
+.g-pill-intermediate {
+    border-color: transparent;
+    background: var(--polli-color-info-bg-light);
+    color: var(--polli-color-info-text);
+}
+.g-pill-hard {
+    border-color: transparent;
+    background: var(--polli-color-danger-bg-light);
+    color: var(--polli-color-danger-text);
+}
+
+/* Platform matrix for Build Anywhere. */
+.g-matrix {
+    @apply w-full border-collapse text-sm;
+    min-width: 30rem;
+}
+.g-matrix th,
+.g-matrix td {
+    @apply px-3 py-2 text-left;
+}
+.g-matrix thead th {
+    @apply text-xs uppercase tracking-wider text-theme-text-muted;
+}
+.g-matrix tbody th {
+    @apply font-medium text-theme-text-strong;
+}
+.g-cell {
+    @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+.g-cell-done {
+    background: var(--polli-color-success-bright);
+    color: var(--polli-color-success-text-on-bright);
+}
+.g-cell-goal {
+    background: color-mix(in oklch, var(--polli-color-brand-accent) 60%, transparent);
+    color: var(--polli-color-text-strong);
+}
+.g-cell-stretch {
+    @apply border border-dashed border-theme-text-muted text-theme-text-muted;
 }

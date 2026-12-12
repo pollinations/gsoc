@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { IdeaFacts, Prose, Tldr } from "@/components/blocks";
+import { Body, Breadcrumbs, IdeaFacts, IdeaPager, Prose, Tldr } from "@/components/blocks";
+import { IdeaDiagram } from "@/components/graphics";
 import { Button, ContentHeader } from "@/components/ui";
 import { IDEAS, ideaTldr } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -24,17 +25,36 @@ export default async function IdeaPage({ params }: Props) {
     const { slug } = await params;
     const idea = IDEAS.find((item) => item.slug === slug);
     if (!idea) notFound();
+    const [name, ...subtitle] = idea.title.split(":");
     return (
         <article className="flex flex-col gap-10">
-            <ContentHeader eyebrow="Project idea · GSoC 2027" title={idea.title} subtitle={idea.summary} variant="page" />
+            <Breadcrumbs trail={[{ href: "/ideas/", label: "Project ideas" }, { label: name }]} />
+            <ContentHeader
+                eyebrow={`Project idea ${idea.order} of ${IDEAS.length} · ${idea.theme}`}
+                title={
+                    <>
+                        {name}
+                        {subtitle.length > 0 && <em>:{subtitle.join(":")}</em>}
+                    </>
+                }
+                subtitle={idea.summary}
+                variant="page"
+            />
             <Tldr items={ideaTldr(idea)} />
             <IdeaFacts idea={idea} />
-            <Prose html={idea.html} />
-            <div>
+            <IdeaDiagram slug={idea.slug} />
+            <Body toc={idea.toc}>
+                <Prose html={idea.html} />
+            </Body>
+            <div className="flex flex-wrap gap-3">
                 <Button as="a" href="/proposal/" intent="brand" size="lg">
                     Write a proposal for this idea
                 </Button>
+                <Button as="a" href={`/ideas/${idea.slug}/#warm-up-tasks`} size="lg">
+                    Pick a warm-up task
+                </Button>
             </div>
+            <IdeaPager idea={idea} />
         </article>
     );
 }

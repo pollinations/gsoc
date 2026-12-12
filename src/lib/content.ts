@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import { DRAFT, MAIN_REPO_URL, MENTORS } from "@/data/site";
+import { DRAFT, MAIN_REPO_URL, MENTORS, SITE_MAP } from "@/data/site";
 import { type Frontmatter, parseFrontmatter } from "./frontmatter";
 
 /**
@@ -105,12 +105,25 @@ function strings(data: Frontmatter, key: string): string[] {
     return Array.isArray(value) ? value : [];
 }
 
-export type Mentor = { login: string; name: string };
+export type Mentor = { login: string; name: string; role: string };
 
 function mentor(login: string, file: string): Mentor {
-    const name = MENTORS[login];
-    if (!name) throw new Error(`${file}: unknown mentor "${login}" (add them to MENTORS in src/data/site.ts)`);
-    return { login, name };
+    const known = MENTORS[login];
+    if (!known) throw new Error(`${file}: unknown mentor "${login}" (add them to MENTORS in src/data/site.ts)`);
+    return { login, ...known };
+}
+
+/** A GitHub profile picture, at twice the displayed size for sharp screens. */
+export const avatarUrl = (login: string, size = 96) => `https://github.com/${login}.png?size=${size}`;
+
+export type TocEntry = { id: string; label: string };
+
+/** The page's second-level headings, for the "On this page" list. */
+function tableOfContents(html: string): TocEntry[] {
+    return [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((match) => ({
+        id: match[1],
+        label: match[2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'),
+    }));
 }
 
 export type Page = {
@@ -120,6 +133,9 @@ export type Page = {
     heading: string;
     lead: string;
     tldr: string[];
+    /** Routes for the "What next" cards, from `next:` in the front matter. */
+    next: string[];
+    toc: TocEntry[];
     html: string;
 };
 
@@ -139,12 +155,17 @@ export type Idea = {
     inShort: string;
     skills: string[];
     relatedIssues: { number: string; title: string }[];
+    toc: TocEntry[];
     html: string;
 };
 
 export const PAGES: Record<string, Page> = Object.fromEntries(
     read("pages").map(({ slug, file, data, body }) => {
         const title = str(data, "title", file);
+        const html = renderMarkdown(body);
+        if (!SITE_MAP.some((entry) => entry.href === (slug === "home" ? "/" : `/${slug}/`))) {
+            throw new Error(`${file}: add /${slug}/ to SITE_MAP in src/data/site.ts`);
+        }
         return [
             slug,
             {
@@ -154,7 +175,12 @@ export const PAGES: Record<string, Page> = Object.fromEntries(
                 heading: typeof data.heading === "string" ? data.heading : title,
                 lead: typeof data.lead === "string" ? data.lead : "",
                 tldr: strings(data, "tldr").map(renderInline),
-                html: renderMarkdown(body),
+                next: strings(data, "next").map((href) => {
+                    if (!SITE_MAP.some((entry) => entry.href === href)) throw new Error(`${file}: next: ${href} is not in SITE_MAP`);
+                    return href;
+                }),
+                toc: tableOfContents(html),
+                html,
             },
         ];
     }),
@@ -169,6 +195,7 @@ export const IDEAS: Idea[] = read("ideas")
             throw new Error(`${file}: difficulty must be Easy, Intermediate or Hard`);
         }
         if (data.slug !== slug) throw new Error(`${file}: slug must match the file name`);
+        const html = renderMarkdown(body);
         return {
             slug,
             order: num(data, "order", file),
@@ -188,7 +215,8 @@ export const IDEAS: Idea[] = read("ideas")
                 const [number, ...title] = line.split(" ");
                 return { number, title: title.join(" ") };
             }),
-            html: renderMarkdown(body),
+            toc: tableOfContents(html),
+            html,
         };
     })
     .sort((a, b) => a.order - b.order);

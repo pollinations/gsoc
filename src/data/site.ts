@@ -1,5 +1,5 @@
 /**
- * Site-wide facts. Change them here, not in components.
+ * Site-wide facts and the site map. Change them here, not in components.
  */
 
 /**
@@ -24,7 +24,7 @@ export const DRAFT = true;
 export const DRAFT_NOTICE =
     "Pollinations is preparing its application. The ideas and mentors on this site are proposals and are not yet confirmed.";
 
-/** The date the content was last reviewed, for the sitemap. */
+/** The date the content was last reviewed, for the sitemap and page footers. */
 export const CONTENT_REVIEWED = "2026-12-12";
 
 export const POLLINATIONS_URL = "https://pollinations.ai";
@@ -33,28 +33,80 @@ export const MAIN_REPO_URL = `https://github.com/${MAIN_REPO}`;
 export const GSOC_REPO_URL = "https://github.com/pollinations/gsoc";
 export const QUESTIONS_URL = `${GSOC_REPO_URL}/issues`;
 export const DISCORD_URL = "https://discord.gg/k9F7SyTgqn";
+export const CONTACT_EMAIL = "hello@pollinations.ai";
 export const GSOC_URL = "https://summerofcode.withgoogle.com/";
 
 export const GSOC_TRADEMARK_NOTICE =
     "Google Summer of Code and the GSoC logo are trademarks of Google LLC. Pollinations is not affiliated with or endorsed by Google.";
 
-/** GitHub login to display name, for the mentors named in content/ideas. */
-export const MENTORS: Record<string, string> = {
-    voodoohop: "Thomas Haferlach",
-    "Circuit-Overtime": "Ayushman Bhattacharya",
+/** GitHub login to display name and role, for the mentors named in content/ideas. */
+export const MENTORS: Record<string, { name: string; role: string }> = {
+    voodoohop: { name: "Thomas Haferlach", role: "Founder of Pollinations" },
+    "Circuit-Overtime": { name: "Ayushman Bhattacharya", role: "Maintainer and programme lead" },
 };
 
-/** The main navigation, in order. */
-export const NAV = [
-    { href: "/ideas/", label: "Ideas" },
-    { href: "/contributor-guide/", label: "Contributor guide" },
-    { href: "/proposal/", label: "Proposal" },
-    { href: "/timeline/", label: "Timeline" },
-    { href: "/faq/", label: "FAQ" },
-] as const;
+export type NavItem = { readonly href: string; readonly label: string };
 
-/** Links in the footer besides the main navigation. */
-export const FOOTER_LINKS = [
-    { href: "/mentors/", label: "Mentors" },
-    { href: "/ai-policy/", label: "AI policy" },
+/** The main navigation, in groups. The header shows them in order. */
+export const NAV_GROUPS = [
+    {
+        label: "Explore",
+        items: [
+            { href: "/ideas/", label: "Ideas" },
+            { href: "/about/", label: "About" },
+            { href: "/mentors/", label: "Mentors" },
+        ],
+    },
+    {
+        label: "Apply",
+        items: [
+            { href: "/contributor-guide/", label: "Get started" },
+            { href: "/warm-up/", label: "Warm-up" },
+            { href: "/proposal/", label: "Proposal" },
+            { href: "/timeline/", label: "Timeline" },
+        ],
+    },
+    { label: "Help", items: [{ href: "/faq/", label: "FAQ" }] },
 ] as const;
+export const NAV: readonly NavItem[] = NAV_GROUPS.flatMap((group): readonly NavItem[] => group.items);
+
+export type SiteMapEntry = {
+    readonly href: string;
+    readonly label: string;
+    /** One line on what the page is for, used in "What next" cards and the footer. */
+    readonly about: string;
+    readonly group: "Explore" | "Apply" | "Help" | "Policies";
+};
+
+/** Every page, in reading order. A page in content/pages must be listed here. */
+export const SITE_MAP: readonly SiteMapEntry[] = [
+    { href: "/", label: "Home", group: "Explore", about: "Pollinations' plans for Google Summer of Code 2027." },
+    { href: "/ideas/", label: "Project ideas", group: "Explore", about: "The four project ideas, with size, difficulty and mentors." },
+    { href: "/about/", label: "About Pollinations", group: "Explore", about: "What Pollinations is, and the code you would work on." },
+    { href: "/mentors/", label: "Mentors", group: "Explore", about: "Who mentors each idea, and how mentoring works." },
+    { href: "/contributor-guide/", label: "Get started", group: "Apply", about: "How to prepare and apply, step by step." },
+    { href: "/warm-up/", label: "Warm-up", group: "Apply", about: "Set up the code without keys, and pick a first task." },
+    { href: "/proposal/", label: "Proposal template", group: "Apply", about: "The sections every proposal must contain." },
+    { href: "/selection/", label: "Selection criteria", group: "Apply", about: "How mentors read and rank applications." },
+    { href: "/timeline/", label: "Timeline", group: "Apply", about: "The official GSoC 2027 dates and what each one means." },
+    { href: "/ai-policy/", label: "AI policy", group: "Apply", about: "How you may use AI tools, and what you must disclose." },
+    { href: "/faq/", label: "FAQ", group: "Help", about: "Short answers to common questions." },
+    { href: "/contact/", label: "Contact", group: "Help", about: "Where to ask questions, and how to reach us privately." },
+    { href: "/glossary/", label: "Glossary", group: "Help", about: "Plain definitions of the terms used on this site." },
+    { href: "/code-of-conduct/", label: "Code of Conduct", group: "Policies", about: "How everyone is expected to behave, and how to report a concern." },
+    { href: "/privacy/", label: "Privacy", group: "Policies", about: "What this site does, and doesn't do, with your information." },
+    { href: "/terms/", label: "Terms", group: "Policies", about: "Licences, trademarks and the terms for using this site." },
+];
+
+export const FOOTER_GROUPS = (["Explore", "Apply", "Help", "Policies"] as const).map((group) => ({
+    label: group,
+    items: SITE_MAP.filter((page) => page.group === group && page.href !== "/"),
+}));
+
+/** Pages in the header's "More" menu: everything not in the main navigation. */
+const IN_NAV = new Set<string>(["/", ...NAV.map((item) => item.href)]);
+export const MORE_ITEMS: readonly SiteMapEntry[] = SITE_MAP.filter((page) => !IN_NAV.has(page.href));
+
+export function siteMapEntry(href: string): SiteMapEntry | undefined {
+    return SITE_MAP.find((page) => page.href === href);
+}

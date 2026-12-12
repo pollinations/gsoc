@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page } from "@/lib/content";
+import { MENTORS, siteMapEntry } from "@/data/site";
+import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
 import { ContentHeader, LinkCard } from "./ui";
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
@@ -16,7 +18,24 @@ export function HeadingText({ value }: { value: string }) {
 
 /** Rendered Markdown from content/, styled by .site-prose in globals.css. */
 export function Prose({ html }: { html: string }) {
-    return <div className="site-prose max-w-3xl" dangerouslySetInnerHTML={{ __html: html }} />;
+    return <div className="site-prose" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+export function Breadcrumbs({ trail }: { trail: { href?: string; label: string }[] }) {
+    return (
+        <nav aria-label="Breadcrumb" className="site-breadcrumbs">
+            <ol>
+                <li>
+                    <Link href="/">Home</Link>
+                </li>
+                {trail.map((item) => (
+                    <li key={item.label}>
+                        {item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}
+                    </li>
+                ))}
+            </ol>
+        </nav>
+    );
 }
 
 /**
@@ -26,9 +45,9 @@ export function Prose({ html }: { html: string }) {
 export function Tldr({ items }: { items: string[] }) {
     if (items.length === 0) return null;
     return (
-        <aside aria-label="TL;DR: the short version" className="site-tldr max-w-3xl border-y border-theme-border py-5">
-            <p className="mb-3 font-subheading text-sm uppercase tracking-wide text-theme-text-muted">TL;DR</p>
-            <ol className="flex list-decimal flex-col gap-2 pl-6">
+        <aside aria-label="TL;DR: the short version" className="site-tldr">
+            <p className="site-tldr-label">TL;DR</p>
+            <ol>
                 {items.map((html) => (
                     <li key={html} dangerouslySetInnerHTML={{ __html: html }} />
                 ))}
@@ -37,18 +56,74 @@ export function Tldr({ items }: { items: string[] }) {
     );
 }
 
-export function MarkdownPage({ page, children }: { page: Page; children?: ReactNode }) {
+/** "On this page": the page's sections. A sticky sidebar on wide screens, a short list on phones. */
+export function OnThisPage({ toc }: { toc: TocEntry[] }) {
+    if (toc.length < 3) return null;
+    return (
+        <nav aria-label="On this page" className="site-toc">
+            <p className="site-toc-label">On this page</p>
+            <ol>
+                {toc.map((entry) => (
+                    <li key={entry.id}>
+                        <a href={`#${entry.id}`}>{entry.label}</a>
+                    </li>
+                ))}
+            </ol>
+        </nav>
+    );
+}
+
+/** Body text with the "On this page" list beside it. */
+export function Body({ toc, children }: { toc: TocEntry[]; children: ReactNode }) {
+    return (
+        <div className={toc.length >= 3 ? "site-body site-body-with-toc" : "site-body"}>
+            <OnThisPage toc={toc} />
+            <div className="min-w-0">{children}</div>
+        </div>
+    );
+}
+
+/** "What next": cards for the pages named in `next:`. */
+export function WhatNext({ next }: { next: string[] }) {
+    const entries = next.map(siteMapEntry).filter((entry) => entry !== undefined);
+    if (entries.length === 0) return null;
+    return (
+        <section aria-labelledby="what-next" className="site-next">
+            <h2 id="what-next">What next</h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+                {entries.map((entry) => (
+                    <LinkCard key={entry.href} href={entry.href} showIcon={false}>
+                        <span className="flex flex-col gap-1 p-1">
+                            <span className="font-subheading text-lg text-theme-text-strong">{entry.label} →</span>
+                            <span className="text-sm text-theme-text-muted">{entry.about}</span>
+                        </span>
+                    </LinkCard>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+export function PageHeader({ page, eyebrow = "Google Summer of Code 2027" }: { page: Page; eyebrow?: string }) {
+    return (
+        <ContentHeader eyebrow={eyebrow} title={<HeadingText value={page.heading} />} subtitle={page.lead || undefined} variant="page" />
+    );
+}
+
+/** A content page: breadcrumbs, header, TL;DR, graphic, body with "On this page", then "What next". */
+export function MarkdownPage({ page, graphic, children }: { page: Page; graphic?: ReactNode; children?: ReactNode }) {
+    const isHome = page.slug === "home";
     return (
         <article className="flex flex-col gap-10">
-            <ContentHeader
-                eyebrow="Google Summer of Code 2027"
-                title={<HeadingText value={page.heading} />}
-                subtitle={page.lead || undefined}
-                variant="page"
-            />
+            {!isHome && <Breadcrumbs trail={[{ label: page.title }]} />}
+            <PageHeader page={page} />
             <Tldr items={page.tldr} />
+            {graphic}
             {children}
-            <Prose html={page.html} />
+            <Body toc={page.toc}>
+                <Prose html={page.html} />
+            </Body>
+            <WhatNext next={page.next} />
         </article>
     );
 }
@@ -58,67 +133,155 @@ export function IdeaCards() {
         <section aria-label="Project ideas" className="grid gap-4 sm:grid-cols-2">
             {IDEAS.map((idea) => (
                 <LinkCard key={idea.slug} href={`/ideas/${idea.slug}/`} showIcon={false}>
-                    <div className="flex flex-col gap-2 p-1">
-                        <span className="text-sm text-theme-text-muted">
-                            {idea.sizeHours} hours · {idea.difficulty}
+                    <span className="flex flex-col gap-3 p-1">
+                        <span className="flex flex-wrap items-center gap-2 text-sm text-theme-text-muted">
+                            <span className="site-idea-number">{String(idea.order).padStart(2, "0")}</span>
+                            {idea.theme}
                         </span>
-                        <span className="font-subheading text-lg text-theme-text-strong">{idea.title}</span>
+                        <span className="font-subheading text-xl leading-tight text-theme-text-strong">{idea.title}</span>
                         <span className="text-theme-text-base">{idea.inShort}</span>
+                        <span className="flex flex-wrap items-center gap-2 text-sm">
+                            <span className="g-pill">{idea.sizeHours} hours</span>
+                            <span className={`g-pill g-pill-${idea.difficulty.toLowerCase()}`}>{idea.difficulty}</span>
+                        </span>
                         <span className="text-sm text-theme-text-muted">
                             {MENTORS_LABEL}: {mentorLine(idea)}
                         </span>
-                    </div>
+                    </span>
                 </LinkCard>
             ))}
         </section>
     );
 }
 
-const link = "underline underline-offset-4";
+function MentorFace({ login, name, size = 40 }: { login: string; name: string; size?: number }) {
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="site-avatar" src={avatarUrl(login, size * 2)} alt="" width={size} height={size} loading="lazy" title={name} />
+    );
+}
 
+/** The facts card at the top of an idea page. */
 export function IdeaFacts({ idea }: { idea: Idea }) {
     const facts: [string, ReactNode][] = [
-        ["Size", `${idea.sizeHours} hours`],
-        ["Difficulty", idea.difficulty],
+        ["Size", idea.sizeHours === 350 ? "350 hours (175-hour core)" : `${idea.sizeHours} hours`],
+        ["Difficulty", <span key="d" className={`g-pill g-pill-${idea.difficulty.toLowerCase()}`}>{idea.difficulty}</span>],
         ["Theme", idea.theme],
-        [MENTORS_LABEL, mentorLine(idea)],
         ["Skills", idea.skills.join(", ")],
         [
             "Code",
-            <>
-                <a className={link} href={idea.repository}>
-                    {idea.repository.replace("https://github.com/", "")}
-                </a>
+            <span key="c">
+                <a href={idea.repository}>{idea.repository.replace("https://github.com/", "")}</a>
                 {" · "}
-                <a className={link} href={idea.setup}>
-                    setup
-                </a>
-            </>,
+                <Link href={idea.setup}>set up without keys</Link>
+            </span>,
         ],
     ];
-    if (idea.relatedIssues.length > 0) {
-        facts.push([
-            "Related issues",
-            <ul key="issues" className="flex flex-col gap-1">
-                {idea.relatedIssues.map((issue) => (
-                    <li key={issue.number}>
-                        <a className={link} href={`${idea.repository}/issues/${issue.number}`}>
-                            #{issue.number}
-                        </a>{" "}
-                        {issue.title}
-                    </li>
-                ))}
-            </ul>,
-        ]);
-    }
     return (
-        <dl className="grid max-w-3xl gap-x-8 gap-y-3 sm:grid-cols-[max-content_1fr]">
-            {facts.map(([label, value]) => (
-                <Fragment key={label}>
-                    <dt className="text-sm text-theme-text-muted">{label}</dt>
-                    <dd className="text-theme-text-strong">{value}</dd>
-                </Fragment>
-            ))}
-        </dl>
+        <section aria-label="Idea facts" className="site-facts">
+            <dl>
+                {facts.map(([label, value]) => (
+                    <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                    </div>
+                ))}
+            </dl>
+            <div className="site-facts-mentors">
+                <p className="site-facts-label">{MENTORS_LABEL}</p>
+                {[idea.primaryMentor, idea.backupMentor].map((mentor, index) => (
+                    <a key={mentor.login} href={`https://github.com/${mentor.login}`} className="site-mentor-row">
+                        <MentorFace login={mentor.login} name={mentor.name} />
+                        <span>
+                            <span className="block text-theme-text-strong">{mentor.name}</span>
+                            <span className="block text-sm text-theme-text-muted">
+                                {idea.coMentored ? "Co-mentor" : index === 0 ? "Primary mentor" : "Backup mentor"}
+                            </span>
+                        </span>
+                    </a>
+                ))}
+            </div>
+            {idea.relatedIssues.length > 0 && (
+                <div className="site-facts-issues">
+                    <p className="site-facts-label">Related issues</p>
+                    <ul>
+                        {idea.relatedIssues.map((issue) => (
+                            <li key={issue.number}>
+                                <a href={`${idea.repository}/issues/${issue.number}`}>#{issue.number}</a> {issue.title}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </section>
+    );
+}
+
+/** Previous and next idea, at the foot of an idea page. */
+export function IdeaPager({ idea }: { idea: Idea }) {
+    const index = IDEAS.findIndex((item) => item.slug === idea.slug);
+    const previous = IDEAS[index - 1];
+    const next = IDEAS[index + 1];
+    return (
+        <nav aria-label="More ideas" className="site-pager">
+            {previous ? (
+                <Link href={`/ideas/${previous.slug}/`} rel="prev">
+                    <span className="site-pager-label">← Previous idea</span>
+                    <span className="site-pager-title">{previous.title.split(":")[0]}</span>
+                </Link>
+            ) : (
+                <Link href="/ideas/">
+                    <span className="site-pager-label">← All ideas</span>
+                    <span className="site-pager-title">Project ideas</span>
+                </Link>
+            )}
+            {next ? (
+                <Link href={`/ideas/${next.slug}/`} rel="next" className="text-right">
+                    <span className="site-pager-label">Next idea →</span>
+                    <span className="site-pager-title">{next.title.split(":")[0]}</span>
+                </Link>
+            ) : (
+                <Link href="/ideas/" className="text-right">
+                    <span className="site-pager-label">All ideas →</span>
+                    <span className="site-pager-title">Project ideas</span>
+                </Link>
+            )}
+        </nav>
+    );
+}
+
+/** The mentors, with their GitHub pictures and the ideas each one mentors. */
+export function MentorCards() {
+    return (
+        <section aria-label="Mentors" className="grid gap-4 sm:grid-cols-2">
+            {Object.entries(MENTORS).map(([login, mentor]) => {
+                const mentored = IDEAS.filter((idea) => idea.primaryMentor.login === login || idea.backupMentor.login === login);
+                return (
+                    <div key={login} className="site-mentor-card">
+                        <div className="flex items-center gap-4">
+                            <MentorFace login={login} name={mentor.name} size={64} />
+                            <div>
+                                <p className="font-subheading text-xl text-theme-text-strong">{mentor.name}</p>
+                                <p className="text-sm text-theme-text-muted">{mentor.role}</p>
+                                <a href={`https://github.com/${login}`} className="text-sm">
+                                    @{login}
+                                </a>
+                            </div>
+                        </div>
+                        <ul className="flex flex-col gap-1 text-sm">
+                            {mentored.map((idea) => {
+                                const role = idea.coMentored ? "co-mentor" : idea.primaryMentor.login === login ? "primary" : "backup";
+                                return (
+                                    <li key={idea.slug}>
+                                        <Link href={`/ideas/${idea.slug}/`}>{idea.title.split(":")[0]}</Link>{" "}
+                                        <span className="text-theme-text-muted">({role})</span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                );
+            })}
+        </section>
     );
 }
