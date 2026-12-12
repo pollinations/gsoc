@@ -69,6 +69,13 @@ export const GSOC_LOGO = { src: "/brand/gsoc/GSoC-Horizontal.png", width: 920, h
 /** Shown above the GSoC logo. Google's brand guidelines: never in a lockup with the Pollinations mark. */
 export const GSOC_LOGO_LABEL = "Pollinations is applying to";
 
+/** The dates a visitor needs first, from Google's official 2027 timeline (content/pages/timeline.md has the full list). */
+export const KEY_DATES = [
+    { date: "2 February 2027", what: "Organisation applications close" },
+    { date: "18 February 2027", what: "Google announces the accepted organisations" },
+    { date: "15–30 March 2027", what: "Contributor applications" },
+] as const;
+
 export type NavItem = { readonly href: string; readonly label: string };
 
 /** The main navigation, in groups. The header shows them in order. */

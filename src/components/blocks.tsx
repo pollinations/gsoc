@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { ADMINS, GSOC_LOGO, GSOC_LOGO_LABEL, MENTORS, siteMapEntry } from "@/data/site";
 import { avatarUrl, type Idea, IDEAS, MENTORS_LABEL, mentorLine, type Page, type TocEntry } from "@/lib/content";
+import { ClosingScene } from "./scenes";
 import { ContentHeader, LinkCard } from "./ui";
 
 /** Headings in content mark one emphasised phrase with *asterisks*. */
@@ -110,20 +111,29 @@ export function PageHeader({ page, eyebrow = "Google Summer of Code 2027" }: { p
     );
 }
 
-/** A content page: breadcrumbs, header, TL;DR, graphic, body with "On this page", then "What next". */
-export function MarkdownPage({ page, graphic, children }: { page: Page; graphic?: ReactNode; children?: ReactNode }) {
-    const isHome = page.slug === "home";
+/** The page title beside its TL;DR on wide screens, stacked on phones. */
+export function PageIntro({ header, tldr }: { header: ReactNode; tldr: string[] }) {
     return (
-        <article className="flex flex-col gap-10">
-            {!isHome && <Breadcrumbs trail={[{ label: page.title }]} />}
-            <PageHeader page={page} />
-            <Tldr items={page.tldr} />
+        <div className={tldr.length > 0 ? "site-intro site-intro-split" : "site-intro"}>
+            {header}
+            <Tldr items={tldr} />
+        </div>
+    );
+}
+
+/** A content page: breadcrumbs, header with TL;DR, graphic, body with "On this page", "What next", closing scene. */
+export function MarkdownPage({ page, graphic, children }: { page: Page; graphic?: ReactNode; children?: ReactNode }) {
+    return (
+        <article className="site-page">
+            <Breadcrumbs trail={[{ label: page.title }]} />
+            <PageIntro header={<PageHeader page={page} />} tldr={page.tldr} />
             {graphic}
             {children}
             <Body toc={page.toc}>
                 <Prose html={page.html} />
             </Body>
             <WhatNext next={page.next} />
+            <ClosingScene />
         </article>
     );
 }

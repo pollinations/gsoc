@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClosingScene } from "@/components/scenes";
 import { Button, ContentHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
     return (
-        <section className="flex flex-col gap-8">
+        <article className="site-page">
             <ContentHeader
                 eyebrow="404"
                 title="That page flew away."
@@ -21,6 +22,7 @@ export default function NotFound() {
                     Back to the GSoC home
                 </Button>
             </div>
-        </section>
+            <ClosingScene />
+        </article>
     );
 }

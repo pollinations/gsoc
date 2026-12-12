@@ -15,7 +15,9 @@ import { BrandMark, ColorModeToggle, DiscordIcon, GitHubIcon } from "./ui";
 
 export function SiteHeader() {
     return (
-        <header className="site-shell site-header">
+        // A full-width bar that stays at the top on a blurred backdrop; the menus open above the page.
+        <header className="site-header-bar">
+          <div className="site-shell site-header">
             <Link href="/" className="site-brand" aria-label="Pollinations GSoC 2027, home">
                 {/* BrandMark is a CSS mask, so it needs an explicit size. It always
                     sets display: block, so the wrappers decide which one shows. */}
@@ -33,6 +35,7 @@ export function SiteHeader() {
                     <ColorModeToggle />
                 </div>
             </div>
+          </div>
         </header>
     );
 }
@@ -42,7 +45,8 @@ export function DraftBanner() {
     return (
         <div className="site-shell site-page-shell mb-3">
             <p role="note" className="site-draft">
-                <strong>Draft, December 2026.</strong> {DRAFT_NOTICE}
+                <span className="site-draft-tag">Draft</span>
+                <span>{DRAFT_NOTICE}</span>
             </p>
         </div>
     );

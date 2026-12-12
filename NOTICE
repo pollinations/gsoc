@@ -19,3 +19,7 @@ except for the files below, which keep their owners' terms.
 - public/og-image.png: the site's social card, made for this site from the
   Pollinations logo and the fonts in @pollinations/ui. It does not contain
   the GSoC logo.
+
+Painted scenes (public/art/): home-hero and community-closing, day and night,
+each at 2048 and 1024 pixels wide. Copied unchanged from pollinations.ai
+(pollinations/pollinations, pollinations.ai/public/art/), MIT licence.

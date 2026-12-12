@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Body, Breadcrumbs, IdeaFacts, IdeaPager, Prose, Tldr } from "@/components/blocks";
+import { Body, Breadcrumbs, IdeaFacts, IdeaPager, PageIntro, Prose } from "@/components/blocks";
 import { IdeaDiagram } from "@/components/graphics";
+import { ClosingScene } from "@/components/scenes";
 import { Button, ContentHeader } from "@/components/ui";
 import { IDEAS, ideaTldr } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -27,20 +28,24 @@ export default async function IdeaPage({ params }: Props) {
     if (!idea) notFound();
     const [name, ...subtitle] = idea.title.split(":");
     return (
-        <article className="flex flex-col gap-10">
+        <article className="site-page">
             <Breadcrumbs trail={[{ href: "/ideas/", label: "Project ideas" }, { label: name }]} />
-            <ContentHeader
-                eyebrow={`Project idea ${idea.order} of ${IDEAS.length} · ${idea.theme}`}
-                title={
-                    <>
-                        {name}
-                        {subtitle.length > 0 && <em>:{subtitle.join(":")}</em>}
-                    </>
+            <PageIntro
+                header={
+                    <ContentHeader
+                        eyebrow={`Project idea ${idea.order} of ${IDEAS.length} · ${idea.theme}`}
+                        title={
+                            <>
+                                {name}
+                                {subtitle.length > 0 && <em>:{subtitle.join(":")}</em>}
+                            </>
+                        }
+                        subtitle={idea.summary}
+                        variant="page"
+                    />
                 }
-                subtitle={idea.summary}
-                variant="page"
+                tldr={ideaTldr(idea)}
             />
-            <Tldr items={ideaTldr(idea)} />
             <IdeaFacts idea={idea} />
             <IdeaDiagram slug={idea.slug} />
             <Body toc={idea.toc}>
@@ -55,6 +60,7 @@ export default async function IdeaPage({ params }: Props) {
                 </Button>
             </div>
             <IdeaPager idea={idea} />
+            <ClosingScene />
         </article>
     );
 }
