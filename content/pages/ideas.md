@@ -6,7 +6,8 @@ lead: Each idea is a defined piece of work in the Pollinations codebase, with ex
 tldr:
   - Four ideas, one 350 hours, two 175 hours and one 90 hours.
   - Difficulty from Easy to Hard.
-  - Every idea has a primary and a backup mentor.
+  - Every idea has two mentors.
+  - The core of every idea runs on your own computer, without API keys.
   - ==Complete a warm-up task before you write your proposal.==
 ---
 
@@ -15,10 +16,11 @@ tldr:
 - **Size** is the expected total effort: 90, 175 or 350 hours. The 350-hour
   idea defines a 175-hour core; say which size you propose.
 - **Difficulty** follows Google's levels.
-- **Mentors**: the primary mentor is your main contact; the backup knows the
-  project and can step in.
+- **Mentors**: every idea has two. The primary mentor is your main contact,
+  and the backup knows the project and can step in. Drop-in Ready is
+  co-mentored: both mentors share the work equally.
 - The ideas describe the problem and the expected outcomes, not a solution.
-  Your proposal must set out your own understanding and plan.
+  ==Your proposal must set out your own understanding and plan.==
 
 ## Proposing your own idea
 

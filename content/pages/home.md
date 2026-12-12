@@ -4,11 +4,11 @@ description: Pollinations is applying to be a Google Summer of Code 2027 mentori
 heading: Your first big open-source project, *mentored*
 lead: Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027. Pick one of four project ideas in open AI infrastructure and build it with two mentors beside you.
 tldr:
-  - Pollinations is ==applying== to be a GSoC 2027 mentoring organisation; Google announces accepted organisations on 18 February 2027.
-  - Four ideas, from a 90-hour Easy project to a 350-hour Hard one.
-  - The core of every idea runs on your machine without API keys.
+  - Pollinations is applying to be a GSoC 2027 mentoring organisation. Google announces accepted organisations on 18 February 2027.
+  - [Four project ideas](/ideas), from a 90-hour Easy project to a 350-hour Hard one.
+  - The core of every idea runs on your own computer, without API keys.
   - We plan to mentor one contributor, with two mentors on every idea.
-  - Start now with a warm-up task; applications run 15–30 March 2027.
+  - ==Start now: pick an idea and do a warm-up task.== Applications run 15–30 March 2027.
 ---
 
 ## What Pollinations is

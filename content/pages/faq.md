@@ -3,6 +3,12 @@ title: FAQ
 description: Answers to common questions about Pollinations and Google Summer of Code 2027 - eligibility, API keys, slots, mentors, contact and AI tools.
 heading: Frequently asked *questions*
 lead: Short answers. If yours isn't here, open an issue in pollinations/gsoc.
+tldr:
+  - Pollinations is applying; Google announces accepted organisations on 18 February 2027.
+  - ==No API key or paid account is needed.==
+  - We plan to mentor one contributor in 2027.
+  - One proposal, for one idea. Write it yourself.
+  - Ask in [pollinations/gsoc issues](https://github.com/pollinations/gsoc/issues) or on [Discord](https://discord.gg/k9F7SyTgqn).
 ---
 
 ## Is Pollinations taking part in GSoC 2027?

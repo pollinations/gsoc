@@ -11,7 +11,7 @@ co_mentored: true
 repository: https://github.com/pollinations/pollinations
 setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
 summary: Prove that Pollinations' OpenAI- and Anthropic-style endpoints behave like the real ones, using the official SDKs as the test oracle, and fix the drift the matrix finds.
-in_short: Pollinations offers OpenAI- and Anthropic-style endpoints so existing SDKs and agent tools can use it. Build the test matrix that shows those tools really work, and fix what it catches.
+in_short: People already use the official OpenAI and Anthropic libraries. Prove those libraries work unchanged against Pollinations, and fix every place they don't.
 skills:
   - TypeScript
   - HTTP streaming (Server-Sent Events)
@@ -32,14 +32,16 @@ in `gen.pollinations.ai` maps between these shapes and the providers behind
 them (`src/text/responses/adaptedChat.ts`, `src/text/messages/translate.ts`,
 `src/text/responses/chatResponse.ts`).
 
-That layer is hard to get right, and the same kinds of bugs keep arriving:
-streams that end with the wrong final event, lost final events, reasoning turns
-that agents send back being rejected, refusals being dropped. Gen already has
-large unit tests for each adapter. What it lacks is a check from the
-*client's* side: does the official SDK, used the normal way, get what it
-expects? In this project the official SDK is the **test oracle**: if the SDK
-accepts our reply and returns the right result, the test passes. Any difference
-from the real API is called **drift**.
+That layer is hard to get right, and the same kinds of bug keep coming back:
+streams that end with the wrong final event, final events that go missing,
+reasoning turns that agents send back being rejected, and refusals being
+dropped.
+
+Gen already has large unit tests for each adapter. What it lacks is a test from
+the *client's* side. ==Does the official SDK, used the normal way, get what it
+expects?== Here the official SDK is the **test oracle**: if it accepts our reply
+and returns the right result, the test passes. Any difference from the real API
+is called **drift**.
 
 **Impact.** Developers can point their existing tools at Pollinations and
 trust them to work. Every fix stays fixed, because the matrix fails the moment
@@ -48,8 +50,8 @@ it regresses.
 ## Expected outcomes
 
 - A compatibility matrix that drives gen with the official `openai` and
-  `@anthropic-ai/sdk` clients over recorded provider responses, so no API key is
-  needed. It runs in replay-only mode (`TEST_VCR_MODE=replay-only`), so a
+  `@anthropic-ai/sdk` clients over recorded provider responses, so ==no API key is
+  needed==. It runs in replay-only mode (`TEST_VCR_MODE=replay-only`), so a
   missing recording fails the test instead of calling a live provider.
 - Coverage for plain and streamed replies, stream termination, tool calls,
   reasoning turns, refusals and error shapes, on all three endpoints.

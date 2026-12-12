@@ -14,9 +14,9 @@ tldr:
 ## 1. Set up
 
 Clone [pollinations/pollinations](https://github.com/pollinations/pollinations)
-and follow `DEVELOP.md`. You need Node.js and npm. You do not need API keys or
-access to encrypted secrets: the tests that matter for these ideas run with
-recorded responses.
+and follow `DEVELOP.md`. You need Node.js and npm. ==You do not need API keys or
+access to encrypted secrets.== The core work of every idea runs on your own
+computer, using local tests and recorded responses.
 
 ## 2. Choose an idea
 

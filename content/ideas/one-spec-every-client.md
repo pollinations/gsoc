@@ -10,7 +10,7 @@ backup_mentor: Circuit-Overtime
 repository: https://github.com/pollinations/pollinations
 setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
 summary: Turn gen's published OpenAPI description into test cases that the Pollinations SDK, CLI and MCP server all run, so a bug fixed in one client stays fixed in all of them.
-in_short: Pollinations has three of its own clients, and each learns the API separately. Give them one shared set of cases taken from the API's own description.
+in_short: The Pollinations SDK, CLI and MCP server each talk to the same API, and each gets it wrong in its own way. Give all three one shared set of tests, taken from the API's own description.
 skills:
   - TypeScript and JavaScript
   - OpenAPI
@@ -27,18 +27,21 @@ related_issues:
 Pollinations ships three clients of its own: the JavaScript SDK
 (`packages/sdk`, including React hooks), the `polli` command-line tool
 (`packages/polli-cli`) and an MCP server for AI agents (`packages/mcp`). They
-don't share code, so each one implements streaming, errors, device sign-in and
-tool calls separately. The same classes of bug appear in each in turn: sign-in
-that keeps polling after the code has expired, streams whose last event is
-lost, failures reported as success, and exit codes that hide errors.
+don't share code, so each one handles streaming, errors, device sign-in and
+tool calls on its own. The same kinds of bug turn up in each in turn:
+
+- sign-in that keeps polling after the code has expired;
+- streams whose last event is lost;
+- failures reported as success;
+- exit codes that hide errors.
 
 Gen already publishes a machine-readable description of the API at
-`/openapi.json`, built from the route definitions. No client tests against it
-today, so when a client and the API stop matching (**drift**), nothing catches
+`/openapi.json`, built from the route definitions. ==No client tests against it
+today==, so when a client and the API stop matching (**drift**), nothing catches
 it.
 
-**Impact.** One set of cases, taken from the API's own description, catches a
-whole class of bug in all three clients at once. A newcomer who builds it ends
+**Impact.** ==One set of cases catches a whole class of bug in all three
+clients at once.== A newcomer who builds it ends
 up understanding every client.
 
 ## Expected outcomes

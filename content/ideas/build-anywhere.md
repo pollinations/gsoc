@@ -10,7 +10,7 @@ backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
 setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
 summary: Make the Pollinations monorepo install, run and pass its tests on Windows and macOS as well as Linux, and keep it that way with scheduled checks.
-in_short: Many first-time contributors use Windows or a Mac. Make sure the repository works for them on day one, and keep it working.
+in_short: Many first-time contributors use Windows or a Mac, but Pollinations is only tested on Linux. Make the repository work for them on day one, and keep it working.
 skills:
   - Node.js and npm workspaces
   - Shell and PowerShell basics
@@ -22,12 +22,14 @@ related_issues:
 ## Description
 
 Pollinations is developed and tested on Linux. Its pull-request checks run only
-on Linux runners, so problems that appear on other systems go unnoticed until a
-contributor hits them. In the autumn of 2026, seven Windows-only test failures
-were reported and fixed one at a time: file permissions, path separators and
+on Linux, so ==problems on Windows and macOS go unnoticed until a contributor
+hits them==.
+
+In the autumn of 2026, seven Windows-only test failures were reported and
+fixed one at a time. The causes were file permissions, path separators and
 shell assumptions (#17782, #17793, #19659, #19853, #20430, #20431, #20458).
-#20432 asks for a Windows workflow, and an open pull request (#20475) proposes
-a first Windows smoke test. Treat it as the starting point.
+Issue #20432 asks for a Windows workflow, and an open pull request (#20475)
+proposes a first Windows smoke test. Start from it.
 
 **Impact.** A newcomer on Windows or a Mac can clone, install and run the
 tests on their first day, and maintainers find out about a portability problem

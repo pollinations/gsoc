@@ -10,7 +10,7 @@ backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
 setup: https://github.com/pollinations/pollinations/blob/main/operations/app-management/ingestion/submission.test.js
 summary: Measure how often app submissions are parsed or pre-reviewed wrongly, fix what the numbers show, and keep the published catalog healthy with scheduled checks.
-in_short: The catalog lists over 1,000 apps built with Pollinations. Make the intake measurably reliable and flag published apps that stop working.
+in_short: Over 1,000 community apps are listed on Pollinations. Measure how often app intake gets a submission wrong, fix the biggest causes, and flag listed apps that stop working.
 skills:
   - JavaScript (Node.js)
   - Markdown parsing
@@ -29,8 +29,8 @@ issue form. A workflow parses the form
 pre-review then checks the live app, and a maintainer makes the final call.
 Approved apps go into the catalog (`operations/app-management/app.json`).
 
-The catalog holds over 1,000 apps, and nobody knows how often intake gets
-things wrong. The parser splits the form on `###` headings, so a submission
+The catalog holds over 1,000 apps, and ==nobody knows how often intake gets
+things wrong==. The parser splits the form on `###` headings, so a submission
 with a code block can be misread (#21848). Pre-review has rejected a sign-in
 method the docs recommend (#21603, since fixed). After publishing, two
 scheduled workflows refresh screenshots and usage figures
@@ -45,7 +45,7 @@ on round-trips, and visitors find apps that work.
 - A replay set built from past submission issues and their final outcomes.
 - Measured error rates for the parser on that set, reported in CI so every
   change shows its effect. Pre-review is scored from its saved outputs (its
-  comments on past issues), never by calling the AI in CI.
+  comments on past issues), ==never by calling the AI in CI==.
 - A Markdown-aware form parser, unless a fix for #21848 has already covered
   the class.
 - The badge check (the README shows the Pollinations badge) moved into plain,
