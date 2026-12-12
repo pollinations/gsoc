@@ -33,18 +33,21 @@ function ScenePicture({ scene, className, eager = false }: { scene: Scene; class
 }
 
 /**
- * The home page hero, as on pollinations.ai: from `sm` up the scene sits
- * behind the copy on the right; on phones it is a banner above the copy.
+ * The home page hero. Wide screens: the copy on the left and the scene on
+ * the right half, its edges faded into the page card so the picture has no
+ * visible border. Narrower screens: the whole panorama above the copy.
  * It bleeds to the edges of the page card, so it must be the card's first child.
- * `actions` (buttons, the GSoC tile) fill the space under the picture on wide screens.
  */
 export function HeroScene({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
     return (
         <section className="scene-hero">
-            <ScenePicture scene="home-hero" className="scene-hero-art" eager />
-            <div className="scene-hero-copy">{children}</div>
-            {/* On wide screens the actions sit under the picture, on the right; elsewhere, under the copy. */}
-            {actions && <div className="scene-hero-actions">{actions}</div>}
+            <div className="scene-hero-media">
+                <ScenePicture scene="home-hero" className="scene-hero-art" eager />
+            </div>
+            <div className="scene-hero-copy">
+                {children}
+                {actions && <div className="scene-hero-actions">{actions}</div>}
+            </div>
         </section>
     );
 }

@@ -17,7 +17,7 @@ export default function Home() {
             <HeroScene
                 actions={
                     <>
-                        <div className="flex flex-wrap gap-3 lg:justify-end">
+                        <div className="flex flex-wrap gap-3">
                             <Button as="a" href="/ideas/" intent="brand" size="lg">
                                 See the four ideas
                             </Button>
