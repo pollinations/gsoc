@@ -241,32 +241,38 @@ body {
 .scene-hero-actions .gsoc-tile img {
     width: min(210px, 55vw);
 }
+/* Wide screens, as on pollinations.ai: the whole picture (never cropped)
+   across the right 78% of the hero, the text over the empty sky on its
+   left, and the hero at least as tall as the picture, so the next section
+   starts where the picture ends. The picture is 2048 x 854, so its height
+   is 78% x 854 / 2048 = 32.5% of the hero's width (32.5cqw). */
 @media (min-width: 64rem) {
-    .scene-hero-compact {
-        min-height: 22rem !important;
-    }
     .scene-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-        min-height: 30rem;
+        display: block;
+        container-type: inline-size;
     }
-    /* The right 55% of the hero, full height, faded on its left and bottom edges. */
     .scene-hero-media {
         position: absolute;
-        inset: 0 0 0 auto;
-        width: 48%;
-        aspect-ratio: auto;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, #000 70%, transparent);
+        top: 0;
+        right: 0;
+        width: 78%;
+        aspect-ratio: 2048 / 854;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to bottom, #000 82%, transparent);
         -webkit-mask-composite: source-in;
-        mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, #000 70%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to bottom, #000 82%, transparent);
         mask-composite: intersect;
     }
     .scene-hero-copy {
-        grid-column: 1;
-        justify-content: flex-start;
+        justify-content: center;
+        max-width: 54%;
+        min-height: 32.5cqw;
         padding-top: 2.5rem;
-        padding-bottom: 3rem;
+        padding-bottom: 2.5rem;
         padding-right: 0;
+    }
+    .scene-hero-copy .polli\:max-w-lg,
+    .scene-hero-copy header p {
+        max-width: 30rem;
     }
 }
 .scene-closing {

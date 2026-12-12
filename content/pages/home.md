@@ -1,7 +1,7 @@
 ---
 title: Pollinations at Google Summer of Code 2027
 description: Pollinations is applying to be a Google Summer of Code 2027 mentoring organisation. Four project ideas, two mentors each, no API keys needed.
-heading: Your friendly GEN-AI Platform *with mentors*
+heading: Your friendly GEN-AI platform *with mentors beside you*
 lead: Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027. Choose one of four project ideas in an open-source AI platform, and build it over the summer with two mentors.
 tldr:
   - Pollinations is applying to Google Summer of Code 2027. Google announces the accepted organisations on 18 February 2027.
