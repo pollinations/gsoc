@@ -9,7 +9,7 @@ primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 co_mentored: true
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide/#1-set-up
+setup: /warm-up/
 summary: Prove that the official OpenAI and Anthropic SDKs work unchanged against Pollinations' compatible endpoints, and fix every difference the tests find.
 in_short: People already use the official OpenAI and Anthropic libraries. Prove those libraries work unchanged against Pollinations, and fix every place they don't.
 skills:
@@ -19,7 +19,7 @@ skills:
   - Test design
 related_issues:
   - "21528 Responses-to-Chat streaming adapter emits DONE for contradictory terminal states"
-  - "21537 Buffered Responses adapter loses the final SSE event"
+  - "21537 Buffered Responses adapter loses the final SSE event (fixed by #21538)"
 ---
 
 ## Description
@@ -95,14 +95,15 @@ decision, and adds the Vercel AI SDK as a third client.
 
 ## Warm-up tasks
 
-1. Set up the repository from a clean checkout, as in the
-   [contributor guide](/contributor-guide/#1-set-up), and run
+1. Set up the repository from a clean checkout, as on the
+   [Warm-up page](/warm-up/), and run
    the gen text tests (`npx vitest run test/text` in `gen.pollinations.ai`).
 2. Read `test/text/responsesChatAdapter.test.ts` and explain how one streamed
    response is turned into Chat Completions events.
-3. Read an open adapter fix, such as pull request #21529 (for #21528) or #21538
-   (for #21537). Write a test that fails without it, and comment on whether it
-   fixes the whole class of bug or one case.
+3. Review the open adapter fix, pull request #21529 (for #21528). Check whether
+   its tests cover the whole class of bug or only one case, and suggest a case
+   it misses. Pull request #21538, merged on 12 December, shows what a finished
+   fix in this area looks like.
 
 ## Terms used on this page
 

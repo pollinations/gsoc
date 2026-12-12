@@ -36,8 +36,8 @@ next:
 4. **Synopsis:** the problem and the result you propose, in one paragraph.
 5. **Approach:** how you will do it, the design choices you see, and the
    alternatives you rejected, with reasons.
-6. **Deliverables:** what will exist at the end, and the size you choose
-   (90, 175 or 350 hours).
+6. **Deliverables:** what will exist at the end, and the idea's size. Only
+   Drop-in Ready offers a choice: say whether you propose 175 or 350 hours.
 7. **Timeline:** week by week, with a midterm checkpoint that delivers
    something useful on its own.
 8. **Testing:** how you will show it works, without API keys.

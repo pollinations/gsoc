@@ -8,8 +8,8 @@ import { FOOTER_GROUPS, MORE_ITEMS, NAV } from "@/data/site";
 /**
  * The header navigation. Desktop: the main links and a "More" menu. Phones:
  * one "Menu" with every page in groups. Both menus are <details>, so they
- * work before JavaScript loads; once it has, they close after navigation and
- * on Escape. The current page is marked with aria-current.
+ * work before JavaScript loads; once it has, they close after navigation, on
+ * Escape and on a click outside. The current page is marked with aria-current.
  */
 export function SiteNav() {
     const pathname = usePathname();
@@ -31,8 +31,18 @@ export function SiteNav() {
                 }
             }
         };
+        // A click anywhere outside an open menu closes it.
+        const clickAway = (event: MouseEvent) => {
+            for (const details of [more.current, menu.current]) {
+                if (details?.open && !details.contains(event.target as Node)) details.removeAttribute("open");
+            }
+        };
         document.addEventListener("keydown", close);
-        return () => document.removeEventListener("keydown", close);
+        document.addEventListener("click", clickAway);
+        return () => {
+            document.removeEventListener("keydown", close);
+            document.removeEventListener("click", clickAway);
+        };
     }, []);
 
     const current = (href: string) =>

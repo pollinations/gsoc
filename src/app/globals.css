@@ -59,7 +59,7 @@ body {
     @apply flex items-center justify-between gap-4 py-5;
 }
 .site-brand {
-    @apply flex items-center gap-3 rounded-lg;
+    @apply flex shrink-0 items-center gap-3 rounded-lg text-theme-text-strong;
 }
 .site-brand-tag {
     @apply rounded-full border border-theme-border px-2.5 py-0.5 font-subheading text-sm text-theme-text-muted;
@@ -448,8 +448,7 @@ body {
 
 /* Five steps: a row on wide screens, a list on phones. */
 .g-steps {
-    @apply grid gap-3 sm:grid-cols-5;
-    counter-reset: none;
+    @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-5;
 }
 .g-steps li {
     @apply relative flex flex-col gap-1.5 rounded-2xl border border-theme-border bg-theme-bg-subtle p-4;
@@ -506,8 +505,8 @@ body {
 }
 .g-pill-easy {
     border-color: transparent;
-    background: var(--polli-color-free-bg-light);
-    color: var(--polli-color-free-text);
+    background: var(--polli-color-new-bg-light);
+    color: var(--polli-color-new-text);
 }
 .g-pill-intermediate {
     border-color: transparent;
@@ -539,12 +538,11 @@ body {
     @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium;
 }
 .g-cell-done {
-    background: var(--polli-color-success-bright);
-    color: var(--polli-color-success-text-on-bright);
+    @apply border border-theme-border bg-surface-block;
+    color: var(--polli-color-success-text);
 }
 .g-cell-goal {
-    background: color-mix(in oklch, var(--polli-color-brand-accent) 60%, transparent);
-    color: var(--polli-color-text-strong);
+    @apply bg-theme-bg-active text-theme-text-strong;
 }
 .g-cell-stretch {
     @apply border border-dashed border-theme-text-muted text-theme-text-muted;

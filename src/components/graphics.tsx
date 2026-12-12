@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { avatarUrl, IDEAS, type Idea, MENTORS_LABEL } from "@/lib/content";
+import { avatarUrl, IDEAS, type Idea } from "@/lib/content";
 
 /**
  * Infographics. Lists stay HTML (they reflow on phones and read as lists);
@@ -7,6 +7,16 @@ import { avatarUrl, IDEAS, type Idea, MENTORS_LABEL } from "@/lib/content";
  * theme tokens (see .g-* in globals.css), so every graphic follows the light
  * and dark themes. Each one has a caption and a text alternative.
  */
+
+/** A wide graphic that scrolls sideways on phones; focusable so the keyboard can scroll it. */
+function Scroll({ label, children }: { label: string; children: ReactNode }) {
+    return (
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable.
+        <div className="g-scroll" role="region" tabIndex={0} aria-label={`${label} (scrolls sideways on small screens)`}>
+            {children}
+        </div>
+    );
+}
 
 function Figure({ caption, children, wide = false }: { caption: string; children: ReactNode; wide?: boolean }) {
     return (
@@ -90,7 +100,7 @@ export function IdeasAtAGlance() {
                                 {idea.sizeHours} h{coreHours ? ` (${coreHours} h core)` : ""} ·{" "}
                                 <span className={`g-pill g-pill-${idea.difficulty.toLowerCase()}`}>{idea.difficulty}</span>
                             </span>
-                            <span className="g-glance-mentors" aria-label={`${MENTORS_LABEL}: ${idea.primaryMentor.name} and ${idea.backupMentor.name}`}>
+                            <span className="g-glance-mentors">
                                 <Avatar login={idea.primaryMentor.login} name={idea.primaryMentor.name} />
                                 <Avatar login={idea.backupMentor.login} name={idea.backupMentor.name} />
                             </span>
@@ -123,7 +133,7 @@ function Flow({ columns, label }: { columns: FlowColumn[]; label: string }) {
     const middle = TOP + (tallest * (NODE_H + GAP) - GAP) / 2;
     const top = (count: number) => middle - (count * (NODE_H + GAP) - GAP) / 2;
     return (
-        <div className="g-scroll">
+        <Scroll label="Diagram">
             <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="g-svg" style={{ minWidth: Math.min(width, 640) }}>
                 <title>{label}</title>
                 <defs>
@@ -173,29 +183,34 @@ function Flow({ columns, label }: { columns: FlowColumn[]; label: string }) {
                     );
                 })}
             </svg>
-        </div>
+        </Scroll>
     );
 }
 
 export function EcosystemMap() {
     return (
-        <Figure caption="How developers reach Pollinations. Highlighted boxes are where the project ideas work." wide>
+        <Figure
+            caption="How developers reach Pollinations. Highlighted boxes are code the project ideas change. Dashed boxes are other companies' SDKs, which Drop-in Ready tests against Pollinations."
+            wide
+        >
             <Flow
-                label="Developers use the SDK, the polli CLI, the MCP server or the official OpenAI and Anthropic SDKs to call gen.pollinations.ai, which routes requests to AI models. Apps built this way are listed in the app catalog."
+                label="Developers build apps and agents, listed in the app catalog. They call gen.pollinations.ai through the Pollinations SDK, the polli CLI, the MCP server, or the official OpenAI and Anthropic SDKs. Gen routes requests to AI models."
                 columns={[
-                    { heading: "Developers", nodes: [{ label: "Their apps\nand agents" }] },
+                    {
+                        heading: "Developers",
+                        nodes: [{ label: "Their apps\nand agents" }, { label: "App catalog\n1,000+ apps", kind: "accent" }],
+                    },
                     {
                         heading: "Clients",
                         nodes: [
                             { label: "@pollinations/sdk", kind: "accent" },
                             { label: "polli CLI", kind: "accent" },
                             { label: "MCP server", kind: "accent" },
-                            { label: "OpenAI and\nAnthropic SDKs", kind: "accent" },
+                            { label: "OpenAI and\nAnthropic SDKs", kind: "dashed" },
                         ],
                     },
                     { heading: "The API", nodes: [{ label: "gen.pollinations.ai\ntext, image, audio, video", kind: "accent" }] },
                     { heading: "Models", nodes: [{ label: "AI models\nfrom many providers" }] },
-                    { heading: "Community", nodes: [{ label: "App catalog\n1,000+ apps", kind: "accent" }] },
                 ]}
             />
         </Figure>
@@ -247,7 +262,7 @@ const SUITES = [
 function PlatformMatrix() {
     return (
         <Figure caption="Where the tests run today, and the goal. Linux runs on every pull request; the project adds a scheduled run on macOS and Windows. gen and enter are a stretch goal.">
-            <div className="g-scroll">
+            <Scroll label="Platform matrix">
                 <table className="g-matrix">
                     <thead>
                         <tr>
@@ -280,7 +295,7 @@ function PlatformMatrix() {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Scroll>
         </Figure>
     );
 }
@@ -329,7 +344,7 @@ export function TimelineGraphic() {
     const rowY = (row: number) => 70 + row * 44;
     return (
         <Figure caption="GSoC 2027 at a glance, from Google's official timeline. Highlighted: when you apply, and when you code." wide>
-            <div className="g-scroll">
+            <Scroll label="Timeline">
                 <svg
                     viewBox={`0 0 ${width} 250`}
                     role="img"
@@ -359,9 +374,10 @@ export function TimelineGraphic() {
                                 rx={8}
                                 className={`g-node ${period.accent ? "g-node-accent" : period.dashed ? "g-node-dashed" : "g-node-plain"}`}
                             />
+                            {/* Wide bars hold their label; short ones put it underneath. */}
                             <text
                                 x={x(period.from) + (x(period.to) - x(period.from) > 120 ? 10 : 0)}
-                                y={rowY(period.row) + (x(period.to) - x(period.from) > 120 ? 19 : -6)}
+                                y={rowY(period.row) + (x(period.to) - x(period.from) > 120 ? 19 : 28 + 15)}
                                 className="g-label"
                                 textAnchor="start"
                             >
@@ -371,19 +387,20 @@ export function TimelineGraphic() {
                     ))}
                     {MILESTONES.map((milestone, index) => {
                         const at = x(milestone.at);
-                        const y = 190 + index * 18;
+                        const y = 192 + index * 18;
+                        // A dot on the month axis, and the same dot in the label rows below the bars.
                         return (
                             <g key={milestone.label}>
-                                <line x1={at} y1={46} x2={at} y2={y - 4} className="g-milestone-line" />
                                 <circle cx={at} cy={46} r={5} className="g-milestone" />
-                                <text x={at + 6} y={y + 4} className="g-sublabel">
+                                <circle cx={at} cy={y} r={4} className="g-milestone" />
+                                <text x={at + 9} y={y + 4} className="g-sublabel">
                                     {milestone.label}
                                 </text>
                             </g>
                         );
                     })}
                 </svg>
-            </div>
+            </Scroll>
         </Figure>
     );
 }
@@ -393,6 +410,5 @@ export const PAGE_GRAPHICS: Record<string, () => ReactNode> = {
     home: () => <ApplySteps />,
     ideas: () => <IdeasAtAGlance />,
     about: () => <EcosystemMap />,
-    "contributor-guide": () => <ApplySteps />,
     timeline: () => <TimelineGraphic />,
 };

@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
             </head>
             <body className="flex min-h-dvh flex-col bg-app-bg font-body text-theme-text-base">
-                <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3">
+                <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface-block focus:px-4 focus:py-2">
                     Skip to content
                 </a>
                 <SiteHeader />

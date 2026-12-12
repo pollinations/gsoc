@@ -31,7 +31,7 @@ second is the backup.
 
 1. Read the ideas and pick one.
 2. Set up the main repository from a clean checkout, following
-   [step 1 of the contributor guide](content/pages/contributor-guide.md#1-set-up).
+   [the Warm-up page](content/pages/warm-up.md).
    The core of every idea runs without API keys.
 3. Do a warm-up task from the idea page and open a pull request in
    [pollinations/pollinations](https://github.com/pollinations/pollinations).

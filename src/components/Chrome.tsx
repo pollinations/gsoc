@@ -17,7 +17,14 @@ export function SiteHeader() {
     return (
         <header className="site-shell site-header">
             <Link href="/" className="site-brand" aria-label="Pollinations GSoC 2027, home">
-                <BrandMark variant="lockup" className="h-7 w-auto" />
+                {/* BrandMark is a CSS mask, so it needs an explicit size. It always
+                    sets display: block, so the wrappers decide which one shows. */}
+                <span className="sm:hidden">
+                    <BrandMark variant="mark" className="h-8 w-8" />
+                </span>
+                <span className="hidden sm:block">
+                    <BrandMark variant="lockup" className="h-7 w-[180px]" />
+                </span>
                 <span className="site-brand-tag">GSoC 2027</span>
             </Link>
             <div className="flex items-center gap-1">
@@ -53,8 +60,8 @@ export function SiteFooter() {
         <footer className="site-shell site-footer">
             <div className="site-footer-top">
                 <div className="site-footer-brand">
-                    <Link href="/" aria-label="Pollinations GSoC 2027, home">
-                        <BrandMark variant="lockup" className="h-7 w-auto" />
+                    <Link href="/" aria-label="Pollinations GSoC 2027, home" className="w-fit text-theme-text-strong">
+                        <BrandMark variant="lockup" className="h-7 w-[180px]" />
                     </Link>
                     <p>Pollinations is applying to be a mentoring organisation for Google Summer of Code 2027.</p>
                     <p className="flex flex-wrap gap-4">

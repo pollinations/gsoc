@@ -8,7 +8,7 @@ difficulty: Intermediate
 primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide/#1-set-up
+setup: /warm-up/
 summary: Give the Pollinations SDK, CLI and MCP server one shared set of test cases, partly taken from gen's OpenAPI description, so a fix in one holds in all three.
 in_short: The Pollinations SDK, CLI and MCP server each talk to the same API, and each gets it wrong in its own way. Give all three one shared set of tests, taken from the API's own description.
 skills:
@@ -17,8 +17,9 @@ skills:
   - Command-line tools
   - Test design
 related_issues:
-  - "21505 polli auth login can poll past device-code expiry"
-  - "21513 CLI SSE parser discards multiline and malformed events"
+  - "21525 SDK device authorization can poll after expiry and remain pending after cancellation"
+  - "21609 MCP readMediaLink rejects valid Link headers with parameters or multiple values"
+  - "21505 polli auth login can poll past device-code expiry (fixed by #21506)"
 ---
 
 ## Description
@@ -79,14 +80,16 @@ up understanding every client.
 
 ## Warm-up tasks
 
-1. Set up the repository from a clean checkout, as in the
-   [contributor guide](/contributor-guide/#1-set-up), and run
+1. Set up the repository from a clean checkout, as on the
+   [Warm-up page](/warm-up/), and run
    `npm test --workspace @pollinations/sdk`.
 2. Fetch `/openapi.json` from a local or public gen and find the schema for one
    chat response. Compare it with `packages/sdk/src/types.ts`.
-3. Read an open client fix, such as pull request #21506 (for #21505) or #21514
-   (for #21513). Write a test that fails without it, and say whether the same
-   bug could exist in the other two clients.
+3. Compare two fixes for the same bug in two clients: pull request #21506
+   (merged) fixed device sign-in expiry in the CLI, and the open pull request
+   #21526 fixes it in the SDK (#21525). Review #21526, and say whether the MCP
+   server could have the same bug. That is the class of bug this idea catches
+   once for all three clients.
 
 ## Terms used on this page
 

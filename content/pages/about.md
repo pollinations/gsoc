@@ -8,7 +8,7 @@ tldr:
   - All the code is in one public repository, under the MIT licence.
   - ==Every project idea works on the parts that developers use directly:== the API, the SDK, the CLI, the MCP server and the app catalog.
   - Over 1,000 community apps built on Pollinations are listed in the app catalog.
-  - Pull requests are reviewed in public, and the tests run on every pull request without secrets.
+  - Pull requests are reviewed in public, and the tests run in CI without secrets.
 next:
   - /ideas/
   - /mentors/
@@ -48,9 +48,9 @@ parts that the project ideas touch are:
 ## How Pollinations works in the open
 
 - **Public code and issues.** Bugs, plans and reviews happen on GitHub.
-- **Tests on every pull request.** The test suites for the areas above run in
-  CI with no secrets, so your pull request is tested the same way as a
-  maintainer's.
+- **Tests in CI, without secrets.** When a pull request changes one of the
+  areas above, CI runs that area's tests with no secrets, so your pull request
+  is tested the same way as a maintainer's.
 - **Encrypted configuration stays private.** Production keys are encrypted in
   the repository. ==You never need them for a project idea.==
 - **A community on Discord.** Builders show their work and ask questions on

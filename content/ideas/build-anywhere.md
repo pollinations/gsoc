@@ -8,7 +8,7 @@ difficulty: Easy
 primary_mentor: Circuit-Overtime
 backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide/#1-set-up
+setup: /warm-up/
 summary: Make Pollinations install and pass its SDK, CLI and MCP tests on Windows and macOS as well as Linux, and keep it that way with scheduled checks.
 in_short: Many first-time contributors use Windows or a Mac, but Pollinations is only tested on Linux. Make the repository work for them on day one, and keep it working.
 skills:
@@ -66,8 +66,8 @@ before a contributor does.
 
 ## Warm-up tasks
 
-1. Follow the [contributor guide](/contributor-guide/#1-set-up) setup and
-   `DEVELOP.md` (skipping the secrets part) from a clean checkout on your own
+1. Follow the [Warm-up page](/warm-up/) and `DEVELOP.md` (skipping the
+   secrets part) from a clean checkout on your own
    system, and report every step that didn't work.
 2. Read the open pull request #20475 and comment on what it covers and what it
    leaves out.

@@ -46,9 +46,9 @@ their own `npm ci`.
   provider replies, so no model is called. For Drop-in Ready, run them with
   `TEST_VCR_MODE=replay-only`: a missing recording then fails instead of
   trying to call a live provider.
-- **The client and catalog tests need no keys.** The SDK, CLI, MCP and app
-  catalog tests run in CI on every pull request without secrets, and they run
-  the same way on your computer.
+- **The client and catalog tests need no keys.** CI runs the SDK, CLI, MCP and
+  app catalog tests without secrets on pull requests that change them, and
+  they run the same way on your computer.
 
 ## Known limitations
 
@@ -62,8 +62,8 @@ their own `npm ci`.
 
 ## Then pick a task
 
-Each idea page ends with **Warm-up tasks**. Choose one, do it, and share the
-result in a pull request or an issue comment.
+Each idea page has a **Warm-up tasks** section near the end. Choose one, do
+it, and share the result in a pull request or an issue comment.
 
 - [Drop-in Ready](/ideas/drop-in-ready/#warm-up-tasks)
 - [One Spec, Every Client](/ideas/one-spec-every-client/#warm-up-tasks)
