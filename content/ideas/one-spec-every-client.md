@@ -8,7 +8,7 @@ difficulty: Intermediate
 primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide#1-set-up
+setup: /contributor-guide/#1-set-up
 summary: Give the Pollinations SDK, CLI and MCP server one shared set of test cases, partly taken from gen's OpenAPI description, so a fix in one holds in all three.
 in_short: The Pollinations SDK, CLI and MCP server each talk to the same API, and each gets it wrong in its own way. Give all three one shared set of tests, taken from the API's own description.
 skills:
@@ -40,7 +40,7 @@ today==, so when a client and the API stop matching (**drift**), nothing catches
 it.
 
 **How it differs from Drop-in Ready.** This idea tests Pollinations' own
-clients. [Drop-in Ready](/ideas/drop-in-ready) tests the official OpenAI and
+clients. [Drop-in Ready](/ideas/drop-in-ready/) tests the official OpenAI and
 Anthropic SDKs against gen.
 
 **Impact.** ==One set of cases catches a whole class of bug in all three
@@ -80,7 +80,7 @@ up understanding every client.
 ## Warm-up tasks
 
 1. Set up the repository from a clean checkout, as in the
-   [contributor guide](/contributor-guide#1-set-up), and run
+   [contributor guide](/contributor-guide/#1-set-up), and run
    `npm test --workspace @pollinations/sdk`.
 2. Fetch `/openapi.json` from a local or public gen and find the schema for one
    chat response. Compare it with `packages/sdk/src/types.ts`.

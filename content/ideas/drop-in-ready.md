@@ -9,7 +9,7 @@ primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 co_mentored: true
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide#1-set-up
+setup: /contributor-guide/#1-set-up
 summary: Prove that the official OpenAI and Anthropic SDKs work unchanged against Pollinations' compatible endpoints, and fix every difference the tests find.
 in_short: People already use the official OpenAI and Anthropic libraries. Prove those libraries work unchanged against Pollinations, and fix every place they don't.
 skills:
@@ -46,7 +46,7 @@ and returns the right result, the test passes. Any difference from the real API
 is called **drift**.
 
 **How it differs from One Spec, Every Client.** This idea tests other
-companies' SDKs against gen. [One Spec, Every Client](/ideas/one-spec-every-client)
+companies' SDKs against gen. [One Spec, Every Client](/ideas/one-spec-every-client/)
 tests Pollinations' own SDK, CLI and MCP server.
 
 **Impact.** Developers can point their existing tools at Pollinations and
@@ -96,7 +96,7 @@ decision, and adds the Vercel AI SDK as a third client.
 ## Warm-up tasks
 
 1. Set up the repository from a clean checkout, as in the
-   [contributor guide](/contributor-guide#1-set-up), and run
+   [contributor guide](/contributor-guide/#1-set-up), and run
    the gen text tests (`npx vitest run test/text` in `gen.pollinations.ai`).
 2. Read `test/text/responsesChatAdapter.test.ts` and explain how one streamed
    response is turned into Chat Completions events.

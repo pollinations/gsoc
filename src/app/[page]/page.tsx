@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { MarkdownPage } from "@/components/blocks";
+import { PAGES } from "@/lib/content";
+import { CONTENT_PAGE_SLUGS } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+
+/** Every other file in content/pages, at /<file name>/: /faq/, /timeline/, ... */
+type Props = { params: Promise<{ page: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return CONTENT_PAGE_SLUGS.map((page) => ({ page }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const page = PAGES[(await params).page];
+    if (!page) return {};
+    return pageMetadata({ title: page.title, description: page.description, path: `/${page.slug}/` });
+}
+
+export default async function ContentPage({ params }: Props) {
+    const slug = (await params).page;
+    const page = CONTENT_PAGE_SLUGS.includes(slug) ? PAGES[slug] : undefined;
+    if (!page) notFound();
+    return <MarkdownPage page={page} />;
+}

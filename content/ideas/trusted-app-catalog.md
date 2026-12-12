@@ -8,7 +8,7 @@ difficulty: Intermediate
 primary_mentor: Circuit-Overtime
 backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
-setup: /contributor-guide#1-set-up
+setup: /contributor-guide/#1-set-up
 summary: Measure how often app submissions are misread or wrongly pre-reviewed, fix what the numbers show, and flag listed apps that stop working.
 in_short: Over 1,000 community apps are listed on Pollinations. Measure how often app intake gets a submission wrong, fix the biggest causes, and flag listed apps that stop working.
 skills:

@@ -46,9 +46,13 @@ Contributor applications open on 15 March 2027 and close on 30 March 2027
 - `content/ideas/`: one Markdown file per project idea.
 - `content/pages/`: programme pages (contributor guide, proposal, timeline,
   FAQ, AI policy).
-- The website that renders this content lives alongside it.
+- `src/`: the website, a static Next.js site (as for gsoc.elixpo.com) styled
+  with [`@pollinations/ui`](https://www.npmjs.com/package/@pollinations/ui), the
+  components behind pollinations.ai. `npm install && npm run build` writes it
+  to `out/`.
 
-Everything here is readable directly on GitHub.
+Everything here is readable directly on GitHub. The site stays out of search
+engines until it is built with `NEXT_PUBLIC_SITE_LAUNCHED=true`.
 
 ## Licence and conduct
 

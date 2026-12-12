@@ -1,0 +1,105 @@
+/* The same token entry point as pollinations.ai: colours, fonts and flat
+   surfaces all come from the shared --polli-* tokens, and it brings
+   Tailwind v4 with it. Site source uses plain, unprefixed utilities. */
+@import "@pollinations/ui/app.css";
+
+html {
+    background-color: var(--polli-color-app-bg);
+}
+
+/* The page sheet, matching pollinations.ai's widths and gutters. */
+.site-shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@media (width < 40rem) {
+    .site-page-shell {
+        padding-inline: 0;
+    }
+}
+
+@media (min-width: 40rem) {
+    .site-shell {
+        padding-inline: 1.5rem;
+    }
+}
+
+/* Markdown from content/, in the same type as Prose in @pollinations/ui. */
+.site-prose {
+    @apply font-body leading-relaxed text-theme-text-base;
+}
+.site-prose h2 {
+    @apply mt-10 mb-3 font-subheading text-2xl leading-tight text-theme-text-strong;
+}
+.site-prose h3 {
+    @apply mt-6 mb-2 font-subheading text-xl leading-tight text-theme-text-strong;
+}
+.site-prose p {
+    @apply my-4;
+}
+.site-prose ul {
+    @apply my-4 list-disc pl-6;
+}
+.site-prose ol {
+    @apply my-4 list-decimal pl-6;
+}
+.site-prose li {
+    @apply my-1;
+}
+.site-prose blockquote {
+    @apply my-4 border-l-4 border-theme-border pl-4 text-theme-text-soft;
+}
+.site-prose code {
+    @apply rounded bg-theme-bg-active px-1 py-0.5 text-sm;
+}
+.site-prose pre {
+    @apply my-4 overflow-x-auto rounded-lg bg-theme-bg-active p-4;
+}
+.site-prose pre code {
+    @apply bg-transparent p-0;
+}
+.site-prose .table-scroll {
+    @apply my-4 overflow-x-auto;
+}
+.site-prose table {
+    @apply w-full border-collapse text-sm;
+}
+.site-prose th,
+.site-prose td {
+    @apply border border-theme-border px-3 py-2 text-left;
+}
+.site-prose th {
+    @apply font-semibold;
+}
+.site-prose a,
+.site-tldr a {
+    @apply underline underline-offset-4 hover:text-theme-text-strong;
+}
+
+/* Highlighter: ==text== in content/ renders as <mark class="site-mark">, a
+   marker-pen stroke in the brand accent, as on gsoc.elixpo.com. Use it for
+   the one line a reader must not miss. */
+.site-mark {
+    padding: 0 0.12em;
+    color: inherit;
+    background: linear-gradient(
+            100deg,
+            transparent 0,
+            color-mix(in oklch, var(--polli-color-brand-accent) 80%, transparent) 0.4em,
+            color-mix(in oklch, var(--polli-color-brand-accent) 65%, transparent) 60%,
+            color-mix(in oklch, var(--polli-color-brand-accent) 85%, transparent) calc(100% - 0.3em),
+            transparent 100%
+        )
+        0 70% / 100% 62% no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.dark .site-mark {
+    color: var(--polli-color-brand-dark);
+    background-size: 100% 100%;
+    border-radius: 0.2em;
+}
