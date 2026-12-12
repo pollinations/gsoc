@@ -250,7 +250,7 @@ body {
     .scene-hero {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        min-height: 36rem;
+        min-height: 30rem;
     }
     /* The right 55% of the hero, full height, faded on its left and bottom edges. */
     .scene-hero-media {
@@ -265,8 +265,8 @@ body {
     }
     .scene-hero-copy {
         grid-column: 1;
-        justify-content: center;
-        padding-top: 5rem;
+        justify-content: flex-start;
+        padding-top: 2.5rem;
         padding-bottom: 3rem;
         padding-right: 0;
     }
