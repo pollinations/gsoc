@@ -4,12 +4,12 @@ slug: trusted-app-catalog
 order: 3
 theme: Community tooling
 size_hours: 175
-difficulty: Easy–Intermediate
+difficulty: Intermediate
 primary_mentor: Circuit-Overtime
 backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
-setup: https://github.com/pollinations/pollinations/blob/main/operations/app-management/ingestion/submission.test.js
-summary: Measure how often app submissions are parsed or pre-reviewed wrongly, fix what the numbers show, and keep the published catalog healthy with scheduled checks.
+setup: /contributor-guide#1-set-up
+summary: Measure how often app submissions are misread or wrongly pre-reviewed, fix what the numbers show, and flag listed apps that stop working.
 in_short: Over 1,000 community apps are listed on Pollinations. Measure how often app intake gets a submission wrong, fix the biggest causes, and flag listed apps that stop working.
 skills:
   - JavaScript (Node.js)
@@ -62,7 +62,9 @@ on round-trips, and visitors find apps that work.
 
 ## Out of scope
 
-- Quests, rewards and payouts.
+- Quests, rewards and payouts. ==The parsing of the Quest field, the `byop`
+  field and `run-publication.sh` stay exactly as they are==, and tests pin
+  their current behaviour before the parser changes.
 - Model access tiers and pricing.
 - Who approves an app; that stays with maintainers.
 - New user interface.

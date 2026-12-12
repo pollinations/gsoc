@@ -15,7 +15,8 @@ tldr:
 
 - **Size** is the expected total effort: 90, 175 or 350 hours. The 350-hour
   idea defines a 175-hour core; say which size you propose.
-- **Difficulty** follows Google's levels.
+- **Difficulty** is our estimate for someone new to the codebase: Easy,
+  Intermediate or Hard.
 - **Mentors**: every idea has two. The primary mentor is your main contact,
   and the backup knows the project and can step in. Drop-in Ready is
   co-mentored: both mentors share the work equally.

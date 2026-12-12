@@ -8,8 +8,8 @@ difficulty: Intermediate
 primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 repository: https://github.com/pollinations/pollinations
-setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
-summary: Turn gen's published OpenAPI description into test cases that the Pollinations SDK, CLI and MCP server all run, so a bug fixed in one client stays fixed in all of them.
+setup: /contributor-guide#1-set-up
+summary: Give the Pollinations SDK, CLI and MCP server one shared set of test cases, partly taken from gen's OpenAPI description, so a fix in one holds in all three.
 in_short: The Pollinations SDK, CLI and MCP server each talk to the same API, and each gets it wrong in its own way. Give all three one shared set of tests, taken from the API's own description.
 skills:
   - TypeScript and JavaScript
@@ -19,7 +19,6 @@ skills:
 related_issues:
   - "21505 polli auth login can poll past device-code expiry"
   - "21513 CLI SSE parser discards multiline and malformed events"
-  - "21548 MCP generateText returns success for errors sent with HTTP 200"
 ---
 
 ## Description
@@ -40,14 +39,20 @@ Gen already publishes a machine-readable description of the API at
 today==, so when a client and the API stop matching (**drift**), nothing catches
 it.
 
+**How it differs from Drop-in Ready.** This idea tests Pollinations' own
+clients. [Drop-in Ready](/ideas/drop-in-ready) tests the official OpenAI and
+Anthropic SDKs against gen.
+
 **Impact.** ==One set of cases catches a whole class of bug in all three
 clients at once.== A newcomer who builds it ends
 up understanding every client.
 
 ## Expected outcomes
 
-- A small set of request and response cases derived from `/openapi.json`:
-  chat, tool-call history, stream endings, error envelopes, device sign-in,
+- Request and response cases derived from `/openapi.json`: chat, tool-call
+  history, stream endings and error envelopes.
+- Hand-written shared cases for what the spec does not describe: device
+  sign-in (enter's `/api/device/*` routes, which are not in the public spec),
   and the CLI's exit codes and JSON output.
 - Each client's existing test suite runs the cases, with no new test framework.
 - CI fails when a client drifts from the spec.
@@ -61,7 +66,8 @@ up understanding every client.
 ## Out of scope
 
 - Rewriting any client.
-- Third-party clients (see **Drop-in Ready**).
+- The official OpenAI and Anthropic SDKs (see Drop-in Ready).
+- Account and balance endpoints (`/account/*`).
 
 ## How success is measured
 
@@ -73,13 +79,14 @@ up understanding every client.
 
 ## Warm-up tasks
 
-1. Set up the repository from a clean checkout following `DEVELOP.md`, and run
+1. Set up the repository from a clean checkout, as in the
+   [contributor guide](/contributor-guide#1-set-up), and run
    `npm test --workspace @pollinations/sdk`.
 2. Fetch `/openapi.json` from a local or public gen and find the schema for one
    chat response. Compare it with `packages/sdk/src/types.ts`.
-3. Read an open client fix, such as pull request #21506 (for #21505), #21514
-   (for #21513) or #21549 (for #21548). Write a test that fails without it, and
-   say whether the same bug could exist in the other two clients.
+3. Read an open client fix, such as pull request #21506 (for #21505) or #21514
+   (for #21513). Write a test that fails without it, and say whether the same
+   bug could exist in the other two clients.
 
 ## Terms used on this page
 

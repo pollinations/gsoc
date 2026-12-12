@@ -9,8 +9,8 @@ primary_mentor: voodoohop
 backup_mentor: Circuit-Overtime
 co_mentored: true
 repository: https://github.com/pollinations/pollinations
-setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
-summary: Prove that Pollinations' OpenAI- and Anthropic-style endpoints behave like the real ones, using the official SDKs as the test oracle, and fix the drift the matrix finds.
+setup: /contributor-guide#1-set-up
+summary: Prove that the official OpenAI and Anthropic SDKs work unchanged against Pollinations' compatible endpoints, and fix every difference the tests find.
 in_short: People already use the official OpenAI and Anthropic libraries. Prove those libraries work unchanged against Pollinations, and fix every place they don't.
 skills:
   - TypeScript
@@ -37,11 +37,17 @@ streams that end with the wrong final event, final events that go missing,
 reasoning turns that agents send back being rejected, and refusals being
 dropped.
 
-Gen already has large unit tests for each adapter. What it lacks is a test from
-the *client's* side. ==Does the official SDK, used the normal way, get what it
-expects?== Here the official SDK is the **test oracle**: if it accepts our reply
+Gen already has large unit tests for each adapter, and a few tests already
+drive gen with the official `openai` SDK (in `test/text/agents/responses.test.ts`
+and `test/text/agents/runtime.test.ts`). What is missing is a systematic check
+from the *client's* side, across all three endpoints and both SDKs. ==Does the
+official SDK, used the normal way, get what it expects?== Here the official SDK is the **test oracle**: if it accepts our reply
 and returns the right result, the test passes. Any difference from the real API
 is called **drift**.
+
+**How it differs from One Spec, Every Client.** This idea tests other
+companies' SDKs against gen. [One Spec, Every Client](/ideas/one-spec-every-client)
+tests Pollinations' own SDK, CLI and MCP server.
 
 **Impact.** Developers can point their existing tools at Pollinations and
 trust them to work. Every fix stays fixed, because the matrix fails the moment
@@ -49,7 +55,8 @@ it regresses.
 
 ## Expected outcomes
 
-- A compatibility matrix that drives gen with the official `openai` and
+- A compatibility matrix, building on the existing `openai` SDK tests, that
+  drives gen with the official `openai` and
   `@anthropic-ai/sdk` clients over recorded provider responses, so ==no API key is
   needed==. It runs in replay-only mode (`TEST_VCR_MODE=replay-only`), so a
   missing recording fails the test instead of calling a live provider.
@@ -88,7 +95,8 @@ decision, and adds the Vercel AI SDK as a third client.
 
 ## Warm-up tasks
 
-1. Set up the repository from a clean checkout following `DEVELOP.md`, and run
+1. Set up the repository from a clean checkout, as in the
+   [contributor guide](/contributor-guide#1-set-up), and run
    the gen text tests (`npx vitest run test/text` in `gen.pollinations.ai`).
 2. Read `test/text/responsesChatAdapter.test.ts` and explain how one streamed
    response is turned into Chat Completions events.

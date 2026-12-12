@@ -17,20 +17,22 @@ one API for images, video, speech, music and text, built in the open at
 
 We plan to mentor **one contributor** in 2027, with two mentors on every idea.
 
-| Idea | Size | Difficulty | Mentors |
+| Idea | Size | Difficulty | Proposed mentors |
 |---|---|---|---|
-| [Drop-in Ready: OpenAI and Anthropic SDK compatibility](content/ideas/drop-in-ready.md) | 350 h (175 h core) | Hard | Thomas Haferlach and Ayushman Bhattacharya |
+| [Drop-in Ready: OpenAI and Anthropic SDK compatibility](content/ideas/drop-in-ready.md) | 350 h (175 h core) | Hard | Thomas Haferlach and Ayushman Bhattacharya (co-mentoring) |
 | [One Spec, Every Client: SDK, CLI and MCP on OpenAPI](content/ideas/one-spec-every-client.md) | 175 h | Intermediate | Thomas Haferlach, Ayushman Bhattacharya |
-| [Trusted App Catalog: measured intake, healthy listings](content/ideas/trusted-app-catalog.md) | 175 h | Easy–Intermediate | Ayushman Bhattacharya, Thomas Haferlach |
+| [Trusted App Catalog: measured intake, healthy listings](content/ideas/trusted-app-catalog.md) | 175 h | Intermediate | Ayushman Bhattacharya, Thomas Haferlach |
 | [Build Anywhere: Pollinations on Windows and macOS](content/ideas/build-anywhere.md) | 90 h | Easy | Ayushman Bhattacharya, Thomas Haferlach |
 
-The first mentor named is the primary mentor; the second is the backup.
+For the other ideas, the first mentor named is the primary mentor and the
+second is the backup.
 
 ## How to get involved
 
 1. Read the ideas and pick one.
-2. Set up the main repository from a clean checkout; the core of every idea
-   runs without API keys.
+2. Set up the main repository from a clean checkout, following
+   [step 1 of the contributor guide](content/pages/contributor-guide.md#1-set-up).
+   The core of every idea runs without API keys.
 3. Do a warm-up task from the idea page and open a pull request in
    [pollinations/pollinations](https://github.com/pollinations/pollinations).
 4. Ask questions in a GitHub issue in this repository or on

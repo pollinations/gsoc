@@ -13,8 +13,21 @@ tldr:
 
 ## 1. Set up
 
-Clone [pollinations/pollinations](https://github.com/pollinations/pollinations)
-and follow `DEVELOP.md`. You need Node.js and npm. ==You do not need API keys or
+You need Git, Node.js and npm. Then:
+
+```sh
+git clone https://github.com/pollinations/pollinations
+cd pollinations
+npm ci
+npm test --workspace @pollinations/sdk
+```
+
+The CLI and the MCP server have their own installs: run `npm ci` and then
+`npm test` inside `packages/polli-cli` or `packages/mcp`. Each idea's warm-up
+tasks give the other commands you need.
+
+`DEVELOP.md` starts with setting up encrypted secrets. That part is for
+maintainers, and you can skip it. ==You do not need API keys or
 access to encrypted secrets.== The core work of every idea runs on your own
 computer, using local tests and recorded responses.
 

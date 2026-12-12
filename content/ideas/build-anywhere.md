@@ -8,8 +8,8 @@ difficulty: Easy
 primary_mentor: Circuit-Overtime
 backup_mentor: voodoohop
 repository: https://github.com/pollinations/pollinations
-setup: https://github.com/pollinations/pollinations/blob/main/DEVELOP.md
-summary: Make the Pollinations monorepo install, run and pass its tests on Windows and macOS as well as Linux, and keep it that way with scheduled checks.
+setup: /contributor-guide#1-set-up
+summary: Make Pollinations install and pass its SDK, CLI and MCP tests on Windows and macOS as well as Linux, and keep it that way with scheduled checks.
 in_short: Many first-time contributors use Windows or a Mac, but Pollinations is only tested on Linux. Make the repository work for them on day one, and keep it working.
 skills:
   - Node.js and npm workspaces
@@ -29,7 +29,9 @@ In the autumn of 2026, seven Windows-only test failures were reported and
 fixed one at a time. The causes were file permissions, path separators and
 shell assumptions (#17782, #17793, #19659, #19853, #20430, #20431, #20458).
 Issue #20432 asks for a Windows workflow, and an open pull request (#20475)
-proposes a first Windows smoke test. Start from it.
+proposes a first Windows smoke test. Start from it. If it merges before the
+summer, the project covers what it leaves out: macOS, the client test suites
+and the schedule.
 
 **Impact.** A newcomer on Windows or a Mac can clone, install and run the
 tests on their first day, and maintainers find out about a portability problem
@@ -37,15 +39,16 @@ before a contributor does.
 
 ## Expected outcomes
 
-- The documented setup (`DEVELOP.md`) and the main test suites (SDK, CLI, MCP,
-  gen and enter) pass on Windows and macOS. Every failure is fixed, or documented
-  with a maintainer decision.
+- The install and the client test suites (SDK, CLI and MCP) pass on Windows
+  and macOS. Every failure is fixed, or documented with a maintainer decision.
 - A scheduled workflow, also triggered when setup files change but not on every
   pull request, that runs them on Linux, macOS and Windows.
 - `DEVELOP.md` notes anything specific to Windows or macOS.
 
 ## Stretch goals
 
+- The gen and enter test suites on Windows and macOS. They run inside
+  Cloudflare's workerd runtime, which is harder to port.
 - Run the setup in a development container as a fourth option.
 
 ## Out of scope
@@ -58,12 +61,14 @@ before a contributor does.
 
 - The scheduled workflow is green on all three systems, or each remaining
   failure has an issue and a decision.
-- Reintroducing one of the seven past Windows bugs makes the workflow fail.
+- Reintroducing a past Windows bug in a covered package makes the workflow
+  fail.
 
 ## Warm-up tasks
 
-1. Follow `DEVELOP.md` from a clean checkout on your own system and report
-   every step that didn't work.
+1. Follow the [contributor guide](/contributor-guide#1-set-up) setup and
+   `DEVELOP.md` (skipping the secrets part) from a clean checkout on your own
+   system, and report every step that didn't work.
 2. Read the open pull request #20475 and comment on what it covers and what it
    leaves out.
 3. Pick one of the past Windows fixes above and explain what assumption broke.
