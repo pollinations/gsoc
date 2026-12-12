@@ -41,17 +41,20 @@ const STEPS = [
 
 export function ApplySteps() {
     return (
-        <Figure caption="The five steps from first look to application.">
-            <ol className="g-steps">
+        <Figure caption="The five steps from first look to application." wide>
+            <ol className="g-flow">
                 {STEPS.map((step, index) => (
-                    <li key={step.title}>
-                        <span className="g-step-number" aria-hidden="true">
-                            {index + 1}
+                    <li key={step.title} className="g-flow-step">
+                        <span className="g-flow-head" aria-hidden="true">
+                            <span className="g-step-number">{index + 1}</span>
+                            {index < STEPS.length - 1 && <span className="g-flow-line" />}
                         </span>
-                        <a href={step.href} className="g-step-title">
-                            {step.title}
-                        </a>
-                        <span className="g-step-detail">{step.detail}</span>
+                        <span className="g-flow-body">
+                            <a href={step.href} className="g-step-title">
+                                {step.title}
+                            </a>
+                            <span className="g-step-detail">{step.detail}</span>
+                        </span>
                     </li>
                 ))}
             </ol>
@@ -78,36 +81,68 @@ function core(idea: Idea) {
     return idea.sizeHours === 350 ? 175 : undefined;
 }
 
+const SCALE = [90, 175, 350];
+
 export function IdeasAtAGlance() {
     return (
-        <Figure caption={`The ${IDEAS.length} ideas by size. The lighter part of the 350-hour bar is the extension beyond its 175-hour core.`}>
-            <ul className="g-glance">
+        <Figure
+            caption={`The ${IDEAS.length} ideas by size, on one scale of hours. The lighter part of the 350-hour bar is the extension beyond its 175-hour core.`}
+            wide
+        >
+            <div className="g-glance" role="table" aria-label="The project ideas at a glance">
+                <div className="g-glance-row g-glance-head" role="row">
+                    <span role="columnheader">Idea</span>
+                    <span role="columnheader" className="g-glance-scale">
+                        <span className="sr-only">Size in hours</span>
+                        <span aria-hidden="true">0 h</span>
+                        {SCALE.map((hours) => (
+                            <span key={hours} aria-hidden="true" className="g-glance-tick" style={{ left: `${(hours / MAX_HOURS) * 100}%` }}>
+                                {hours}
+                            </span>
+                        ))}
+                    </span>
+                    <span role="columnheader">Difficulty</span>
+                    <span role="columnheader">Proposed mentors</span>
+                </div>
                 {IDEAS.map((idea) => {
                     const coreHours = core(idea);
                     return (
-                        <li key={idea.slug}>
-                            <a href={`/ideas/${idea.slug}/`} className="g-glance-title">
-                                {idea.title.split(":")[0]}
-                            </a>
-                            <span className="g-glance-bar" aria-hidden="true">
-                                <span className={`g-bar-full ${coreHours ? "" : "g-bar-solid"}`} style={{ width: `${(idea.sizeHours / MAX_HOURS) * 100}%` }}>
-                                    {coreHours && (
-                                        <span className="g-bar-core" style={{ width: `${(coreHours / idea.sizeHours) * 100}%` }} />
-                                    )}
+                        <div key={idea.slug} className="g-glance-row" role="row">
+                            <span role="cell" className="flex flex-col">
+                                <a href={`/ideas/${idea.slug}/`} className="g-glance-title">
+                                    {idea.title.split(":")[0]}
+                                </a>
+                                <span className="text-sm text-theme-text-muted">{idea.theme}</span>
+                            </span>
+                            <span role="cell" className="g-glance-size">
+                                <span className="g-glance-bar" aria-hidden="true">
+                                    <span
+                                        className={`g-bar-full ${coreHours ? "" : "g-bar-solid"}`}
+                                        style={{ width: `${(idea.sizeHours / MAX_HOURS) * 100}%` }}
+                                    >
+                                        {coreHours && <span className="g-bar-core" style={{ width: `${(coreHours / idea.sizeHours) * 100}%` }} />}
+                                    </span>
+                                </span>
+                                <span className="g-glance-meta">
+                                    {idea.sizeHours} hours{coreHours ? ` (${coreHours}-hour core)` : ""}
                                 </span>
                             </span>
-                            <span className="g-glance-meta">
-                                {idea.sizeHours} h{coreHours ? ` (${coreHours} h core)` : ""} ·{" "}
+                            <span role="cell">
                                 <span className={`g-pill g-pill-${idea.difficulty.toLowerCase()}`}>{idea.difficulty}</span>
                             </span>
-                            <span className="g-glance-mentors">
-                                <Avatar login={idea.primaryMentor.login} name={idea.primaryMentor.name} />
-                                <Avatar login={idea.backupMentor.login} name={idea.backupMentor.name} />
+                            <span role="cell" className="g-glance-people">
+                                <span className="g-glance-mentors">
+                                    <Avatar login={idea.primaryMentor.login} name={idea.primaryMentor.name} />
+                                    <Avatar login={idea.backupMentor.login} name={idea.backupMentor.name} />
+                                </span>
+                                <span className="text-sm text-theme-text-soft">
+                                    {idea.primaryMentor.name.split(" ")[0]} and {idea.backupMentor.name.split(" ")[0]}
+                                </span>
                             </span>
-                        </li>
+                        </div>
                     );
                 })}
-            </ul>
+            </div>
         </Figure>
     );
 }

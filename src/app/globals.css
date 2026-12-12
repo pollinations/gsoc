@@ -134,7 +134,7 @@ body {
 }
 
 .site-draft {
-    @apply flex items-center gap-3 rounded-2xl bg-theme-bg-subtle px-5 py-2.5 text-sm text-theme-text-soft max-sm:rounded-none sm:px-8;
+    @apply flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl bg-theme-bg-subtle px-5 py-2.5 text-center text-sm text-theme-text-soft max-sm:rounded-none sm:px-8;
 }
 .site-draft-tag {
     @apply shrink-0 rounded-full px-2.5 py-0.5 font-pixel text-xs uppercase tracking-wider;
@@ -163,32 +163,52 @@ body {
     }
 }
 
-.home-intro {
-    @apply grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)];
+/* Page titles: the body face at a lighter weight than the package's display
+   face, with the emphasised phrase in Fraunces. */
+.site-page h1 {
+    font-family: var(--polli-font-body);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+    overflow-wrap: break-word;
 }
-.home-aside {
-    @apply flex flex-col gap-4;
+.site-page h1 em {
+    font-family: var(--polli-font-subheading);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -0.01em;
 }
-.home-aside .gsoc-mark {
-    width: 100%;
+.scene-hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
 }
-.home-aside .gsoc-tile {
-    @apply flex justify-center;
+
+/* Key dates on the home page: a horizontal timeline on wide screens, a
+   vertical one on phones. The first stop ("now") is filled in. */
+.home-timeline {
+    @apply grid md:grid-cols-4;
 }
-.home-dates {
-    @apply rounded-2xl border border-theme-border px-5 py-5;
+.home-timeline li {
+    @apply relative flex flex-col gap-1 border-l-2 border-theme-border pb-6 pl-6 md:border-t-2 md:border-l-0 md:pt-6 md:pr-6 md:pb-0 md:pl-0;
 }
-.home-dates dl {
-    @apply flex flex-col gap-3;
+.home-timeline-dot {
+    @apply absolute top-1 -left-[9px] h-4 w-4 rounded-full border-2 border-theme-text-muted bg-surface-block md:-top-[9px] md:left-0;
 }
-.home-dates dt {
-    @apply text-sm text-theme-text-muted;
+.home-timeline-now {
+    border-color: var(--polli-color-brand-accent) !important;
 }
-.home-dates dd {
-    @apply font-medium text-theme-text-strong;
+.home-timeline-now .home-timeline-dot {
+    background: var(--polli-color-brand-accent);
+    border-color: var(--polli-color-text-strong);
+}
+.home-timeline-date {
+    @apply font-subheading text-lg leading-tight text-theme-text-strong;
+}
+.home-timeline-what {
+    @apply text-sm text-theme-text-soft;
 }
 .home-dates-link {
-    @apply mt-4 inline-block text-sm font-medium text-theme-text-strong underline decoration-theme-border decoration-2 underline-offset-4 hover:decoration-current;
+    @apply text-sm font-medium text-theme-text-strong underline decoration-theme-border decoration-2 underline-offset-4 hover:decoration-current;
 }
 
 /* ---------- Painted scenes (src/components/scenes.tsx) ---------- */
@@ -204,13 +224,35 @@ body {
 
 /* Bleeds to the page card's edges: the negative margins match the card's padding. */
 .scene-hero {
-    @apply relative -mx-5 -mt-10 flex flex-col sm:-mx-8 sm:-mt-16 sm:flex-row sm:items-start md:-mx-18;
+    @apply relative -mx-5 -mt-10 flex flex-col sm:-mx-8 sm:-mt-16 md:-mx-18;
+    container-type: inline-size;
 }
 .scene-hero-art {
     @apply pointer-events-none aspect-[3/2] w-full object-cover object-right select-none sm:absolute sm:top-0 sm:right-0 sm:aspect-auto sm:h-auto md:w-[66%] lg:w-[76%];
 }
 .scene-hero-copy {
-    @apply relative flex w-full min-w-0 flex-col gap-6 px-5 pb-6 sm:max-w-[90%] sm:gap-8 sm:px-8 sm:pt-20 sm:pb-8 md:px-18 lg:max-w-[72%];
+    @apply relative flex w-full min-w-0 flex-col gap-6 px-5 pb-6 sm:max-w-[90%] sm:gap-8 sm:px-8 sm:pt-20 sm:pb-8 md:px-18 lg:max-w-[62%];
+}
+.scene-hero-actions {
+    @apply relative flex flex-col items-start gap-5 px-5 pb-2 sm:px-8 md:px-18;
+}
+/* Wide screens: the buttons and the GSoC tile fill the space under the
+   picture. The picture is 76% of the hero wide at 2048 x 854, so its height
+   is 76cqw x 854 / 2048, about 31.7cqw. */
+@media (min-width: 64rem) {
+    .scene-hero-copy {
+        min-height: calc(31.7cqw + 14rem);
+    }
+    .scene-hero-actions {
+        position: absolute;
+        right: 0;
+        top: calc(31.7cqw + 1.5rem);
+        align-items: flex-end;
+        padding-bottom: 0;
+    }
+    .scene-hero-actions .gsoc-mark {
+        align-items: flex-end;
+    }
 }
 .scene-closing {
     @apply relative -mx-5 -mt-4 -mb-10 aspect-[12/5] shrink-0 overflow-hidden sm:-mx-8 sm:-mb-16 sm:aspect-auto sm:h-[clamp(13rem,36vw,28rem)] md:-mx-18;
@@ -276,8 +318,15 @@ body {
 
 .site-prose {
     @apply font-body text-theme-text-base;
-    max-width: 68ch;
     line-height: 1.75;
+}
+/* Text keeps a readable line length; tables, code and headings use the full width. */
+.site-prose > p,
+.site-prose > ul,
+.site-prose > ol,
+.site-prose > blockquote,
+.site-prose > h3 {
+    max-width: 72ch;
 }
 .site-prose > :first-child {
     margin-top: 0;
@@ -543,15 +592,25 @@ body {
     stroke-dasharray: 3 3;
 }
 
-/* Five steps: a row on wide screens, a list on phones. */
-.g-steps {
-    @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-5;
+/* How to apply: a vertical flow on phones, a horizontal one on wide screens. */
+.g-flow {
+    @apply grid lg:grid-cols-5;
 }
-.g-steps li {
-    @apply relative flex flex-col gap-1.5 rounded-2xl border border-theme-border bg-theme-bg-subtle p-4;
+.g-flow-step {
+    @apply grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 lg:flex lg:flex-col lg:gap-3;
+}
+.g-flow-head {
+    @apply flex flex-col items-center lg:flex-row;
+}
+.g-flow-line {
+    @apply my-1 block min-h-6 w-0.5 flex-1 rounded-full lg:mx-3 lg:my-0 lg:h-0.5 lg:min-h-0 lg:w-auto;
+    background: color-mix(in oklch, var(--polli-color-brand-accent) 70%, var(--polli-color-border));
+}
+.g-flow-body {
+    @apply flex flex-col gap-1 pb-6 lg:pr-6 lg:pb-0;
 }
 .g-step-number {
-    @apply flex h-8 w-8 items-center justify-center rounded-full font-pixel text-sm;
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-pixel text-sm;
     background: var(--polli-color-brand-accent);
     color: var(--polli-color-brand-dark);
 }
@@ -562,18 +621,40 @@ body {
     @apply text-sm text-theme-text-muted;
 }
 
-/* Ideas at a glance: one row per idea. */
+/* Ideas at a glance: a table on wide screens, stacked rows on phones. */
 .g-glance {
-    @apply flex flex-col divide-y divide-theme-border rounded-2xl border border-theme-border;
+    @apply flex flex-col overflow-hidden rounded-2xl border border-theme-border;
 }
-.g-glance li {
-    @apply grid items-center gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[14rem_minmax(0,1fr)_auto_auto];
+.g-glance-row {
+    @apply grid gap-3 border-t border-theme-border px-5 py-4 md:grid-cols-[minmax(11rem,1fr)_minmax(0,2fr)_7.5rem_14rem] md:items-center md:gap-8;
+}
+.g-glance-row:first-child {
+    border-top: 0;
+}
+.g-glance-head {
+    @apply hidden bg-theme-bg-subtle py-3 text-xs font-semibold uppercase tracking-wider text-theme-text-muted md:grid;
+}
+.g-glance-scale {
+    @apply relative block h-4 font-normal normal-case tracking-normal;
+}
+.g-glance-tick {
+    @apply absolute top-0;
+    transform: translateX(-50%);
+}
+.g-glance-tick:last-child {
+    transform: translateX(-100%);
 }
 .g-glance-title {
-    @apply font-subheading text-lg text-theme-text-strong hover:underline;
+    @apply font-subheading text-lg leading-tight text-theme-text-strong hover:underline;
+}
+.g-glance-size {
+    @apply flex flex-col gap-1.5;
+}
+.g-glance-people {
+    @apply flex items-center gap-3;
 }
 .g-glance-bar {
-    @apply block h-3 overflow-hidden rounded-full bg-theme-bg-active;
+    @apply block h-3.5 overflow-hidden rounded-full bg-theme-bg-active;
 }
 .g-bar-full {
     @apply block h-full rounded-full;

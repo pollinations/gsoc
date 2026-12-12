@@ -14,43 +14,50 @@ export const metadata = pageMetadata({ title: page.title, description: page.desc
 export default function Home() {
     return (
         <article className="site-page">
-            <HeroScene>
+            <HeroScene
+                actions={
+                    <>
+                        <div className="flex flex-wrap gap-3 lg:justify-end">
+                            <Button as="a" href="/ideas/" intent="brand" size="lg">
+                                See the four ideas
+                            </Button>
+                            <Button as="a" href="/contributor-guide/" size="lg">
+                                How to get started
+                            </Button>
+                        </div>
+                        <GsocMark />
+                    </>
+                }
+            >
                 <ContentHeader
                     eyebrow="Google Summer of Code 2027"
                     title={<HeadingText value={page.heading} />}
                     subtitle={page.lead || undefined}
                     variant="page"
                 />
-                <div className="flex flex-wrap gap-3">
-                    <Button as="a" href="/ideas/" intent="brand" size="lg">
-                        See the four ideas
-                    </Button>
-                    <Button as="a" href="/contributor-guide/" size="lg">
-                        How to get started
-                    </Button>
-                </div>
             </HeroScene>
 
-            <div className="home-intro">
-                <Tldr items={page.tldr} />
-                <aside aria-label="Key dates" className="home-aside">
-                    <GsocMark />
-                    <div className="home-dates">
-                        <p className="site-tldr-label">Key dates</p>
-                        <dl>
-                            {KEY_DATES.map((item) => (
-                                <div key={item.date}>
-                                    <dt>{item.date}</dt>
-                                    <dd>{item.what}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <Link href="/timeline/" className="home-dates-link">
-                            Full timeline →
-                        </Link>
-                    </div>
-                </aside>
-            </div>
+            <Tldr items={page.tldr} />
+
+            <section aria-labelledby="key-dates" className="site-section">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h2 id="key-dates" className="site-section-title">
+                        Key dates
+                    </h2>
+                    <Link href="/timeline/" className="home-dates-link">
+                        Full timeline →
+                    </Link>
+                </div>
+                <ol className="home-timeline">
+                    {KEY_DATES.map((item, index) => (
+                        <li key={item.date} className={index === 0 ? "home-timeline-now" : undefined}>
+                            <span className="home-timeline-dot" aria-hidden="true" />
+                            <span className="home-timeline-date">{item.date}</span>
+                            <span className="home-timeline-what">{item.what}</span>
+                        </li>
+                    ))}
+                </ol>
+            </section>
 
             <section aria-labelledby="how-to-apply" className="site-section">
                 <h2 id="how-to-apply" className="site-section-title">

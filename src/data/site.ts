@@ -71,6 +71,7 @@ export const GSOC_LOGO_LABEL = "Pollinations is applying to";
 
 /** The dates a visitor needs first, from Google's official 2027 timeline (content/pages/timeline.md has the full list). */
 export const KEY_DATES = [
+    { date: "Now – 14 March", what: "Choose an idea, set up the code, do a warm-up task" },
     { date: "2 February 2027", what: "Organisation applications close" },
     { date: "18 February 2027", what: "Google announces the accepted organisations" },
     { date: "15–30 March 2027", what: "Contributor applications" },

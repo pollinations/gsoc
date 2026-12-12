@@ -12,7 +12,7 @@ export const ALL_ROUTES = [
 ];
 
 /** Ids that components add to every page, beside the Markdown headings. */
-const COMPONENT_IDS = ["main", "what-next", "ideas-at-a-glance", "how-to-apply", "administrators", "mentor-cards"];
+const COMPONENT_IDS = ["main", "what-next", "ideas-at-a-glance", "how-to-apply", "key-dates", "administrators", "mentor-cards"];
 
 const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 
