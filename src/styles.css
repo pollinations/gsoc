@@ -1,0 +1,41 @@
+/* The same token entry point as pollinations.ai: colours, fonts and flat
+   surfaces all come from the shared --polli-* tokens, and it brings
+   Tailwind v4 with it. Site source uses plain, unprefixed utilities. */
+@import "@pollinations/ui/app.css";
+
+/* Tailwind scans this app's own source for utilities. */
+@source "./";
+
+html {
+    background-color: var(--polli-color-app-bg);
+}
+
+/* The page sheet, matching pollinations.ai's widths and gutters. */
+.site-shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@media (width < 40rem) {
+    .site-page-shell {
+        padding-inline: 0;
+    }
+}
+
+@media (min-width: 40rem) {
+    .site-shell {
+        padding-inline: 1.5rem;
+    }
+
+    .site-gutter {
+        padding-inline: 2rem;
+    }
+}
+
+@media (min-width: 48rem) {
+    .site-gutter {
+        padding-inline: 4.5rem;
+    }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Apply the saved or system colour mode before the first paint,
+      // using the same storage key as pollinations.ai.
+      (() => {
+        let mode;
+        try {
+          mode = localStorage.getItem("polli-color-mode");
+        } catch {
+          /* Storage may be blocked; fall back to the system theme. */
+        }
+        if (mode !== "light" && mode !== "dark") {
+          mode = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        if (mode === "dark") document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <title>Pollinations at Google Summer of Code 2027</title>
+    <meta name="description" content="Pollinations is applying to be a Google Summer of Code 2027 mentoring organisation. Four project ideas, two mentors each, no API keys needed." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <noscript>This site needs JavaScript. Everything on it is also readable on GitHub: https://github.com/pollinations/gsoc</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

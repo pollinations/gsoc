@@ -1,0 +1,130 @@
+import { Button, ContentHeader, cn } from "@pollinations/ui";
+import { Prose } from "@pollinations/ui/markdown";
+import {
+    createRootRoute,
+    createRoute,
+    createRouter,
+    Outlet,
+} from "@tanstack/react-router";
+import { ideas, pages, prepareMarkdown, text } from "./content";
+import { SiteFooter, SiteHeader } from "./ui/Chrome";
+import { IdeaCards, IdeaFacts, MarkdownPage, useTitle } from "./ui/Page";
+
+const pageCardClassName =
+    "flex flex-col gap-12 overflow-clip rounded-block bg-surface-block px-5 py-10 max-sm:first:rounded-t-none max-sm:last:rounded-b-none sm:gap-18 sm:px-8 sm:py-16 md:px-18";
+
+const rootRoute = createRootRoute({
+    component: () => (
+        <div className="flex min-h-dvh flex-col bg-app-bg font-body text-theme-text-base">
+            <SiteHeader />
+            <div className="site-shell site-page-shell flex flex-1 flex-col sm:mb-6">
+                <main className={cn("flex flex-1 flex-col", pageCardClassName)}>
+                    <Outlet />
+                </main>
+            </div>
+            <SiteFooter />
+        </div>
+    ),
+    notFoundComponent: NotFound,
+});
+
+function NotFound() {
+    useTitle("Page not found");
+    return (
+        <section className="flex flex-col gap-8">
+            <ContentHeader
+                eyebrow="404"
+                title="That page flew away."
+                subtitle="The link may be outdated, or the page may have moved."
+                variant="page"
+            />
+            <div>
+                <Button as="a" href="/" intent="brand" size="lg">
+                    Back to the GSoC home
+                </Button>
+            </div>
+        </section>
+    );
+}
+
+const homeRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/",
+    component: () => (
+        <MarkdownPage doc={pages.home}>
+            <div className="flex flex-wrap gap-4">
+                <Button as="a" href="/ideas" intent="brand" size="lg">
+                    See the project ideas
+                </Button>
+                <Button as="a" href="/contributor-guide" size="lg">
+                    How to get started
+                </Button>
+            </div>
+            <IdeaCards />
+        </MarkdownPage>
+    ),
+});
+
+const ideasRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/ideas",
+    component: () => (
+        <MarkdownPage doc={pages.ideas}>
+            <IdeaCards />
+        </MarkdownPage>
+    ),
+});
+
+const ideaRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/ideas/$slug",
+    component: IdeaPage,
+});
+
+function IdeaPage() {
+    const { slug } = ideaRoute.useParams();
+    const idea = ideas.find((item) => item.slug === slug);
+    useTitle(idea ? text(idea.data.title) : "Page not found");
+    if (!idea) return <NotFound />;
+    return (
+        <article className="flex flex-col gap-10">
+            <ContentHeader
+                eyebrow="Project idea · GSoC 2027"
+                title={text(idea.data.title)}
+                subtitle={text(idea.data.summary)}
+                variant="page"
+            />
+            <IdeaFacts idea={idea} />
+            <Prose className="max-w-3xl">{prepareMarkdown(idea.body)}</Prose>
+            <div>
+                <Button as="a" href="/proposal" intent="brand" size="lg">
+                    Write a proposal for this idea
+                </Button>
+            </div>
+        </article>
+    );
+}
+
+// Every other page in content/pages, by file name: /faq, /timeline, ...
+const pageRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/$page",
+    component: ContentPage,
+});
+
+function ContentPage() {
+    const { page } = pageRoute.useParams();
+    const doc = pages[page];
+    if (!doc || page === "home") return <NotFound />;
+    return <MarkdownPage doc={doc} />;
+}
+
+const routeTree = rootRoute.addChildren([homeRoute, ideasRoute, ideaRoute, pageRoute]);
+
+export const router = createRouter({ routeTree, trailingSlash: "never" });
+
+declare module "@tanstack/react-router" {
+    interface Register {
+        router: typeof router;
+    }
+}
